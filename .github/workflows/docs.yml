@@ -15,20 +15,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 获取仓库源码
+      # Checkout
       - name: Checkout 🛎️
-        uses: actions/checkout@v3
-
-      # Setup node
-      - name: Setup node
-        uses: actions/setup-node@v3
-        with:
-          node-version: 18
-          cache: pnpm
+        uses: actions/checkout@v6
 
       # Install pnpm
       - name: Install pnpm
-        run: corepack enable
+        uses: pnpm/action-setup@v6
+        with:
+          cache: true
+
+      # Setup node
+      - name: Setup node
+        uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
 
       # 构建和部署
       - name: Install deps
