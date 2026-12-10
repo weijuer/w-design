@@ -1,0 +1,95 @@
+.w-snippet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: var(--w-radius-small, 8px);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid transparent;
+
+  &--default.w-snippet--flat {
+    background: var(--w-fill-light, #f4f4f5);
+    color: var(--w-text-color, #1f2937);
+  }
+
+  &--default.w-snippet--bordered {
+    background: transparent;
+    border-color: var(--w-border-color, #d1d5db);
+    color: var(--w-text-color, #1f2937);
+  }
+
+  &--primary.w-snippet--flat {
+    background: color-mix(in srgb, var(--color-primary, #4827ec) 12%, transparent);
+    color: var(--color-primary, #4827ec);
+  }
+
+  &--primary.w-snippet--bordered {
+    border-color: var(--color-primary, #4827ec);
+    color: var(--color-primary, #4827ec);
+  }
+
+  &--primary.w-snippet--solid {
+    background: var(--color-primary, #4827ec);
+    color: #ffffff;
+  }
+
+  &--success.w-snippet--flat {
+    background: color-mix(in srgb, var(--color-success, #52c41a) 14%, transparent);
+    color: var(--color-success, #52c41a);
+  }
+
+  &--warning.w-snippet--flat {
+    background: color-mix(in srgb, var(--color-warning, #faad14) 14%, transparent);
+    color: var(--color-warning, #faad14);
+  }
+
+  &--danger.w-snippet--flat {
+    background: color-mix(in srgb, var(--color-danger, #ff4d4f) 14%, transparent);
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &__pre {
+    margin: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  &__symbol {
+    opacity: 0.65;
+    user-select: none;
+  }
+
+  &__code {
+    font-family: inherit;
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+  }
+}

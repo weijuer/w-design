@@ -1,33 +1,56 @@
-# Keyboard 键盘
+# Keyboard 键盘按键
 
-用于虚拟键盘输入。
+用于展示键盘快捷键组合，支持常见修饰键图标自动映射。
 
 ## 基础用法
 
 ```vue preview
 <script setup lang="ts">
-import { ref } from 'vue'
 import { WKbd } from 'w-design-vue'
-
-
-const value = ref('')
 </script>
 
 <template>
-  <div>
-    <input v-model="value" class="demo-input" readonly />
-    <WKbd v-model="value" />
+  <div class="demo-row">
+    <WKbd keys="command">K</WKbd>
+    <WKbd :keys="['command', 'shift']">P</WKbd>
+    <WKbd :keys="['ctrl', 'option']">N</WKbd>
+    <WKbd keys="enter" />
+    <WKbd keys="escape" />
   </div>
 </template>
 
 <style scoped>
-.demo-input {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  font-size: 16px;
+.demo-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+</style>
+```
+
+## 组合与方向键
+
+```vue preview
+<script setup lang="ts">
+import { WKbd } from 'w-design-vue'
+</script>
+
+<template>
+  <div class="demo-row">
+    <WKbd :keys="['up', 'down', 'left', 'right']" />
+    <WKbd :keys="['command', 'option']">I</WKbd>
+    <WKbd keys="tab">切换焦点</WKbd>
+    <WKbd keys="space">确认</WKbd>
+  </div>
+</template>
+
+<style scoped>
+.demo-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 </style>
 ```
@@ -36,10 +59,17 @@ const value = ref('')
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| model-value | `string` | `''` | 输入值 |
+| keys | `KbdKey \| KbdKey[]` | `''` | 修饰键或功能键标识（如 `command`、`shift`、`ctrl`、`option`、`enter`、`escape`、`tab`、`space`、方向键等） |
+| class-name | `string` | `''` | 自定义类名 |
 
 ## Events
 
 | 事件名 | 说明 | 回调参数 |
 |--------|------|----------|
-| input | 输入时触发 | `(value: string)` |
+| click | 点击按键时触发 | `(event: MouseEvent)` |
+
+## Slots
+
+| 名称 | 说明 |
+|------|------|
+| default | 按键主文本内容 |

@@ -6,7 +6,7 @@
       </slot>
       <div class="w-collapse__toggle">
         <slot name="icon" :expanded="expanded">
-          <w-icon name="arrow-left"></w-icon>
+          <w-icon name="arrow-left" />
           <!-- <div class="icon left-arrow__light"></div> -->
         </slot>
       </div>
@@ -21,7 +21,7 @@
 
 <script lang="ts">
 export default {
-  name: 'CollapseItem'
+  name: 'WCollapseItem'
 }
 </script>
 

@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-badge-padding: 0 4px;
   --w-badge-color: white;
   --w-badge-dot-size: 8px;

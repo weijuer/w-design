@@ -1,0 +1,29 @@
+.w-statistic {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__title {
+    font-size: 13px;
+    color: var(--w-text-secondary, #6b7280);
+    line-height: 1.4;
+  }
+
+  &__content {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--w-text-color, #111827);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+  }
+
+  &__prefix,
+  &__suffix {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--w-text-secondary, #6b7280);
+  }
+}

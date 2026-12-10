@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-preview-divider-color: #dadada;
   --w-preview-divider-gap: 1em;
   --w-preview-divider-style: dashed;

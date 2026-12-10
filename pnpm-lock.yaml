@@ -158,6 +158,37 @@ importers:
         specifier: 1.6.4
         version: 1.6.4(@algolia/client-search@5.27.0)(@types/node@20.19.1)(async-validator@4.2.5)(postcss@8.5.14)(sass-embedded@1.99.0)(sass@1.99.0)(search-insights@2.17.3)(terser@5.42.0)(typescript@5.8.3)
 
+  examples/admin:
+    dependencies:
+      pinia:
+        specifier: ^2.3.1
+        version: 2.3.1(typescript@5.8.3)(vue@3.5.32(typescript@5.8.3))
+      vue:
+        specifier: ^3.5.16
+        version: 3.5.32(typescript@5.8.3)
+      vue-i18n:
+        specifier: ^11.4.27
+        version: 11.4.27(vue@3.5.32(typescript@5.8.3))
+      vue-router:
+        specifier: ^4.5.1
+        version: 4.5.1(vue@3.5.32(typescript@5.8.3))
+      w-design-vue:
+        specifier: workspace:*
+        version: link:../../packages/design-vue
+    devDependencies:
+      '@types/node':
+        specifier: ^20.19.1
+        version: 20.19.1
+      '@vitejs/plugin-vue':
+        specifier: ^5.2.4
+        version: 5.2.4(vite@6.3.5(@types/node@20.19.1)(jiti@2.4.2)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0)(yaml@2.8.0))(vue@3.5.32(typescript@5.8.3))
+      path:
+        specifier: ^0.12.7
+        version: 0.12.7
+      vite:
+        specifier: ^6.3.5
+        version: 6.3.5(@types/node@20.19.1)(jiti@2.4.2)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0)(yaml@2.8.0)
+
   examples/web:
     dependencies:
       '@w-design/icons':
@@ -278,16 +309,6 @@ importers:
         version: 5.8.3
 
   packages/design-vue:
-    dependencies:
-      '@w-design/eslint-config':
-        specifier: workspace:^
-        version: link:../eslint-config
-      '@w-design/hooks':
-        specifier: workspace:^
-        version: link:../hooks
-      '@w-design/utils':
-        specifier: workspace:^
-        version: link:../utils
     devDependencies:
       '@eslint/js':
         specifier: ^9.18.0
@@ -455,6 +476,12 @@ importers:
       vue:
         specifier: 'catalog:'
         version: 3.5.32(typescript@5.8.3)
+      w-design-chat:
+        specifier: workspace:*
+        version: link:../packages/design-chat
+      w-design-vue:
+        specifier: workspace:*
+        version: link:../packages/design-vue
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: 'catalog:'
@@ -1868,6 +1895,22 @@ packages:
 
   '@iconify/utils@3.0.2':
     resolution: {integrity: sha512-EfJS0rLfVuRuJRn4psJHtK2A9TqVnkxPpHY6lYHiB9+8eSuudsxbwMiavocG45ujOo6FJ+CIRlRnlOGinzkaGQ==}
+
+  '@intlify/core-base@11.4.27':
+    resolution: {integrity: sha512-6xnEyXVXhQhLd1A8X7GqoumJVMKmyXK9GzK+cYNXFEdfQry8kSYW4TezOiPEK/isg25NDSptXA0s10sGj+KRMw==}
+    engines: {node: '>= 22'}
+
+  '@intlify/devtools-types@11.4.27':
+    resolution: {integrity: sha512-6am+17wo4jpCghwSw8xty6odT3sCMBwHEK2PtCTepdvOn4Ge+f6LEXD0tTaeHehppRzsCEqSwWG0mGKcdyaWDw==}
+    engines: {node: '>= 22'}
+
+  '@intlify/message-compiler@11.4.27':
+    resolution: {integrity: sha512-dXPsbRbhcVRtM7TZ7DWOTEfH7K1JqPYu71pRflDyYeSuwk8NBUGBmx0TJyLJ7cfP6stHcv8d9QkfzMQS96Msbg==}
+    engines: {node: '>= 22'}
+
+  '@intlify/shared@11.4.27':
+    resolution: {integrity: sha512-LkE3y48/xicwZXLCOjxrARo4gvsaZWMf96WFfKpI9Uw2SujWN45kojyZjnXcuZ65t/taWc9k7dsRIVmG8/Us0Q==}
+    engines: {node: '>= 22'}
 
   '@isaacs/balanced-match@4.0.1':
     resolution: {integrity: sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==}
@@ -4003,6 +4046,9 @@ packages:
     resolution: {integrity: sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==}
     deprecated: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
 
+  inherits@2.0.3:
+    resolution: {integrity: sha512-x00IRNXNy63jwGkJmzPigoySHbaqpNuzKbBOmzK+g2OdZpQ9w+sxCN+VSB3ja7IAge2OP2qpfxTjeNcyjmW1uw==}
+
   inherits@2.0.4:
     resolution: {integrity: sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==}
 
@@ -4741,6 +4787,9 @@ packages:
     resolution: {integrity: sha512-ypGJsmGtdXUOeM5u93TyeIEfEhM6s+ljAhrk5vAvSx8uyY/02OvrZnA0YNGUrPXfpJMgI1ODd3nwz8Npx4O4cg==}
     engines: {node: 20 || >=22}
 
+  path@0.12.7:
+    resolution: {integrity: sha512-aXXC6s+1w7otVF9UletFkFcDsJeO7lSZBPUQhtb5O0xJe8LtYhj/GxldoL09bBj9+ZmE2hNoHqQSFMN5fikh4Q==}
+
   pathe@0.2.0:
     resolution: {integrity: sha512-sTitTPYnn23esFR3RlqYBWn4c45WGeLcsKzQiUpXJAyfcWkolvlYpV8FLo7JishK946oQwMFUCHXQ9AjGPKExw==}
 
@@ -4871,6 +4920,10 @@ packages:
     resolution: {integrity: sha512-QQtaxnoDJeAkDvDKWCLiwIXkTgRhwYDEQCghU9Z6q03iyek/rxRh/2lC3HB7P8sWT2xC/y5JDctPLBIGzHKbhw==}
     engines: {node: '>=14'}
     hasBin: true
+
+  process@0.11.10:
+    resolution: {integrity: sha512-cdGef/drWFoydD1JsMzuFf8100nZl+GT+yacc2bEced5f9Rjk4z+WtFUTBu9PhOi9j/jfmBPu0mMEY4wIdAF8A==}
+    engines: {node: '>= 0.6.0'}
 
   prompts@2.4.2:
     resolution: {integrity: sha512-NxNv/kLguCA7p3jE8oL2aEBsrJWgAakBpgmgK6lpPWV+WuOmY6r2/zbAVnP+T8bQlA0nzHXSJSJW0Hq7ylaD2Q==}
@@ -5343,6 +5396,10 @@ packages:
   source-map-js@1.2.1:
     resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
     engines: {node: '>=0.10.0'}
+
+  source-map-js@1.3.0:
+    resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
+    engines: {node: '>=6.0.0'}
 
   source-map-resolve@0.5.3:
     resolution: {integrity: sha512-Htz+RnsXWk5+P2slx5Jh3Q66vhQj1Cllm0zvnaY98+NFx+Dv2CF/f5O/t8x+KaNdrdIAsruNzoh/KpialbqAnw==}
@@ -5817,6 +5874,9 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
+  util@0.10.4:
+    resolution: {integrity: sha512-0Pm9hTQ3se5ll1XihRic3FDIku70C+iHUdT/W926rSgHV5QgXsYbKZN8MSC3tJtSkhuROzvsQjAaFENRXr+19A==}
+
   validate-npm-package-license@3.0.4:
     resolution: {integrity: sha512-DpKm2Ui/xN7/HQKCtpZxoRWBhZ9Z0kqtygG8XCgNQ8ZlDnxuQmWhj566j8fN4Cu3/JmbhsDo7fcAJq4s9h27Ew==}
 
@@ -6084,6 +6144,12 @@ packages:
     engines: {node: ^14.17.0 || >=16.0.0}
     peerDependencies:
       eslint: '>=6.0.0'
+
+  vue-i18n@11.4.27:
+    resolution: {integrity: sha512-S/9wjfBvkYq6GbsIjM8Kmr7P5CT1Xw6jmS7cjAFeu/9KqVRECigvkIcV6BtaKUjaj8ocHIF5JVAO56xy+pFEFg==}
+    engines: {node: '>= 22'}
+    peerDependencies:
+      vue: ^3.0.0
 
   vue-router@4.5.1:
     resolution: {integrity: sha512-ogAF3P97NPm8fJsE4by9dwSYtDwXIY1nFY9T6DyQnGHd1E2Da94w9JIolpe42LJGIl0DwOHBi8TcRPlPGwbTtw==}
@@ -7550,6 +7616,24 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@intlify/core-base@11.4.27':
+    dependencies:
+      '@intlify/devtools-types': 11.4.27
+      '@intlify/message-compiler': 11.4.27
+      '@intlify/shared': 11.4.27
+
+  '@intlify/devtools-types@11.4.27':
+    dependencies:
+      '@intlify/core-base': 11.4.27
+      '@intlify/shared': 11.4.27
+
+  '@intlify/message-compiler@11.4.27':
+    dependencies:
+      '@intlify/shared': 11.4.27
+      source-map-js: 1.3.0
+
+  '@intlify/shared@11.4.27': {}
+
   '@isaacs/balanced-match@4.0.1': {}
 
   '@isaacs/brace-expansion@5.0.0':
@@ -8286,6 +8370,11 @@ snapshots:
     dependencies:
       vite: 6.3.5(@types/node@20.19.1)(jiti@2.4.2)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0)(yaml@2.8.0)
       vue: 3.5.16(typescript@5.8.3)
+
+  '@vitejs/plugin-vue@5.2.4(vite@6.3.5(@types/node@20.19.1)(jiti@2.4.2)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0)(yaml@2.8.0))(vue@3.5.32(typescript@5.8.3))':
+    dependencies:
+      vite: 6.3.5(@types/node@20.19.1)(jiti@2.4.2)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0)(yaml@2.8.0)
+      vue: 3.5.32(typescript@5.8.3)
 
   '@vitejs/plugin-vue@6.0.6(vite@5.4.19(@types/node@20.19.1)(sass-embedded@1.99.0)(sass@1.99.0)(terser@5.42.0))(vue@3.5.32(typescript@5.8.3))':
     dependencies:
@@ -10102,6 +10191,8 @@ snapshots:
       once: 1.4.0
       wrappy: 1.0.2
 
+  inherits@2.0.3: {}
+
   inherits@2.0.4: {}
 
   internal-slot@1.1.0:
@@ -10842,6 +10933,11 @@ snapshots:
       lru-cache: 11.1.0
       minipass: 7.1.2
 
+  path@0.12.7:
+    dependencies:
+      process: 0.11.10
+      util: 0.10.4
+
   pathe@0.2.0: {}
 
   pathe@2.0.3: {}
@@ -10865,6 +10961,16 @@ snapshots:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.16(typescript@5.8.3)
       vue-demi: 0.14.10(vue@3.5.16(typescript@5.8.3))
+    optionalDependencies:
+      typescript: 5.8.3
+    transitivePeerDependencies:
+      - '@vue/composition-api'
+
+  pinia@2.3.1(typescript@5.8.3)(vue@3.5.32(typescript@5.8.3)):
+    dependencies:
+      '@vue/devtools-api': 6.6.4
+      vue: 3.5.32(typescript@5.8.3)
+      vue-demi: 0.14.10(vue@3.5.32(typescript@5.8.3))
     optionalDependencies:
       typescript: 5.8.3
     transitivePeerDependencies:
@@ -10971,6 +11077,8 @@ snapshots:
   prelude-ls@1.2.1: {}
 
   prettier@3.5.3: {}
+
+  process@0.11.10: {}
 
   prompts@2.4.2:
     dependencies:
@@ -11504,6 +11612,8 @@ snapshots:
 
   source-map-js@1.2.1: {}
 
+  source-map-js@1.3.0: {}
+
   source-map-resolve@0.5.3:
     dependencies:
       atob: 2.1.2
@@ -12023,6 +12133,10 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
+  util@0.10.4:
+    dependencies:
+      inherits: 2.0.3
+
   validate-npm-package-license@3.0.4:
     dependencies:
       spdx-correct: 3.2.0
@@ -12377,6 +12491,10 @@ snapshots:
     dependencies:
       vue: 3.5.16(typescript@5.8.3)
 
+  vue-demi@0.14.10(vue@3.5.32(typescript@5.8.3)):
+    dependencies:
+      vue: 3.5.32(typescript@5.8.3)
+
   vue-eslint-parser@9.4.3(eslint@9.29.0(jiti@2.4.2)):
     dependencies:
       debug: 4.4.1
@@ -12390,10 +12508,23 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  vue-i18n@11.4.27(vue@3.5.32(typescript@5.8.3)):
+    dependencies:
+      '@intlify/core-base': 11.4.27
+      '@intlify/devtools-types': 11.4.27
+      '@intlify/shared': 11.4.27
+      '@vue/devtools-api': 6.6.4
+      vue: 3.5.32(typescript@5.8.3)
+
   vue-router@4.5.1(vue@3.5.16(typescript@5.8.3)):
     dependencies:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.16(typescript@5.8.3)
+
+  vue-router@4.5.1(vue@3.5.32(typescript@5.8.3)):
+    dependencies:
+      '@vue/devtools-api': 6.6.4
+      vue: 3.5.32(typescript@5.8.3)
 
   vue-template-compiler@2.7.16:
     dependencies:

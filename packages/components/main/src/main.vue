@@ -6,8 +6,8 @@
 
 <script>
 export default {
-  name: 'w-main'
-};
+  name: 'WMain'
+}
 </script>
 
 <style lang="scss">

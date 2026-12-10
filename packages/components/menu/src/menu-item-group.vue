@@ -9,7 +9,7 @@
 
 <script lang="ts">
 export default {
-  name: 'w-menu-item-group'
+  name: 'WMenuItemGroup'
 }
 </script>
 

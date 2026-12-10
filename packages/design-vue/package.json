@@ -21,8 +21,8 @@
     "./es/*": "./es/*",
     "./lib/*": "./lib/*",
     "./resolver": {
-      "import": "./es/resolver/index.js",
-      "require": "./lib/resolver/index.js"
+      "import": "./es/resolver.js",
+      "require": "./lib/resolver.js"
     }
   },
   "files": [
@@ -77,11 +77,7 @@
   },
   "homepage": "https://github.com/weijuer/w-design-vue/tree/master/#readme",
   "bugs": "https://github.com/weijuer/w-design-vue/issues",
-  "dependencies": {
-    "@w-design/eslint-config": "workspace:^",
-    "@w-design/hooks": "workspace:^",
-    "@w-design/utils": "workspace:^"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^9.18.0",
     "@rollup/plugin-babel": "^6.0.4",

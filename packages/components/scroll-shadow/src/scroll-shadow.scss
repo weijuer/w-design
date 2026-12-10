@@ -1,6 +1,7 @@
 @use '../../_common/index';
 
-:root {
+:root,
+:host {
   --w-scroll-shadow-size: 2.25rem;
 }
 

@@ -1,37 +1,37 @@
-import { type PropType, ExtractPropTypes } from 'vue'
-import { Size, Type } from '../../_utils'
+import type { ExtractPropTypes, PropType } from 'vue'
+import type { Size, Type } from '../../_utils'
 
 export type AttrType = 'button' | 'submit' | 'reset'
 
 export const buttonProps = {
-    type: {
-        type: String as PropType<Type>,
-        dafault: 'default'
-    },
-    size: String as PropType<Size>,
-    icon: {
-        type: String,
-        default: ''
-    },
-    attrType: {
-        type: String as PropType<AttrType>,
-        default: 'button'
-    },
-    flashed: Boolean,
-    ringed: Boolean,
-    outlined: Boolean,
-    block: Boolean,
-    loading: Boolean,
-    disabled: Boolean,
-    light: Boolean,
-    autofocus: Boolean,
-    dashed: Boolean,
-    round: Boolean,
-    circle: Boolean
+  type: {
+    type: String as PropType<Type>,
+    default: 'default'
+  },
+  size: String as PropType<Size>,
+  icon: {
+    type: String,
+    default: ''
+  },
+  attrType: {
+    type: String as PropType<AttrType>,
+    default: 'button'
+  },
+  flashed: Boolean,
+  ringed: Boolean,
+  outlined: Boolean,
+  block: Boolean,
+  loading: Boolean,
+  disabled: Boolean,
+  light: Boolean,
+  autofocus: Boolean,
+  dashed: Boolean,
+  round: Boolean,
+  circle: Boolean
 }
 
 export const buttonEmits = {
-    click: (evt: MouseEvent) => evt instanceof MouseEvent
+  click: (evt: MouseEvent) => evt instanceof MouseEvent
 }
 
 export type ButtonProps = ExtractPropTypes<typeof buttonProps>

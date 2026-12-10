@@ -14,7 +14,7 @@ const active = ref('1')
 </script>
 
 <template>
-  <WMenu v-model="active">
+  <WMenu v-model="active" mode="horizontal">
     <WMenuItem name="1">菜单项一</WMenuItem>
     <WMenuItem name="2">菜单项二</WMenuItem>
     <WMenuItem name="3">菜单项三</WMenuItem>

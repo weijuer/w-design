@@ -20,11 +20,12 @@ import { WGrid, WGridItem } from 'w-design-vue'
 </template>
 
 <style scoped>
-:deep(.w-grid-item) {
-  background: #409eff;
-  color: white;
+.w-grid__item {
+  background: var(--color-primary, #4827ec);
+  color: #ffffff;
   padding: 16px;
   text-align: center;
+  border-radius: 6px;
 }
 </style>
 ```
@@ -49,11 +50,12 @@ import { WGrid, WGridItem } from 'w-design-vue'
 </template>
 
 <style scoped>
-:deep(.w-grid-item) {
-  background: #67c23a;
-  color: white;
+.w-grid__item {
+  background: var(--color-success, #52c41a);
+  color: #ffffff;
   padding: 16px;
   text-align: center;
+  border-radius: 6px;
 }
 </style>
 ```

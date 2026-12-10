@@ -5,6 +5,7 @@
   <teleport to="body">
     <transition name="fade-out">
       <div
+        v-show="visible"
         class="w-tooltip"
         ref="popperRef"
         :class="tooltipClass"

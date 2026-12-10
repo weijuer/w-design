@@ -1,35 +1,35 @@
-import { PropType, type ExtractPropTypes } from 'vue'
+import type { ExtractPropTypes, PropType } from 'vue'
 
 export type KbdKey =
-    | 'command'
-    | 'shift'
-    | 'ctrl'
-    | 'option'
-    | 'enter'
-    | 'delete'
-    | 'escape'
-    | 'tab'
-    | 'capslock'
-    | 'up'
-    | 'right'
-    | 'down'
-    | 'left'
-    | 'pageup'
-    | 'pagedown'
-    | 'home'
-    | 'end'
-    | 'help'
-    | 'space'
+  | 'command'
+  | 'shift'
+  | 'ctrl'
+  | 'option'
+  | 'enter'
+  | 'delete'
+  | 'escape'
+  | 'tab'
+  | 'capslock'
+  | 'up'
+  | 'right'
+  | 'down'
+  | 'left'
+  | 'pageup'
+  | 'pagedown'
+  | 'home'
+  | 'end'
+  | 'help'
+  | 'space'
 
 export const keyboardProps = {
-    keys: {
-        type: [String, Array] as PropType<KbdKey | KbdKey[]>,
-        default: ''
-    },
-    className: {
-        type: String,
-        default: ''
-    }
+  keys: {
+    type: [String, Array] as PropType<KbdKey | KbdKey[]>,
+    default: ''
+  },
+  className: {
+    type: String,
+    default: ''
+  }
 }
 
 export const keyboardEmits = ['click']

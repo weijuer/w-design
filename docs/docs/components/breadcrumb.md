@@ -1,41 +1,64 @@
 # Breadcrumb 面包屑
 
-用于显示当前页面在层级结构中的位置。
+显示当前页面的路径，快速返回之前的任意页面。
 
 ## 基础用法
 
 ```vue preview
 <script setup lang="ts">
 import { WBreadcrumb, WBreadcrumbItem } from 'w-design-vue'
-
 </script>
 
 <template>
   <WBreadcrumb>
-    <WBreadcrumbItem>首页</WBreadcrumbItem>
-    <WBreadcrumbItem>组件</WBreadcrumbItem>
-    <WBreadcrumbItem active>面包屑</WBreadcrumbItem>
+    <WBreadcrumbItem><a href="#/">首页</a></WBreadcrumbItem>
+    <WBreadcrumbItem><a href="#/components">组件库</a></WBreadcrumbItem>
+    <WBreadcrumbItem>Breadcrumb 面包屑</WBreadcrumbItem>
   </WBreadcrumb>
 </template>
 ```
 
+## 自定义分隔符
+
+```vue preview
+<script setup lang="ts">
+import { WBreadcrumb, WBreadcrumbItem } from 'w-design-vue'
+</script>
+
+<template>
+  <div class="demo-col">
+    <WBreadcrumb separator="/">
+      <WBreadcrumbItem><a href="#/">首页</a></WBreadcrumbItem>
+      <WBreadcrumbItem><a href="#/guide">开发指南</a></WBreadcrumbItem>
+      <WBreadcrumbItem>主题定制</WBreadcrumbItem>
+    </WBreadcrumb>
+    <WBreadcrumb separator="›">
+      <WBreadcrumbItem><a href="#/">控制台</a></WBreadcrumbItem>
+      <WBreadcrumbItem><a href="#/users">用户管理</a></WBreadcrumbItem>
+      <WBreadcrumbItem>权限详情</WBreadcrumbItem>
+    </WBreadcrumb>
+  </div>
+</template>
+
+<style scoped>
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+</style>
+```
+
 ## Props
 
-### Breadcrumb
+### WBreadcrumb Props
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| separator | `string` | `'/'` | 分隔符 |
-
-### BreadcrumbItem
-
-| 属性 | 类型 | 默认值 | 说明 |
-|------|------|--------|------|
-| active | `boolean` | `false` | 是否当前页 |
+| separator | `string` | `'•'` | 分隔符字符 |
 
 ## Slots
 
 | 名称 | 说明 |
 |------|------|
-| default | 内容 |
-| separator | 自定义分隔符 |
+| default | `WBreadcrumbItem` 子项 |

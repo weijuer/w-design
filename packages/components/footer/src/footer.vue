@@ -6,7 +6,7 @@
 
 <script>
 export default {
-  name: 'w-footer',
+  name: 'WFooter'
 }
 </script>
 
@@ -20,7 +20,8 @@ defineProps({
 </script>
 
 <style lang="scss">
-:root {
+:root,
+:host {
   --w-footer-height: 24px;
 }
 
@@ -28,7 +29,7 @@ defineProps({
   flex: 0 0 auto;
   padding: 24px 50px;
   height: var(--w-footer-height, 24px);
-  color: rgba(0, 0, 0, .65);
+  color: rgba(0, 0, 0, 0.65);
   font-size: 14px;
   background: #f0f2f5;
 }

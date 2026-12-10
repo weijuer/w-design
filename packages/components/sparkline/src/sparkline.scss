@@ -1,0 +1,34 @@
+:root,
+:host {
+  --w-sparkline-transition: 0.2s ease;
+}
+
+.w-sparkline {
+  position: relative;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+
+  &__svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  &__line,
+  &__area,
+  &__bar,
+  &__dot {
+    transition: all var(--w-sparkline-transition);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-sparkline__line,
+  .w-sparkline__area,
+  .w-sparkline__bar,
+  .w-sparkline__dot {
+    transition: none;
+  }
+}

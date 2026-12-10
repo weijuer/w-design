@@ -1,51 +1,96 @@
 .w-details {
+  width: 100%;
+  border: 1px solid var(--w-border-color, #e5e7eb);
+  border-radius: var(--w-radius-medium, 10px);
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #1f2937);
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-primary, #4827ec) 40%, var(--w-border-color, #e5e7eb));
+  }
+
   &__summary {
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
     list-style: none;
     cursor: pointer;
     user-select: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
 
-    &:hover {
-      color: var(--color-primary);
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    &:focus {
-      outline: 2px solid rgba(72, 39, 236, 0.2);
-      outline-offset: 4px;
+    &:hover {
+      color: var(--color-primary, #4827ec);
+      background-color: var(--w-fill-light, rgba(0, 0, 0, 0.02));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: -2px;
     }
 
     &-content {
       display: flex;
       align-items: center;
+      gap: 8px;
     }
 
     &-icon {
-      --size: 1em;
+      --size: 10px;
 
-      margin-right: 6px;
-      height: 1em;
-      width: 1em;
+      height: var(--size);
+      width: var(--size);
       display: inline-block;
-      color: inherit;
+      color: var(--w-text-secondary, #6b7280);
       fill: currentColor;
       font-size: var(--size);
       line-height: 1;
       flex-shrink: 0;
-      max-width: initial;
-      transition: transform 0.2s;
-      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
     }
 
     &[aria-expanded='true'] {
+      border-bottom: 1px solid var(--w-border-color, #e5e7eb);
+
       .w-details__summary-icon {
         transform: rotate(90deg);
+        color: var(--color-primary, #4827ec);
       }
     }
   }
 
   &__content {
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--w-text-secondary, #4b5563);
+
+    > p {
+      margin: 0;
+
+      & + p {
+        margin-top: 6px;
+      }
+    }
+
     &[aria-hidden='true'] {
       display: none;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-details,
+  .w-details__summary,
+  .w-details__summary-icon {
+    transition: none !important;
   }
 }

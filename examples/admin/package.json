@@ -1,0 +1,25 @@
+{
+  "name": "@w-design/example-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "W.Design Vue Admin Dashboard Example",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pinia": "^2.3.1",
+    "vue": "^3.5.16",
+    "vue-i18n": "^11.4.27",
+    "vue-router": "^4.5.1",
+    "w-design-vue": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.1",
+    "@vitejs/plugin-vue": "^5.2.4",
+    "path": "^0.12.7",
+    "vite": "^6.3.5"
+  }
+}

@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-checkbox-radius: 4px;
   --w-checkbox-size: 20px;
   --w-checkbox-checked-color: var(--color-primary);
@@ -133,6 +134,22 @@ $checkbox-sizes: (
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
       transition: transform 0.3s;
+    }
+  }
+
+  &.is-indeterminate {
+    .w-checkbox__marker {
+      color: var(--w-checkbox-checked-color);
+      border-color: var(--w-checkbox-checked-color);
+
+      &::before {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      &-icon path {
+        stroke-dashoffset: 0;
+      }
     }
   }
 

@@ -1,4 +1,4 @@
-import { type PropType } from 'vue'
+import type { PropType } from 'vue'
 
 export type Numeric = string | number
 export type RecordType = Record<string, any>

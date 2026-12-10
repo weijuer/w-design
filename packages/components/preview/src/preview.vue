@@ -11,7 +11,7 @@
         </slot>
       </div>
       <div v-if="$slots.code" class="w-preview__meta-actions">
-        <w-button icon="delete" @click="onClick"></w-button>
+        <w-button icon="delete" @click="onClick" />
       </div>
     </div>
     <div v-if="$slots.code" class="w-preview__code" :aria-hidden="!expanded">
@@ -28,7 +28,8 @@ export default {
 
 <script setup lang="ts">
 // import { computed, useSlots } from 'vue'
-import { previewProps, previewEmits } from './interface'
+import WButton from '../../button'
+import { previewEmits, previewProps } from './interface'
 import { usePreview } from './usePreview'
 
 const props = defineProps(previewProps)

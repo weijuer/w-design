@@ -1,0 +1,40 @@
+.w-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--w-radius-small, 8px);
+
+  &.is-focusable {
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--w-fill-light, #f3f4f6);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--w-text-color, #111827);
+  }
+
+  &__description {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--w-text-secondary, #6b7280);
+  }
+}

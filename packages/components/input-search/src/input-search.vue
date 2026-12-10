@@ -2,7 +2,7 @@
   <w-input ref="_ref" class="w-input-search" v-bind="$attrs" :readonly="loading">
     <template #end>
       <w-button size="small" :loading="loading" class="w-input-search__btn" @click="onSearch">
-        <w-icon v-if="!loading" name="search"></w-icon>
+        <w-icon v-if="!loading" name="search" />
       </w-button>
     </template>
   </w-input>
@@ -19,7 +19,7 @@ export default {
 import WIcon from '../../icon'
 import WButton from '../../button'
 import WInput from '../../input'
-import { inputSearchProps, inputSearchEmits } from './interface'
+import { inputSearchEmits, inputSearchProps } from './interface'
 import { useInputSearch } from './useInputSearch'
 
 const props = defineProps(inputSearchProps)

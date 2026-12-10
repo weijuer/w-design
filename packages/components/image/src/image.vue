@@ -1,6 +1,14 @@
 <template>
   <div class="w-image" :class="imageClass" :style="imageStyle">
-    <img class="w-image__img" :style="imgStyle" :loading="loading" :srcset="srcSet" :src="src" :alt="alt" role="img" />
+    <img
+      class="w-image__img"
+      :style="imgStyle"
+      :loading="loading"
+      :srcset="srcSet"
+      :src="src"
+      :alt="alt"
+      role="img"
+    />
   </div>
 </template>
 
@@ -12,7 +20,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { imageProps, imageEmits } from './interface'
+import { imageEmits, imageProps } from './interface'
 import { useImage } from './useImage'
 
 const props = defineProps(imageProps)

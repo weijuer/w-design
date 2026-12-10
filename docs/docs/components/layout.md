@@ -23,33 +23,36 @@ import { WLayout, WHeader, WMain, WFooter, WAside } from 'w-design-vue'
 
 <style scoped>
 .demo-layout {
-  height: 200px;
+  width: 100%;
+  min-height: 220px;
 }
 
-:deep(.w-header),
-:deep(.w-footer) {
-  background: #409eff;
-  color: white;
+.w-header,
+.w-footer {
+  background: var(--color-primary, #4827ec);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-:deep(.w-aside) {
-  background: #545c64;
-  color: white;
-  width: 200px;
+.w-aside {
+  background: var(--color-info, #1890ff);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 120px;
 }
 
-:deep(.w-main) {
-  background: #f5f5f5;
+.w-main {
+  background: var(--w-fill-light, #f5f5f5);
+  color: var(--w-text-color, #1f2937);
   flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 120px;
 }
 </style>
 ```

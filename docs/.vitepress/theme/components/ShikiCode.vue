@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { codeToHtml } from 'shiki'
 
 const props = defineProps<{
@@ -42,7 +42,11 @@ async function highlight() {
     }
   })
 
-  if (version === highlightVersion) highlighted.value = html
+  if (version === highlightVersion) {
+    highlighted.value = html
+    await nextTick()
+    syncScroll()
+  }
 }
 
 async function copyCode() {
@@ -70,7 +74,6 @@ function syncScroll() {
   if (!textarea.value || !highlightScroller.value) return
 
   highlightScroller.value.scrollTop = textarea.value.scrollTop
-  highlightScroller.value.scrollLeft = textarea.value.scrollLeft
 }
 
 async function writeClipboard(value: string) {

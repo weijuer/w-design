@@ -5,26 +5,25 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from 'vue'
 
 defineOptions({
-  name: 'w-container'
-});
+  name: 'WContainer'
+})
 
 const props = defineProps({
   direction: {
     type: String,
     default: ''
   }
-});
+})
 
 const isVertical = computed(() => {
   if (props.direction === 'vertical') {
-    return true;
-  } else if (props.direction === 'horizontal') {
-    return false;
+    return true
   }
-});
+  return false
+})
 </script>
 
 <style lang="scss">

@@ -2,7 +2,8 @@
 @use '../../_common/var' as *;
 @use '../../_common/mixin' as *;
 
-:root {
+:root,
+:host {
   --w-pagination-size: 2.25rem;
 }
 

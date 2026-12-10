@@ -3,7 +3,11 @@
     <ol class="w-pagination__list">
       <li
         v-if="!simple"
-        :class="['w-pagination__item', 'w-pagination__item-shuttle', { 'w-pagination__item-disabled': disabled }]"
+        :class="[
+          'w-pagination__item',
+          'w-pagination__item-shuttle',
+          { 'w-pagination__item-disabled': disabled }
+        ]"
         :style="shuttleStyle"
       >
         <span>{{ _current }}</span>
@@ -19,13 +23,13 @@
           rel="nofollow"
           aria-label="Go to prev"
         >
-          <w-icon name="arrow-left"></w-icon>
+          <w-icon name="arrow-left" />
         </a>
       </li>
       <template v-if="simple">
         <li>
           <span class="w-pagination__jumper">
-            <w-input-number v-model="_current" :controls="false" :min="1" :max="totalPage"></w-input-number>
+            <w-input-number v-model="_current" :controls="false" :min="1" :max="totalPage" />
             <em>/ {{ totalPage }}</em>
           </span>
         </li>
@@ -37,7 +41,10 @@
             rel="nofollow"
             :class="[
               'w-pagination__item',
-              { 'w-pagination__item-selected': isActive(page), 'w-pagination__item-disabled': disabled }
+              {
+                'w-pagination__item-selected': isActive(page),
+                'w-pagination__item-disabled': disabled
+              }
             ]"
             :aria-label="'Go to page ' + page"
             @click="onChange(page, $event)"
@@ -59,10 +66,10 @@
             >
               <path
                 d="M797.1 769a31.88 31.88 0 0 0-9.42-22.67L552.5 512l235.18-234.29a32 32 0 1 0-45.17-45.34l-240.87 240a56 56 0 0 0 0 79.34l240.87 240A32 32 0 0 0 797.1 769z"
-              ></path>
+              />
               <path
                 d="M538.84 769a31.88 31.88 0 0 0-9.42-22.67L294.24 512l235.18-234.29a32 32 0 1 0-45.16-45.34l-240.88 240a56 56 0 0 0 0 79.34l240.88 240A32 32 0 0 0 538.84 769z"
-              ></path>
+              />
             </svg>
             <svg
               v-else
@@ -73,10 +80,10 @@
             >
               <path
                 d="M226.9 769a31.88 31.88 0 0 1 9.42-22.67L471.5 512 236.32 277.71a32 32 0 1 1 45.17-45.34l240.87 240a56 56 0 0 1 0 79.34l-240.87 240A32 32 0 0 1 226.9 769z"
-              ></path>
+              />
               <path
                 d="M485.16 769a31.88 31.88 0 0 1 9.42-22.67L729.76 512 494.58 277.71a32 32 0 1 1 45.16-45.34l240.88 240a56 56 0 0 1 0 79.34l-240.88 240A32 32 0 0 1 485.16 769z"
-              ></path>
+              />
             </svg>
           </span>
         </li>
@@ -92,7 +99,7 @@
           rel="nofollow"
           aria-label="Go to next"
         >
-          <w-icon name="arrow-right"></w-icon>
+          <w-icon name="arrow-right" />
         </a>
       </li>
     </ol>
@@ -107,6 +114,7 @@ export default {
 
 <script lang="ts" setup>
 import WIcon from '../../icon'
+import WInputNumber from '../../input-number'
 import { paginationEmits, paginationProps } from './interface'
 import { usePagination } from './usePagination'
 

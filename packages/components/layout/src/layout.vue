@@ -6,19 +6,17 @@
 
 <script>
 export default {
-  name: 'w-layout'
-};
+  name: 'WLayout'
+}
 </script>
 
 <script setup>
-import { computed } from 'vue';
-
-const props = defineProps({
+defineProps({
   hasAside: {
     type: Boolean,
     default: false
   }
-});
+})
 </script>
 
 <style lang="scss">
@@ -26,10 +24,12 @@ const props = defineProps({
   display: flex;
   flex: auto;
   flex-direction: column;
+  width: 100%;
   min-height: 100%;
-  background: #f0f2f5;
+  background: var(--color-bg-dark, #f0f2f5);
 
-  &--has-aside {
+  &--has-aside,
+  &:has(> .w-aside) {
     flex-direction: row;
   }
 }

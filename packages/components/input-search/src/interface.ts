@@ -1,10 +1,10 @@
-import { type ExtractPropTypes } from 'vue'
+import type { ExtractPropTypes } from 'vue'
 
 export const inputSearchProps = {
-    enterButton: {
-        type: [String, Object]
-    },
-    loading: Boolean
+  enterButton: {
+    type: [String, Object]
+  },
+  loading: Boolean
 }
 
 export const inputSearchEmits = ['search']

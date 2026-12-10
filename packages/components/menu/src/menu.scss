@@ -1,12 +1,16 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --menu-item-height: 44px;
 }
 
 .w-menu__list {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   gap: 0.125rem;
   list-style: none;
 
@@ -30,9 +34,13 @@
       height: var(--menu-item-height);
       font-size: var(--w-font-size-medium);
       border-radius: var(--w-radius-medium);
-      color: hsla(var(--color-contrast-high-hsl), 0.9);
+      color: var(--w-text-color, #1f2937);
       text-decoration: none;
       transition: all 0.2s;
+
+      &:hover {
+        background: var(--w-hover-bg, #f3f4f6);
+      }
 
       &.has-icon {
         padding-left: 0.485rem;

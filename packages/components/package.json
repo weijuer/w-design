@@ -1,16 +1,21 @@
 {
-    "name": "@w-design/components",
-    "version": "1.0.0",
-    "description": "Reusable UI components library",
-    "main": "index.ts",
-    "module": "index.ts",
-    "unpkg": "index.js",
-    "jsdelivr": "index.js",
-    "types": "index.d.ts",
-    "peerDependencies": {
-        "vue": "^3.2.0"
-    },
-    "sideEffects": [
-        "*/style/*"
-    ]
+  "name": "@w-design/components",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reusable UI components library",
+  "main": "index.ts",
+  "module": "index.ts",
+  "unpkg": "index.js",
+  "jsdelivr": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "peerDependencies": {
+    "vue": "^3.2.0"
+  },
+  "sideEffects": [
+    "*/style/*"
+  ]
 }

@@ -1,4 +1,5 @@
-:root {
+:root,
+:host {
   --w-divider-gap: 16px;
   --w-divider-margin: 16px 0;
   --w-divider-text-color: #969799;
@@ -31,6 +32,24 @@
     &::before,
     &::after {
       border-style: dashed;
+    }
+  }
+
+  &.w-divider__vertical {
+    width: auto;
+    height: 1em;
+    display: inline-flex;
+    vertical-align: middle;
+    margin: 0 8px;
+
+    &::before {
+      height: 100%;
+      width: 1px;
+      border-width: 0 0 0 var(--w-border-width);
+    }
+
+    &::after {
+      display: none;
     }
   }
 

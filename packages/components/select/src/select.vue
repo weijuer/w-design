@@ -1,44 +1,70 @@
 <template>
-  <div ref="_ref" class="w-select" aria-label="Select" :class="selectClass">
-    <w-button readonly :disabled="isDisabled" @click="onToggle">
-      {{ selectedText }}
+  <div ref="_ref" class="w-select" :class="selectClass">
+    <w-button
+      class="w-select__trigger"
+      :disabled="isDisabled"
+      role="combobox"
+      :aria-label="label || placeholder || 'Select option'"
+      aria-haspopup="listbox"
+      :aria-expanded="isExpanded"
+      @click="onToggle"
+    >
+      <span class="w-select__value" :class="{ 'is-placeholder': !selectedText }">
+        {{ selectedText }}
+      </span>
       <template #end>
-        <w-icon class="w-select__loading" v-if="loading" name="loading"></w-icon>
-        <w-icon v-else :class="{ 'is-expanded': isExpanded }" name="arrow-down"></w-icon>
+        <w-icon class="w-select__loading" v-if="loading" name="loading" />
+        <w-icon v-else :class="{ 'is-expanded': isExpanded }" name="arrow-down" />
       </template>
     </w-button>
-    <div class="w-select__dropdown" :aria-expanded="isExpanded">
-      <slot>
-        <template v-if="isOptGroup">
-          <w-select-option-group v-for="group of optionGroupList" :key="group.label" :label="group.label">
+    <Teleport :to="teleportTarget">
+      <div
+        v-show="isExpanded"
+        ref="dropdownRef"
+        class="w-select__dropdown"
+        :style="dropdownStyle"
+        role="listbox"
+        :aria-expanded="isExpanded"
+        :aria-multiselectable="isMultiple"
+      >
+        <slot>
+          <template v-if="isOptGroup">
+            <w-select-option-group
+              v-for="group of optionGroupList"
+              :key="group.label"
+              :label="group.label"
+            >
+              <w-select-option
+                v-for="option in group.options"
+                :name="name"
+                :key="option.value"
+                :value="option.value"
+                :label="String(option.label)"
+                :selected="isSelected(option.value)"
+                :disabled="option.disabled"
+                @select="updateValue(option.value)"
+              >
+                {{ option.label }}
+              </w-select-option>
+            </w-select-option-group>
+          </template>
+          <transition-group v-else name="dropdown" tag="ul" class="w-select__list">
             <w-select-option
-              v-for="option in group.options"
+              v-for="option in optionList"
               :name="name"
-              :key="option.label"
+              :key="option.value"
               :value="option.value"
+              :label="String(option.label)"
               :selected="isSelected(option.value)"
               :disabled="option.disabled"
               @select="updateValue(option.value)"
             >
               {{ option.label }}
             </w-select-option>
-          </w-select-option-group>
-        </template>
-        <transition-group v-else name="dropdown" tag="ul" class="w-select__list" role="listbox">
-          <w-select-option
-            v-for="option in optionList"
-            :name="name"
-            :key="option.label"
-            :value="option.value"
-            :selected="isSelected(option.value)"
-            :disabled="option.disabled"
-            @select="updateValue(option.value)"
-          >
-            {{ option.label }}
-          </w-select-option>
-        </transition-group>
-      </slot>
-    </div>
+          </transition-group>
+        </slot>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -49,6 +75,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import WButton from '../../button'
 import WIcon from '../../icon'
 import WSelectOptionGroup from './select-option-group.vue'
@@ -63,6 +90,7 @@ const {
   _ref,
   selectClass,
   isOptGroup,
+  isMultiple,
   isExpanded,
   isDisabled,
   selectedText,
@@ -72,6 +100,90 @@ const {
   isSelected,
   updateValue
 } = useSelect(props, emit)
+
+const dropdownRef = ref<HTMLElement | null>(null)
+const dropdownPos = ref({ top: 0, left: 0, width: 200 })
+
+const teleportTarget = computed<string | ShadowRoot>(() => {
+  if (typeof document === 'undefined') return 'body'
+  const root = _ref.value?.getRootNode?.()
+  if (root && typeof ShadowRoot !== 'undefined' && root instanceof ShadowRoot) {
+    return root
+  }
+  return 'body'
+})
+
+const dropdownStyle = computed(() => ({
+  top: `${dropdownPos.value.top}px`,
+  left: `${dropdownPos.value.left}px`,
+  minWidth: `${dropdownPos.value.width}px`
+}))
+
+const updatePosition = () => {
+  if (!_ref.value || typeof window === 'undefined') return
+  const rect = _ref.value.getBoundingClientRect()
+  const dropdownHeight = dropdownRef.value?.getBoundingClientRect().height ?? 288
+  const dropdownWidth = Math.max(rect.width, 160)
+  const gap = 4
+  const below = window.innerHeight - rect.bottom
+  const top =
+    below < dropdownHeight + gap && rect.top > below
+      ? Math.max(8, rect.top - dropdownHeight - gap)
+      : Math.min(rect.bottom + gap, window.innerHeight - dropdownHeight - 8)
+  dropdownPos.value = {
+    top,
+    left: Math.max(8, Math.min(rect.left, window.innerWidth - dropdownWidth - 8)),
+    width: dropdownWidth
+  }
+}
+
+const onDocClick = (e: MouseEvent) => {
+  if (!isExpanded.value) return
+  const path = e.composedPath?.() ?? []
+  const insideTrigger =
+    _ref.value && (path.includes(_ref.value) || _ref.value.contains(e.target as Node))
+  const insideDropdown =
+    dropdownRef.value &&
+    (path.includes(dropdownRef.value) || dropdownRef.value.contains(e.target as Node))
+  if (!insideTrigger && !insideDropdown) {
+    isExpanded.value = false
+  }
+}
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (isExpanded.value && e.key === 'Escape') {
+    e.preventDefault()
+    isExpanded.value = false
+    _ref.value?.querySelector('button')?.focus()
+  }
+}
+
+watch(isExpanded, async val => {
+  if (val) {
+    await nextTick()
+    updatePosition()
+    if (typeof window !== 'undefined') {
+      window.addEventListener('scroll', updatePosition, true)
+      window.addEventListener('resize', updatePosition)
+      document.addEventListener('click', onDocClick, true)
+      document.addEventListener('keydown', onKeydown)
+    }
+  } else if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', updatePosition, true)
+    window.removeEventListener('resize', updatePosition)
+    document.removeEventListener('click', onDocClick, true)
+    document.removeEventListener('keydown', onKeydown)
+  }
+})
+
+onBeforeUnmount(() => {
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', updatePosition, true)
+    window.removeEventListener('resize', updatePosition)
+    document.removeEventListener('click', onDocClick, true)
+    document.removeEventListener('keydown', onKeydown)
+  }
+})
 </script>
 
 <style src="./select.scss" lang="scss" />

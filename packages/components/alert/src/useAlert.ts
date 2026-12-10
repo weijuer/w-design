@@ -1,39 +1,43 @@
-import { SetupContext, computed, ref } from 'vue'
-import { type AlertProps, AlertEmits } from './interface'
+import { type SetupContext, computed, ref } from 'vue'
+import type { AlertEmits, AlertProps } from './interface'
 
 export const useAlert = (props: AlertProps, emit: SetupContext<AlertEmits>['emit']) => {
-    const isActive = ref(true)
+  const isActive = ref(true)
 
-    const alertClass = computed(() => {
-        const { className, type } = props
+  const alertClass = computed(() => {
+    const { className, type } = props
 
-        return [className, type ? 'w-alert__' + type : '', { active: isActive.value }]
-    })
+    return [className, type ? 'w-alert__' + type : '', { active: isActive.value }]
+  })
 
-    const alertIconName = computed(() => {
-        const { type } = props
+  const alertIconName = computed(() => {
+    const { type } = props
 
-        switch (type) {
-            case 'default':
-            case 'primary':
-            case 'info':
-                return 'info-outlined'
-            case 'success':
-                return 'check-outlined'
-            case 'warning':
-            case 'danger':
-                return 'exclamation-outlined'
-        }
-    })
-
-    const onClose = () => {
-        isActive.value = false
-        emit('close')
+    switch (type) {
+      case 'default':
+      case 'primary':
+      case 'info':
+        return 'info-outlined'
+      case 'success':
+        return 'check-outlined'
+      case 'warning':
+      case 'danger':
+      case 'error':
+        return 'exclamation-outlined'
+      default:
+        return 'info-outlined'
     }
+  })
 
-    return {
-        alertClass,
-        alertIconName,
-        onClose
-    }
+  const onClose = () => {
+    isActive.value = false
+    emit('close')
+  }
+
+  return {
+    isActive,
+    alertClass,
+    alertIconName,
+    onClose
+  }
 }

@@ -10,8 +10,7 @@
         @click="onDecrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      >
-      </w-button>
+      />
       <w-button
         icon="plus"
         class="w-input-number__btn w-input-number__btn-plus"
@@ -20,8 +19,7 @@
         @click="onIncrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      >
-      </w-button>
+      />
     </template>
     <div v-if="controls && !splitted" class="w-input-number__btns">
       <w-button
@@ -31,8 +29,7 @@
         @click="onIncrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      >
-      </w-button>
+      />
       <w-button
         icon="arrow-down"
         class="w-input-number__btn"
@@ -40,8 +37,7 @@
         @click="onDecrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      >
-      </w-button>
+      />
     </div>
   </div>
 </template>

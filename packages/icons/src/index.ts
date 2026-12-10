@@ -1,1 +1,1 @@
-import 'virtual:svg-icons-register'
+export { iconMap, type IconDefinition } from './icons'

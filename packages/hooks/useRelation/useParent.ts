@@ -1,41 +1,41 @@
 import {
-    ref,
-    inject,
-    computed,
-    InjectionKey,
-    getCurrentInstance,
-    ComponentPublicInstance,
-    ComponentInternalInstance
+  type ComponentInternalInstance,
+  type ComponentPublicInstance,
+  type InjectionKey,
+  computed,
+  getCurrentInstance,
+  inject,
+  ref
 } from 'vue'
 
 type ParentProvide<T> = T & {
-    link(child: ComponentInternalInstance): void
-    unlink(child: ComponentInternalInstance): void
-    children: ComponentPublicInstance[]
-    internalChildren: ComponentInternalInstance[]
+  link(child: ComponentInternalInstance): void
+  unlink(child: ComponentInternalInstance): void
+  children: ComponentPublicInstance[]
+  internalChildren: ComponentInternalInstance[]
 }
 
 export function useParent<T>(key: InjectionKey<ParentProvide<T>>) {
-    const parent = inject(key, null)
+  const parent = inject(key, null)
 
-    if (parent) {
-        const instance = getCurrentInstance()!
-        const { internalChildren } = parent
+  if (parent) {
+    const instance = getCurrentInstance()!
+    const { internalChildren } = parent
 
-        // TODO:
-        // link(instance);
-        // onUnmounted(() => unlink(instance));
+    // TODO:
+    // link(instance);
+    // onUnmounted(() => unlink(instance));
 
-        const index = computed(() => internalChildren.indexOf(instance))
-
-        return {
-            parent,
-            index
-        }
-    }
+    const index = computed(() => internalChildren?.indexOf(instance) ?? -1)
 
     return {
-        parent: null,
-        index: ref(-1)
+      parent,
+      index
     }
+  }
+
+  return {
+    parent: null,
+    index: ref(-1)
+  }
 }

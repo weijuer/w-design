@@ -20,7 +20,9 @@
 
   <w-preview title="Themes" desc="颜色">
     <w-space>
-      <w-radio v-for="theme of themes" :key="theme" :size="theme" default-checked>{{ theme }}</w-radio>
+      <w-radio v-for="theme of themes" :key="theme" :size="theme" default-checked>
+        {{ theme }}
+      </w-radio>
     </w-space>
   </w-preview>
 
@@ -46,7 +48,7 @@
         v-model="state.checked"
         :options="plainOptions"
         :disabled="disabled"
-      ></w-radio-group>
+      />
 
       <w-button type="primary" size="small" @click="toggleDisable">
         {{ !disabled ? 'Disable' : 'Enable' }}
@@ -56,9 +58,14 @@
 
   <w-preview title="Group (horizontal)" desc="水平组">
     <w-space orientation="vertical">
-      <w-radio-group label="Fruits (horizontal)" v-model="state.checked" orientation="horizontal" :disabled="disabled">
+      <w-radio-group
+        label="Fruits (horizontal)"
+        v-model="state.checked"
+        orientation="horizontal"
+        :disabled="disabled"
+      >
         <template v-for="option in plainOptions" :key="option">
-          <w-radio :value="option"> {{ option }}</w-radio>
+          <w-radio :value="option">{{ option }}</w-radio>
         </template>
       </w-radio-group>
 
@@ -72,7 +79,7 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 
 const checked = ref(false)
 const disabled = ref(false)

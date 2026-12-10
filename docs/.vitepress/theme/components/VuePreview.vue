@@ -91,7 +91,7 @@ async function mountPreview(component?: Component, localStyles: string[] = []) {
 function createPreviewStyle(localStyles: string[] = []) {
   const style = document.createElement('style')
   style.textContent = [
-    ':host { color: initial; font-family: var(--vp-font-family-base, system-ui, sans-serif); }',
+    ':host { color: var(--color-contrast-higher, inherit); font-family: var(--vp-font-family-base, system-ui, sans-serif); }',
     ':host *, :host *::before, :host *::after { box-sizing: border-box; }',
     ...(previewStyles[props.previewId] ?? []),
     ...localStyles

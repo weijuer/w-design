@@ -1,6 +1,6 @@
 <template>
   <w-divider dashed>Default</w-divider>
-  <w-switch default-checked></w-switch>
+  <w-switch default-checked />
 
   <w-divider dashed>With label</w-divider>
   <w-switch default-checked>label</w-switch>
@@ -10,19 +10,23 @@
 
   <w-divider dashed>Sizes</w-divider>
   <section class="space">
-    <w-switch v-for="size of sizes" :key="size" :size="size" default-checked>{{ size ? size : 'default' }}</w-switch>
+    <w-switch v-for="size of sizes" :key="size" :size="size" default-checked>
+      {{ size ? size : 'default' }}
+    </w-switch>
   </section>
 
   <w-divider dashed>Themes</w-divider>
   <section class="space">
-    <w-switch v-for="theme of themes" :key="theme" :type="theme" default-checked>{{ theme }}</w-switch>
+    <w-switch v-for="theme of themes" :key="theme" :type="theme" default-checked>
+      {{ theme }}
+    </w-switch>
   </section>
 
   <w-divider dashed>With Thumb Icon</w-divider>
   <section class="space">
     <w-switch default-checked type="success">
       <template #thumb-icon="{ isChecked }">
-        <w-icon :name="isChecked ? 'sun' : 'moon'"></w-icon>
+        <w-icon :name="isChecked ? 'sun' : 'moon'" />
       </template>
       Dark mode
     </w-switch>
@@ -51,10 +55,10 @@
   <section class="space">
     <w-switch default-checked type="success">
       <template #on>
-        <w-icon name="sun"></w-icon>
+        <w-icon name="sun" />
       </template>
       <template #off>
-        <w-icon name="moon"></w-icon>
+        <w-icon name="moon" />
       </template>
       Dark mode
     </w-switch>

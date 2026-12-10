@@ -1,7 +1,8 @@
 // https://dev.to/codyhouse/flash-grid-learn-css-grid-by-building-a-grid-system-2c4f
 @use 'sass:meta';
 
-:root {
+:root,
+:host {
   --w-grid-rows: 1;
   --w-grid-column: 12;
   --w-grid-row-gap: 15px;
@@ -46,6 +47,7 @@ $breakpoints: (
 .w-grid,
 [class*='w-grid-auto'] {
   display: grid;
+  width: 100%;
   gap: var(--w-grid-row-gap, 0);
 }
 

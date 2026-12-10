@@ -8,18 +8,23 @@
         stroke-linecap="round"
         stroke-linejoin="round"
       >
-        <circle cx="10" cy="6" r="2.5" stroke="currentColor"></circle>
+        <circle cx="10" cy="6" r="2.5" stroke="currentColor" />
         <path
           d="M10,10.5a4.487,4.487,0,0,0-4.471,4.21L5.5,15.5h9l-.029-.79A4.487,4.487,0,0,0,10,10.5Z"
           stroke="currentColor"
-        ></path>
+        />
       </svg>
       <slot name="icon">
         <img v-if="props.src" class="w-avatar__img" :src="props.src" :alt="alt" />
       </slot>
       <div v-if="slots.default" class="w-avatar__initials"><slot></slot></div>
     </figure>
-    <span v-if="props.status" role="status" class="w-avatar__status" :style="statusComputedStyle"></span>
+    <span
+      v-if="props.status"
+      role="status"
+      class="w-avatar__status"
+      :style="statusComputedStyle"
+    ></span>
   </div>
 </template>
 
@@ -31,7 +36,7 @@ export default {
 
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
-import { avatarProps, avatarEmits } from './interface'
+import { avatarEmits, avatarProps } from './interface'
 import { useAvatar } from './useAvatar'
 
 const props = defineProps(avatarProps)
@@ -43,17 +48,15 @@ const toPixel = (size: number) => size + 'px'
 
 const avatarStyle = computed(() => {
   const { size = 0 } = props
-  if (typeof size !== 'number') return
+  if (typeof size !== 'number' || !size) return undefined
 
   const sizePixel = toPixel(size)
   const fontSizePixel = toPixel(size / 2)
 
-  if (size) {
-    return {
-      '--w-avatar-width': sizePixel,
-      '--w-avatar-height': sizePixel,
-      fontSize: fontSizePixel
-    }
+  return {
+    '--w-avatar-width': sizePixel,
+    '--w-avatar-height': sizePixel,
+    fontSize: fontSizePixel
   }
 })
 

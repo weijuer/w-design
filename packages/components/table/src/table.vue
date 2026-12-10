@@ -19,7 +19,10 @@
                   <div class="w-dropdown-btn">
                     <i class="fa fa-chevron-down"></i>
                     <ul class="w-dropdown-menu">
-                      <li v-for="(selection, index) of rowSelection.selections" :key="'selection' + index">
+                      <li
+                        v-for="(selection, index) of rowSelection.selections"
+                        :key="'selection' + index"
+                      >
                         <a href="javascript:;" @click="selection.onSelect">{{ selection.text }}</a>
                       </li>
                     </ul>
@@ -30,13 +33,31 @@
                 v-for="column in columns"
                 :key="column.key"
                 :class="getColumnClass(column)"
+                :style="{
+                  width: column.width
+                    ? typeof column.width === 'number'
+                      ? `${column.width}px`
+                      : column.width
+                    : undefined,
+                  textAlign:
+                    column.align === 'end'
+                      ? 'right'
+                      : column.align === 'center'
+                        ? 'center'
+                        : undefined
+                }"
                 @click="onSorterClick(column)"
               >
                 <div class="w-table__column-sorter">
                   <span>{{ column.label }}</span>
-                  <svg v-if="column.sorter" class="w-icon w-table__sort-icon" aria-hidden="true" viewBox="0 0 12 12">
-                    <polygon class="arrow-up" points="6 0 10 5 2 5 6 0"></polygon>
-                    <polygon class="arrow-down" points="6 12 2 7 10 7 6 12"></polygon>
+                  <svg
+                    v-if="column.sorter"
+                    class="w-icon w-table__sort-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 12 12"
+                  >
+                    <polygon class="arrow-up" points="6 0 10 5 2 5 6 0" />
+                    <polygon class="arrow-down" points="6 12 2 7 10 7 6 12" />
                   </svg>
                 </div>
               </th>
@@ -75,10 +96,23 @@
                   />
                 </td>
                 <td
-                  :key="column.name"
+                  :key="column.key || column.name"
                   v-for="column in columns"
-                  :title="column.ellipsis ? row[column.name] : null"
+                  :title="column.ellipsis ? row[column.name || column.key] : null"
                   :class="{ sticky: column.fixed, 'w-normal-cell': column.width }"
+                  :style="{
+                    width: column.width
+                      ? typeof column.width === 'number'
+                        ? `${column.width}px`
+                        : column.width
+                      : undefined,
+                    textAlign:
+                      column.align === 'end'
+                        ? 'right'
+                        : column.align === 'center'
+                          ? 'center'
+                          : undefined
+                  }"
                   role="gridcell"
                 >
                   <slot
@@ -87,8 +121,7 @@
                     :index="index"
                     :row="row"
                     :data="row[column.name]"
-                  >
-                  </slot>
+                  ></slot>
                   <template v-else>
                     <span :class="column.ellipsis ? 'w-ellipsis' : null">
                       {{ column.name === 'index' ? getRowIndex(index) : row[column.key] }}

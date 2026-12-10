@@ -2,6 +2,10 @@
 import { type Ref, computed, nextTick, onMounted, onUnmounted, provide, ref, watch } from 'vue'
 import type { Tab } from './tab.vue'
 
+defineOptions({
+  name: 'WTabs'
+})
+
 const props = defineProps({
   modelValue: {
     type: Number,
@@ -158,8 +162,8 @@ onUnmounted(() => {
 
   .w-tabs__header {
     display: flex;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--w-border-color, #e5e7eb);
     overflow-x: auto;
     scrollbar-width: none;
     box-sizing: border-box;
@@ -177,8 +181,8 @@ onUnmounted(() => {
 
     .w-tab__slider {
       position: absolute;
-      background-color: var(--w-color-primary, #3b82f6);
-      box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+      background-color: var(--color-primary, #4827ec);
+      box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--color-primary, #4827ec) 28%, transparent);
       border-radius: 0.5rem;
       transition: all 0.3s ease;
       z-index: 0;
@@ -191,26 +195,26 @@ onUnmounted(() => {
       align-items: center;
       gap: 0.25rem;
       position: relative;
-      padding: 0.25rem 0.45rem;
+      padding: 0.35rem 0.75rem;
       background: none;
       border-radius: 0.5rem;
       border: none;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       font-weight: 500;
-      color: var(--text-secondary, #6b7280);
+      color: var(--w-text-secondary, #6b7280);
       white-space: nowrap;
       box-sizing: border-box;
       transition: all 0.3s ease;
 
       &:hover {
-        color: var(--w-color-primary, #3b82f6);
+        color: var(--color-primary, #4827ec);
         opacity: 0.9;
       }
 
       &.active {
-        color: var(--primary-text, #ffffff);
-        background-color: var(--w-color-primary, #3b82f6);
+        color: #ffffff;
+        background-color: var(--color-primary, #4827ec);
       }
 
       &.disabled {
@@ -218,7 +222,7 @@ onUnmounted(() => {
         cursor: not-allowed;
 
         &:hover {
-          color: var(--text-secondary, #6b7280);
+          color: var(--w-text-secondary, #6b7280);
           background: none;
         }
       }
@@ -227,14 +231,14 @@ onUnmounted(() => {
 
   .w-tabs__content {
     position: relative;
-    min-height: 200px;
+    min-height: 0;
   }
 
   &.w-tabs--pills {
     --tabs-pills-radius: 50rem;
 
     .w-tabs__header {
-      background-color: var(--bg-secondary, #f3f4f6);
+      background-color: var(--w-fill-light, #f3f4f6);
       padding: 0.25rem;
       border-radius: var(--tabs-pills-radius);
 

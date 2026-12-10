@@ -2,20 +2,16 @@
   display: flex;
   flex-grow: 1;
   flex-direction: column;
+  width: 100%;
   margin: 0;
   padding: 1rem;
   box-shadow: 0 0 13px 0 rgba(82, 63, 105, 0.05);
-  background-color: #fff;
+  background-color: var(--w-bg-color, #fff);
+  color: var(--w-text-color, #1f2937);
   border-radius: 10px;
 
   &.w-card-sticky {
     position: sticky;
-  }
-
-  &:after {
-    content: '';
-    display: block;
-    filter: blur(1px);
   }
 
   &__header {
@@ -39,5 +35,28 @@
 
   &__body {
     color: #575962;
+  }
+}
+
+.w-card__actions {
+  display: flex;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--w-border-color, #e5e7eb);
+}
+
+.w-card__action-btn {
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: var(--w-radius-tiny, 4px);
+  border: 1px solid var(--w-border-color, #e5e7eb);
+  background: transparent;
+  color: var(--w-text-color, #374151);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-primary, #4827ec);
+    border-color: var(--color-primary, #4827ec);
   }
 }

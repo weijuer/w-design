@@ -6,15 +6,18 @@
 
 <script lang="ts">
 export default {
-  name: 'w-grid-item'
+  name: 'WGridItem'
 }
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed } from 'vue'
 import { gridItemProps } from './interface'
 
 const props = defineProps(gridItemProps)
 
-const itemClass = computed(() => ({ [`w-col-${props.span}`]: props.span, [`w-col__offset-${props.offset}`]: props.offset }))
+const itemClass = computed(() => ({
+  [`w-col-${props.span}`]: props.span,
+  [`w-col__offset-${props.offset}`]: props.offset
+}))
 </script>

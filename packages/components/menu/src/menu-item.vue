@@ -1,20 +1,20 @@
 <template>
-  <li role="menu-item" :class="menuItemClass" @click="onSelect(value)">
-    <slot>
-      <a href="javascript:;" :class="['w-menu__item-link', icon ? 'has-icon' : '']">
-        <slot name="start">
-          <w-icon class="w-button__icon-left" v-if="icon" :name="icon"></w-icon>
-        </slot>
-        <span class="w-menu__text">{{ label }}</span>
-        <slot name="end"></slot>
-      </a>
-    </slot>
+  <li role="menu-item" :class="menuItemClass" @click="onSelect(value || name)">
+    <a href="javascript:;" :class="['w-menu__item-link', icon ? 'has-icon' : '']">
+      <slot name="start">
+        <w-icon class="w-button__icon-left" v-if="icon" :name="icon" />
+      </slot>
+      <span class="w-menu__text">
+        <slot>{{ label || title }}</slot>
+      </span>
+      <slot name="end"></slot>
+    </a>
   </li>
 </template>
 
 <script lang="ts">
 export default {
-  name: 'w-menu-item'
+  name: 'WMenuItem'
 }
 </script>
 

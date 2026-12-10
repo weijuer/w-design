@@ -1,7 +1,11 @@
 <template>
-  <div class="w-spinner" :class="spinnerClass">
+  <div
+    class="w-spinner"
+    :class="spinnerClass"
+    :style="color ? { '--w-spinner-color': color } : undefined"
+  >
     <div class="w-spinner__spinner"></div>
-    <span class="w-spinner__label">{{ label }}</span>
+    <span v-if="label" class="w-spinner__label">{{ label }}</span>
   </div>
 </template>
 
@@ -22,4 +26,3 @@ const { spinnerClass } = useSpinner(props, emit)
 </script>
 
 <style src="./spinner.scss" lang="scss" />
-./useSpinner

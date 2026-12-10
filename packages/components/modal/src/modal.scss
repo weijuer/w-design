@@ -1,9 +1,10 @@
 @use '../../_common/var' as *;
 
-:root {
-  --w-modal-max-width: 32rem;
-  --w-modal-backdrop-blur: blur(4px);
-  --w-modal-scale-enter: 1;
+:root,
+:host {
+  --w-modal-max-width: 34rem;
+  --w-modal-backdrop-blur: blur(6px);
+  --w-modal-scale-enter: 0.96;
 }
 
 $placements: (
@@ -11,8 +12,8 @@ $placements: (
   top: flex-start,
   bottom: flex-end,
   center: center,
-  top-center: center,
-  bottom-center: center
+  top-center: flex-start,
+  bottom-center: flex-end
 );
 
 .w-modal {
@@ -21,97 +22,107 @@ $placements: (
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 9999;
-  overflow-x: auto;
-  perspective: 800px;
-  // background-color: rgba(0, 0, 0, 0.3);
-  // transition: opacity 0.3s;
+  padding: 16px;
+  z-index: 1000;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transition: opacity 0.22s ease;
 
   .w-modal__overlay {
-    position: absolute;
+    position: fixed;
     inset: 0;
     opacity: 1;
-    background-color: rgba(0, 0, 0, 0.3);
-    transition: opacity 0.3s;
+    background-color: rgba(9, 9, 13, 0.56);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    transition: opacity 0.22s ease;
+  }
 
-    &-blur {
-      backdrop-filter: var(--w-modal-backdrop-blur);
-    }
+  &__overlay-blur .w-modal__overlay {
+    backdrop-filter: var(--w-modal-backdrop-blur);
+    -webkit-backdrop-filter: var(--w-modal-backdrop-blur);
+  }
 
-    &-transparent {
-      background-color: transparent;
-    }
+  &__overlay-transparent .w-modal__overlay {
+    background-color: transparent;
   }
 
   .w-modal__content {
     display: flex;
     flex-direction: column;
-    margin: 0.25rem;
     position: relative;
-    width: calc(100% - 2 * var(--space-md));
-    max-width: var(--w-modal-max-width, calc(100% - 32px));
-    max-height: calc(100% - 7.5rem);
-    background-color: #fff;
-    border-radius: var(--w-radius-large);
-    box-shadow: 0 0 4px 2px rgba(0, 0, 0, 0.15);
-    will-change: transform;
-    transition: transform 0.3s;
+    z-index: 1;
+    width: 100%;
+    max-width: min(var(--w-modal-max-width, 34rem), calc(100vw - 32px));
+    max-height: calc(100vh - 64px);
+    background-color: var(--w-bg-color, var(--color-bg, #ffffff));
+    color: var(--w-text-color, var(--color-contrast-higher, #111827));
+    border: 1px solid var(--w-border-color, var(--w-border-color-default, rgba(15, 23, 42, 0.08)));
+    border-radius: var(--w-radius-large, 14px);
+    box-shadow:
+      0 24px 48px -12px rgba(15, 23, 42, 0.24),
+      0 0 0 1px rgba(15, 23, 42, 0.04);
+    transition:
+      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.22s ease;
 
     .w-modal__header {
-      padding: 1rem 1.5rem;
+      padding: 18px 48px 14px 24px;
       display: flex;
       flex-direction: column;
-      flex: 0 1 auto;
-      gap: 0.25rem;
+      flex: 0 0 auto;
+      gap: 4px;
       font-weight: 600;
-      font-size: 1.25rem;
-      line-height: 1.75rem;
+      font-size: 17px;
+      line-height: 1.45;
+      color: var(--w-text-color, var(--color-contrast-higher, #111827));
     }
 
     .w-modal__body {
-      padding: 1rem 1.5rem;
-      line-height: 1.5;
+      padding: 8px 24px 18px;
+      font-size: 14px;
+      line-height: 1.6;
       word-wrap: break-word;
-      max-height: calc(100vh - 200px);
       overflow-y: auto;
-
-      &::before,
-      &::after {
-        content: '';
-        display: flex;
-        background-image: linear-gradient();
-      }
+      overscroll-behavior: contain;
+      flex: 1 1 auto;
     }
 
     .w-modal__footer {
-      padding: 1rem 1.5rem;
+      padding: 14px 24px 18px;
       display: flex;
       justify-content: flex-end;
-      gap: 0.5rem;
-      border-radius: 0 0 var(--w-radius-large) var(--w-radius-large);
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      border-radius: 0 0 var(--w-radius-large, 14px) var(--w-radius-large, 14px);
     }
 
     .w-modal__close-btn {
-      margin: 0;
-      padding: 0;
-      border: 0;
       position: absolute;
-      top: 0.25rem;
-      right: 0.25rem;
-      font-size: 1.65rem;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0;
+      border: none;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--w-text-secondary, var(--color-contrast-medium, #64748b));
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
 
       &:hover {
-        color: red;
+        background-color: var(--w-hover-bg, rgba(15, 23, 42, 0.06));
+        color: var(--w-text-color, var(--color-contrast-higher, #111827));
       }
     }
-  }
-
-  &__overlay-blur {
-    backdrop-filter: var(--w-modal-backdrop-blur);
-  }
-
-  &__overlay-transparent {
-    background-color: transparent;
   }
 
   &.is-centered {
@@ -119,7 +130,7 @@ $placements: (
   }
 
   &.is-bordered {
-    --w-modal-border: 1px solid #f3f2f3;
+    --w-modal-border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.08));
 
     .w-modal__header {
       border-bottom: var(--w-modal-border);
@@ -130,7 +141,6 @@ $placements: (
     }
   }
 
-  // placements
   @each $key, $val in $placements {
     &.w-modal__#{$key} {
       align-items: #{$val};
@@ -138,26 +148,30 @@ $placements: (
   }
 }
 
-@media (min-width: 640px) {
-  .w-modal {
-    .w-modal__content {
-      margin: 4rem 1.5rem;
-    }
-  }
-}
-
-.modal-enter-from {
-  opacity: 0;
-
-  .w-modal__content {
-    transform: scale(1.05);
-  }
-}
-
+.modal-enter-from,
 .modal-leave-to {
   opacity: 0;
 
   .w-modal__content {
-    transform: scale(1.05);
+    opacity: 0;
+    transform: scale(var(--w-modal-scale-enter, 0.96)) translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-modal,
+  .w-modal .w-modal__overlay,
+  .w-modal .w-modal__content {
+    transition: none;
+  }
+}
+
+@supports (height: 100dvh) {
+  .w-modal {
+    min-height: 100dvh;
+  }
+
+  .w-modal .w-modal__content {
+    max-height: calc(100dvh - 64px);
   }
 }

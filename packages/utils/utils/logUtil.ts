@@ -1,1 +1,1 @@
-export const log = console.log.bind(console, '%c[WD] ', 'color: #69ab32;')
+export const log = console.info.bind(console, '%c[WD] ', 'color: #69ab32;')

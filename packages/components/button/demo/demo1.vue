@@ -25,7 +25,9 @@
 
   <w-preview title="outlined & dashed" desc="outlined & dashed">
     <w-space>
-      <w-button v-for="theme of themes" :key="theme" :type="theme" outlined dashed>{{ theme }}</w-button>
+      <w-button v-for="theme of themes" :key="theme" :type="theme" outlined dashed>
+        {{ theme }}
+      </w-button>
     </w-space>
   </w-preview>
 
@@ -37,13 +39,17 @@
 
   <w-preview title="round & light" desc="round & light">
     <w-space>
-      <w-button v-for="theme of themes" :key="theme" :type="theme" round light>{{ theme }}</w-button>
+      <w-button v-for="theme of themes" :key="theme" :type="theme" round light>
+        {{ theme }}
+      </w-button>
     </w-space>
   </w-preview>
 
   <w-preview title="round & outlined" desc="round & outlined">
     <w-space>
-      <w-button v-for="theme of themes" :key="theme" :type="theme" round outlined>{{ theme }}</w-button>
+      <w-button v-for="theme of themes" :key="theme" :type="theme" round outlined>
+        {{ theme }}
+      </w-button>
     </w-space>
   </w-preview>
 
@@ -56,7 +62,9 @@
 
   <w-preview title="Sizes" desc="Sizes">
     <w-space>
-      <w-button v-for="size of sizes" :key="size" :size="size" type="primary">{{ size ? size : 'default' }}</w-button>
+      <w-button v-for="size of sizes" :key="size" :size="size" type="primary">
+        {{ size ? size : 'default' }}
+      </w-button>
     </w-space>
   </w-preview>
 
@@ -64,7 +72,7 @@
     <w-space>
       <w-button v-for="icon of defaultIcons" :key="icon">
         <template #start>
-          <w-icon :name="icon"></w-icon>
+          <w-icon :name="icon" />
         </template>
         {{ capitalizeFirstLetter(icon) }}
       </w-button>
@@ -73,7 +81,7 @@
 
   <w-preview title="Icon only" desc="Icon only">
     <w-space>
-      <w-button v-for="icon of defaultIcons" :icon="icon" :key="icon"></w-button>
+      <w-button v-for="icon of defaultIcons" :icon="icon" :key="icon" />
     </w-space>
   </w-preview>
 
@@ -81,8 +89,8 @@
     <w-space>
       <w-button type="primary" loading>Loading</w-button>
       <w-button size="small" type="primary" loading>Loading</w-button>
-      <w-button type="primary" loading></w-button>
-      <w-button type="primary" round loading></w-button>
+      <w-button type="primary" loading />
+      <w-button type="primary" round loading />
     </w-space>
   </w-preview>
 </template>
@@ -94,5 +102,5 @@ const themes = ref(['primary', 'success', 'warning', 'info', 'danger'])
 const sizes = ref(['tiny', 'small', '', 'medium', 'large'])
 const defaultIcons = ref(['delete-outlined', 'error', 'file', 'loading', 'upload', 'github'])
 
-const capitalizeFirstLetter = (word) => word.replace(/(^\w)/, (match) => match.toUpperCase())
+const capitalizeFirstLetter = word => word.replace(/(^\w)/, match => match.toUpperCase())
 </script>

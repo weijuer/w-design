@@ -1,6 +1,6 @@
 <template>
   <nav class="w-breadcrumb" aria-label="Breadcrumb">
-    <ol ref="_ref" class="w-breadcrumb">
+    <ol ref="_ref" class="w-breadcrumb__list">
       <slot></slot>
     </ol>
   </nav>
@@ -8,7 +8,7 @@
 
 <script lang="ts">
 export default {
-  name: 'w-breadcrumb'
+  name: 'WBreadcrumb'
 }
 </script>
 

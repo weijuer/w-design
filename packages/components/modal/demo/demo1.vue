@@ -4,13 +4,14 @@
       <w-button type="primary" @click="visible = true">open</w-button>
       <w-modal title="Title" v-model="visible" @ok="onOk" @cancel="onCancel">
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis.
-          Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem ipsum dolor sit amet, consectetur adipiscing
-          elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed
-          porttitor quam. Magna exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
-          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem aliqua enim laboris
-          do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum eiusmod pariatur proident Lorem eiusmod
-          et. Culpa deserunt nostrud ad veniam.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem
+          ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Magna
+          exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
+          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem
+          aliqua enim laboris do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum
+          eiusmod pariatur proident Lorem eiusmod et. Culpa deserunt nostrud ad veniam.
         </p>
       </w-modal>
     </w-space>
@@ -21,13 +22,14 @@
       <w-button type="primary" @click="state.visible1 = true">open</w-button>
       <w-modal title="Title" v-model="state.visible1" :dismissable="false">
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis.
-          Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem ipsum dolor sit amet, consectetur adipiscing
-          elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed
-          porttitor quam. Magna exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
-          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem aliqua enim laboris
-          do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum eiusmod pariatur proident Lorem eiusmod
-          et. Culpa deserunt nostrud ad veniam.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem
+          ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Magna
+          exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
+          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem
+          aliqua enim laboris do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum
+          eiusmod pariatur proident Lorem eiusmod et. Culpa deserunt nostrud ad veniam.
         </p>
       </w-modal>
     </w-space>
@@ -38,13 +40,14 @@
       <w-button type="primary" @click="state.bordered = true">open</w-button>
       <w-modal title="Title" v-model="state.bordered" :dismissable="false" bordered>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus hendrerit venenatis.
-          Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem ipsum dolor sit amet, consectetur adipiscing
-          elit. Nullam pulvinar risus non risus hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed
-          porttitor quam. Magna exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
-          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem aliqua enim laboris
-          do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum eiusmod pariatur proident Lorem eiusmod
-          et. Culpa deserunt nostrud ad veniam.
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Lorem
+          ipsum dolor sit amet, consectetur adipiscing elit. Nullam pulvinar risus non risus
+          hendrerit venenatis. Pellentesque sit amet hendrerit risus, sed porttitor quam. Magna
+          exercitation reprehenderit magna aute tempor cupidatat consequat elit dolor adipisicing.
+          Mollit dolor eiusmod sunt ex incididunt cillum quis. Velit duis sit officia eiusmod Lorem
+          aliqua enim laboris do dolor eiusmod. Et mollit incididunt nisi consectetur esse laborum
+          eiusmod pariatur proident Lorem eiusmod et. Culpa deserunt nostrud ad veniam.
         </p>
       </w-modal>
     </w-space>
@@ -55,8 +58,8 @@
       <w-button type="primary" @click="state.visible2 = true">open</w-button>
       <w-modal title="Log in" v-model="state.visible2">
         <w-space size="20" fill orientation="vertical">
-          <w-input label="Email" placeholder="Type your email"></w-input>
-          <w-input label="Password" placeholder="Type your password"></w-input>
+          <w-input label="Email" placeholder="Type your email" />
+          <w-input label="Password" placeholder="Type your password" />
           <w-checkbox>Remember me</w-checkbox>
         </w-space>
       </w-modal>
@@ -100,7 +103,7 @@
 </template>
 
 <script setup>
-import { ref, reactive, getCurrentInstance } from 'vue'
+import { getCurrentInstance, reactive, ref } from 'vue'
 
 const backdropOpts = ['transparent', 'opaque', 'blur']
 const placementOpts = ['auto', 'top', 'bottom', 'center', 'top-center', 'bottom-center']
@@ -108,12 +111,12 @@ const placementOpts = ['auto', 'top', 'bottom', 'center', 'top-center', 'bottom-
 const visible = ref(false)
 const { proxy } = getCurrentInstance()
 
-const onOk = (e) => {
-  console.log('onOk', e)
+const onOk = e => {
+  console.info('onOk', e)
   proxy.$log('onOK', e)
   visible.value = false
 }
-const onCancel = (e) => console.log('onCancel', e)
+const onCancel = e => console.info('onCancel', e)
 
 const state = reactive({
   visible1: false,
@@ -131,7 +134,7 @@ const info = () => {
     title: 'This is a warning message',
     content: 'some messages...some messages...',
     ok(data) {
-      console.log(data)
+      console.info(data)
     }
   })
 }

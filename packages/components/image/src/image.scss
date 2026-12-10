@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-image-padding: 0.25rem;
   --w-image-color: white;
   --w-image-radius: 14px;

@@ -8,21 +8,26 @@
           :label="label"
           :value="value"
           :icon="icon"
-        ></w-menu-item>
+        />
       </w-menu>
     </w-space>
   </w-preview>
 
   <w-preview title="Horizontal" desc="Horizontal">
     <w-space fill>
-      <w-menu mode="horizontal" v-model:selected-keys="state.selectedKeys" @select="onSelect" style="width: 240px">
+      <w-menu
+        mode="horizontal"
+        v-model:selected-keys="state.selectedKeys"
+        @select="onSelect"
+        style="width: 240px"
+      >
         <w-menu-item
           v-for="{ label, value, icon } in state.simpleMenus"
           :key="value"
           :label="label"
           :value="value"
           :icon="icon"
-        ></w-menu-item>
+        />
       </w-menu>
     </w-space>
   </w-preview>
@@ -37,7 +42,7 @@
               :key="child.value"
               :label="child.label"
               :value="child.value"
-            ></w-menu-item>
+            />
           </template>
         </w-menu-item-group>
       </w-menu>
@@ -64,7 +69,7 @@
               :key="child.value"
               :label="child.label"
               :value="child.value"
-            ></w-menu-item>
+            />
           </template>
         </w-sub-menu>
       </w-menu>
@@ -109,6 +114,6 @@ const state = reactive({
 })
 
 const onSelect = key => {
-  console.log('onSelect', key)
+  console.info('onSelect', key)
 }
 </script>

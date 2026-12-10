@@ -6,7 +6,7 @@
 
 <script lang="ts">
 export default {
-  name: 'w-divider'
+  name: 'WDivider'
 }
 </script>
 
@@ -19,7 +19,8 @@ const slots = useSlots()
 
 const dividerClass = computed(() => [
   { [`w-divider__content-${props.orientation}`]: slots.default && props.orientation },
-  { 'w-divider__dashed': props.dashed }
+  { 'w-divider__dashed': props.dashed },
+  { 'w-divider__vertical': props.vertical }
 ])
 </script>
 

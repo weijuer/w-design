@@ -1,0 +1,92 @@
+.w-calendar {
+  width: 100%;
+  max-width: 340px;
+  padding: 14px;
+  border-radius: var(--w-radius-medium, 12px);
+  border: 1px solid var(--w-border-color, #e5e7eb);
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #1f2937);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  &__nav-group {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__nav-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--w-text-secondary, #6b7280);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--w-fill-light, #f3f4f6);
+      color: var(--color-primary, #4827ec);
+    }
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    color: var(--w-text-secondary, #9ca3af);
+    margin-bottom: 6px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+
+  &__cell {
+    min-height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--w-text-color, #1f2937);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover:not(:disabled) {
+      background: var(--w-fill-light, #f3f4f6);
+    }
+
+    &.is-other-month {
+      opacity: 0.5;
+    }
+
+    &.is-today:not(.is-selected) {
+      border: 1px solid var(--color-primary, #4827ec);
+      color: var(--color-primary, #4827ec);
+      font-weight: 600;
+    }
+
+    &.is-selected {
+      background: var(--color-primary, #4827ec);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    &.is-disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+}

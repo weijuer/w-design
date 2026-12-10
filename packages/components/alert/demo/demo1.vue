@@ -1,13 +1,13 @@
 <template>
   <w-preview title="Default" desc="Default">
     <w-space orientation="vertical" fill>
-      <w-alert title="Default title" description="default descrition" type="info"></w-alert>
+      <w-alert title="Default title" description="default descrition" type="info" />
     </w-space>
   </w-preview>
 
   <w-preview title="Closable" desc="closable">
     <w-space orientation="vertical" fill>
-      <w-alert title="Closable title" description="closable descrition" type="info" closable></w-alert>
+      <w-alert title="Closable title" description="closable descrition" type="info" closable />
     </w-space>
   </w-preview>
 
@@ -28,7 +28,7 @@
   <w-preview title="Themes" desc="Themes">
     <w-space orientation="vertical" fill>
       <template v-for="theme of themes" :key="theme">
-        <w-alert :title="theme + ' title'" :description="theme + ' descrition'" :type="theme"></w-alert>
+        <w-alert :title="theme + ' title'" :description="theme + ' descrition'" :type="theme" />
       </template>
     </w-space>
   </w-preview>

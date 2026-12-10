@@ -1,15 +1,19 @@
-import { PropType, type ExtractPropTypes } from 'vue'
-import { type Type } from '../../_utils'
+import type { ExtractPropTypes, PropType } from 'vue'
+import type { Type } from '../../_utils'
 
 export const alertProps = {
-    type: {
-        type: String as PropType<Type>,
-        default: ''
-    },
-    description: [String, Object],
-    className: String,
-    title: String,
-    closable: Boolean
+  type: {
+    type: String as PropType<Type | 'error'>,
+    default: ''
+  },
+  description: [String, Object],
+  className: String,
+  title: String,
+  closable: Boolean,
+  showIcon: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const alertEmits = ['click', 'close']

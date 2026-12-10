@@ -67,8 +67,7 @@
 </template>
 
 <script setup lang="ts">
-import { reactive } from 'vue'
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 
 const text = `A dog is a type of domesticated animal.Known for its loyalty and faithfulness,it can be found as a welcome guest in many households across the world.`
 const state = reactive({

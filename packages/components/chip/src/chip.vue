@@ -6,7 +6,7 @@
     </span>
     <slot name="end"></slot>
     <span v-if="closeable" class="w-chip__btn" role="button" @click="onClose">
-      <w-icon name="delete-filled"></w-icon>
+      <w-icon name="delete-filled" />
     </span>
   </span>
 </template>
@@ -19,7 +19,7 @@ export default {
 
 <script setup lang="ts">
 import WIcon from '../../icon'
-import { chipProps, chipEmits } from './interface'
+import { chipEmits, chipProps } from './interface'
 import { useChip } from './useChip'
 
 const props = defineProps(chipProps)

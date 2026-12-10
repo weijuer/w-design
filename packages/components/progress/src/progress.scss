@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --progress-bar-height: 8px;
   --progress-bar-radius: 50em;
   --w-progress-bar-size: 160px;
@@ -8,16 +9,26 @@
 }
 
 .w-progress {
+  width: 100%;
+
+  &--circle,
+  &--dashboard {
+    width: auto;
+    display: inline-flex;
+  }
+
   &-bar {
     display: flex;
     flex-direction: row;
     align-items: center;
+    width: 100%;
 
     &__bg {
-      width: 100%;
+      flex: 1;
+      min-width: 120px;
       padding: 0.25rem;
       border-radius: var(--progress-bar-radius);
-      background-color: rgba(20, 21, 26, 0.1);
+      background-color: var(--color-bg-darker, rgba(20, 21, 26, 0.12));
     }
 
     &__fill {
@@ -37,10 +48,17 @@
 
   &-circle {
     position: relative;
-    font-size: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--w-progress-bar-size, 120px);
+    height: var(--w-progress-bar-size, 120px);
+    font-size: 1.5rem;
 
     svg {
       display: block;
+      width: 100%;
+      height: 100%;
       color: var(--color-primary);
       stroke-width: var(--w-progress-bar-stroke-width);
     }

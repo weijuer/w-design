@@ -1,14 +1,14 @@
-import { ref, SetupContext } from 'vue'
-import { type AvatarEmits, type AvatarProps } from './interface'
+import { type SetupContext, ref } from 'vue'
+import type { AvatarEmits, AvatarProps } from './interface'
 
 export const useAvatar = (props: AvatarProps, emit: SetupContext<AvatarEmits>['emit']) => {
-    const _ref = ref<HTMLElement>()
+  const _ref = ref<HTMLElement>()
 
-    const onClick = (event: MouseEvent) => {
-        emit('click', event)
-    }
+  const onClick = (event: MouseEvent) => {
+    emit('click', event)
+  }
 
-    // const avatarGroupContext: any = inject(AVATAR_KEY);
+  // const avatarGroupContext: any = inject(AVATAR_KEY);
 
-    return { _ref, onClick }
+  return { _ref, onClick }
 }

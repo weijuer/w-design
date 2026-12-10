@@ -1,6 +1,7 @@
 @use '../../_common/static';
 
-:root {
+:root,
+:host {
   --w-textarea-padding: 1.85em;
   --w-textarea-color: white;
   --w-textarea-radius: 14px;
@@ -11,6 +12,8 @@
 
   &__textarea {
     @extend .form-control;
+    width: 100%;
+    box-sizing: border-box;
 
     &:placeholder-shown {
       + .float-label {
@@ -48,8 +51,8 @@
 
   &__btn {
     position: absolute;
-    top: 4px;
-    right: 0;
+    top: 8px;
+    right: 8px;
     display: inline-flex;
     align-items: center;
     padding: 0;

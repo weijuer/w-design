@@ -7,7 +7,7 @@
 
 <script lang="ts">
 export default {
-  name: 'w-breadcrumb-item'
+  name: 'WBreadcrumbItem'
 }
 </script>
 

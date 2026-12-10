@@ -1,0 +1,117 @@
+.w-notification {
+  position: fixed;
+  z-index: 2050;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 14px 16px;
+  border-radius: var(--w-radius-medium, 12px);
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #1f2937);
+  border: 1px solid var(--w-border-color, #e5e7eb);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  transition: top 0.2s ease, bottom 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+
+  &.is-top-right,
+  &.is-bottom-right {
+    right: 16px;
+  }
+
+  &.is-top-left,
+  &.is-bottom-left {
+    left: 16px;
+  }
+
+  &__icon {
+    font-size: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  &--primary {
+    border-color: color-mix(in srgb, var(--color-primary, #4827ec) 30%, var(--w-border-color, #e5e7eb));
+    background: color-mix(in srgb, var(--color-primary, #4827ec) 6%, var(--w-bg-color, #ffffff));
+  }
+
+  &--primary &__icon {
+    color: var(--color-primary, #4827ec);
+  }
+
+  &--info &__icon {
+    color: var(--color-info, #1890ff);
+  }
+
+  &--success &__icon {
+    color: var(--color-success, #52c41a);
+  }
+
+  &--warning &__icon {
+    color: var(--color-warning, #faad14);
+  }
+
+  &--error &__icon {
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    color: var(--w-text-color, #111827);
+  }
+
+  &__content {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--w-text-secondary, #6b7280);
+    word-break: break-word;
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border: none;
+    background: transparent;
+    color: var(--w-text-secondary, #6b7280);
+    cursor: pointer;
+    border-radius: 4px;
+
+    &:hover {
+      color: var(--w-text-color, #111827);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.w-notification-fade-enter-active,
+.w-notification-fade-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.w-notification-fade-enter-from,
+.w-notification-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-notification,
+  .w-notification-fade-enter-active,
+  .w-notification-fade-leave-active {
+    transition: none !important;
+  }
+}

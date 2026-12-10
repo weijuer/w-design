@@ -24,7 +24,9 @@
 
   <w-preview title="Themes" desc="颜色">
     <w-space>
-      <w-checkbox v-for="theme of themes" :key="theme" :size="theme" default-checked>{{ theme }}</w-checkbox>
+      <w-checkbox v-for="theme of themes" :key="theme" :size="theme" default-checked>
+        {{ theme }}
+      </w-checkbox>
     </w-space>
   </w-preview>
 
@@ -46,7 +48,9 @@
   <w-preview title="Indeterminate" desc="半勾选">
     <w-space>
       <w-checkbox :indeterminate="state.indeterminate1">Option</w-checkbox>
-      <w-button @click="state.indeterminate1 = !state.indeterminate1" type="primary" size="small">toggle</w-button>
+      <w-button @click="state.indeterminate1 = !state.indeterminate1" type="primary" size="small">
+        toggle
+      </w-button>
     </w-space>
   </w-preview>
 
@@ -54,13 +58,13 @@
     <w-space>
       <w-checkbox v-model="state.checked1">
         <template #icon="{ isChecked }">
-          <w-icon :name="isChecked ? 'plus' : 'minus'"></w-icon>
+          <w-icon :name="isChecked ? 'plus' : 'minus'" />
         </template>
       </w-checkbox>
 
       <w-checkbox v-model="state.checked2">
         <template #icon="{ isChecked }">
-          <w-icon :name="isChecked ? 'sun' : 'moon'"></w-icon>
+          <w-icon :name="isChecked ? 'sun' : 'moon'" />
         </template>
       </w-checkbox>
     </w-space>
@@ -68,7 +72,11 @@
 
   <w-preview title="Group (vertical) with options" desc="垂直组">
     <w-space orientation="vertical">
-      <w-checkbox v-model="state.checkAll" :indeterminate="state.indeterminate" @change="onCheckAllChange">
+      <w-checkbox
+        v-model="state.checkAll"
+        :indeterminate="state.indeterminate"
+        @change="onCheckAllChange"
+      >
         All
       </w-checkbox>
 
@@ -77,7 +85,7 @@
         v-model="state.checkedList"
         :options="plainOptions"
         @change="onGroupChange"
-      ></w-checkbox-group>
+      />
     </w-space>
   </w-preview>
 
@@ -100,7 +108,7 @@
         @change="onGroupChange"
       >
         <template v-for="option in plainOptions" :key="option">
-          <w-checkbox :value="option"> {{ option }}</w-checkbox>
+          <w-checkbox :value="option">{{ option }}</w-checkbox>
         </template>
       </w-checkbox-group>
 
@@ -114,7 +122,7 @@
 </template>
 
 <script setup>
-import { ref, computed, reactive } from 'vue'
+import { computed, reactive, ref } from 'vue'
 
 const checked = ref(false)
 const disabled = ref(false)
@@ -144,14 +152,14 @@ const label = computed(() => {
   return `${checked.value ? 'Checked' : 'Unchecked'}-${disabled.value ? 'Disabled' : 'Enabled'}`
 })
 
-const onCheckAllChange = (e) => {
+const onCheckAllChange = e => {
   Object.assign(state, {
     checkedList: e.target.checked ? plainOptions : [],
     indeterminate: false
   })
 }
 
-const onGroupChange = (val) => {
+const onGroupChange = val => {
   state.checkAll = val.length === plainOptions.length
   state.indeterminate = val.length > 0 && val.length < plainOptions.length
 }

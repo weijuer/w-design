@@ -4,7 +4,8 @@
 @use '../../_common/var' as *;
 @use '../../_common/animate' as *;
 
-:root {
+:root,
+:host {
   --w-button-size: 14px;
   --w-button-border-radius: 6px;
   --w-button-icon-size: 34px;
@@ -53,14 +54,14 @@ $btn-sizes: (
     transform 0.2s;
 
   & {
-    background-color: #fff;
-    border-color: #e0e0e6;
+    background-color: var(--w-bg-color, #fff);
+    border-color: var(--w-border-color, #e0e0e6);
     border-style: solid;
-    color: #888;
+    color: var(--w-text-color, #374151);
 
     &:not(:disabled):hover {
-      color: map.get($themes, 'primary');
-      border-color: map.get($themes, 'primary');
+      color: var(--color-primary, map.get($themes, 'primary'));
+      border-color: var(--color-primary, map.get($themes, 'primary'));
     }
   }
 
@@ -140,46 +141,51 @@ $btn-sizes: (
 
   // colors
   @each $theme-name, $theme-value in $themes {
-    &.w-button__#{$theme-name} {
-      color: if(sass($theme-name == 'light'): #888; else: #fff);
-      background-color: $theme-value;
-      border-color: $theme-value;
+    @if $theme-name != 'default' {
+      &.w-button__#{$theme-name} {
+        color: if(sass($theme-name == 'light'): var(--w-text-color, #374151); else: #fff);
+        background-color: var(--color-#{$theme-name}, $theme-value);
+        border-color: var(--color-#{$theme-name}, $theme-value);
 
-      &:active,
-      &:hover {
-        color: if(sass($theme-name == 'light'): #888; else: #fff);
-        background-color: color.adjust($theme-value, $lightness: -10%);
-        border-color: color.adjust($theme-value, $lightness: -10%);
-      }
-
-      &.is-ringed {
-        &:not(:disabled):focus,
-        &:not(:disabled):focus-visible {
-          outline: 2px solid $theme-value;
-          outline-offset: 2px;
+        &:active,
+        &:hover {
+          color: if(sass($theme-name == 'light'): var(--w-text-color, #374151); else: #fff);
+          background-color: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
+          border-color: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
         }
 
-        &::after {
-          // box-shadow: 0 0 0 8px $theme-value;
-          outline: 8px solid $theme-value;
+        &.is-ringed {
+          &:not(:disabled):focus,
+          &:not(:disabled):focus-visible {
+            outline: 2px solid var(--color-#{$theme-name}, #{$theme-value});
+            outline-offset: 2px;
+          }
+
+          &::after {
+            outline: 8px solid var(--color-#{$theme-name}, #{$theme-value});
+          }
         }
-      }
 
-      &.is-plain {
-        color: $theme-value;
-        background-color: transparent;
-      }
+        &.is-plain {
+          color: var(--color-#{$theme-name}, #{$theme-value});
+          background-color: transparent;
+        }
 
-      &.is-outlined {
-        color: $theme-value;
-        background-color: transparent;
-        border-color: currentColor;
-      }
+        &.is-outlined {
+          color: var(--color-#{$theme-name}, #{$theme-value});
+          background-color: transparent;
+          border-color: currentColor;
+        }
 
-      &.is-light {
-        color: var(--color-contrast-higher);
-        border-color: $theme-value;
-        background-color: color.adjust($color: $theme-value, $alpha: -0.65);
+        &.is-light {
+          color: var(--color-contrast-higher);
+          border-color: var(--color-#{$theme-name}, #{$theme-value});
+          background-color: color-mix(
+            in srgb,
+            var(--color-#{$theme-name}, #{$theme-value}) 20%,
+            transparent
+          );
+        }
       }
     }
   }

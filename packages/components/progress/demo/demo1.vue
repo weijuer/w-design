@@ -1,7 +1,7 @@
 <template>
-  <w-progress :percent="percent"></w-progress>
-  <w-progress :percent="percent" type="circle" style="width: 120px"></w-progress>
-  <w-progress :percent="percent" type="dashboard" style="width: 120px"></w-progress>
+  <w-progress :percent="percent" />
+  <w-progress :percent="percent" type="circle" style="width: 120px" />
+  <w-progress :percent="percent" type="dashboard" style="width: 120px" />
 
   <w-button @click="add">+</w-button>
   <w-button @click="reduce">-</w-button>

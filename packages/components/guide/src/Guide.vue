@@ -1,101 +1,219 @@
 <script setup lang="ts">
-import { computed, provide, reactive } from 'vue';
-import type { StepProps } from './interface'
+import { computed, nextTick, onBeforeUnmount, provide, reactive, ref, watch } from 'vue'
+import Step from './Step.vue'
 
-const props = defineProps({
-    modelValue: {
-        type: Boolean,
-        default: false
-    },
-    steps: {
-        type: Array,
-        default: () => []
-    },
-    mask: {
-        type: Boolean,
-        default: true
-    },
-    direction: {
-        type: String,
-        validator(value: string) {
-            return ['bottom', 'top', 'left', 'right'].indexOf(value) !== -1;
-        },
-        default: 'top'
-    }
+defineOptions({
+  name: 'WGuide'
 })
 
-const emit = defineEmits(['update:modelValue'])
+const props = defineProps({
+  modelValue: {
+    type: Boolean,
+    default: false
+  },
+  steps: {
+    type: Array as () => Array<Record<string, any>>,
+    default: () => []
+  },
+  mask: {
+    type: Boolean,
+    default: true
+  },
+  direction: {
+    type: String,
+    validator(value: string) {
+      return ['bottom', 'top', 'left', 'right'].includes(value)
+    },
+    default: 'bottom'
+  }
+})
+
+const emit = defineEmits(['update:modelValue', 'close', 'finish', 'change'])
+
+const anchorRef = ref<HTMLElement | null>(null)
+const targetRect = ref<{ top: number; left: number; width: number; height: number } | null>(null)
+let prevHighlightedEl: Element | null = null
 
 export type Guide = {
-    active: number,
-    isFirst: boolean,
-    isLast: boolean,
-    step: any
+  active: number
+  total: number
+  isFirst: boolean
+  isLast: boolean
+  step: any
+  targetRect: { top: number; left: number; width: number; height: number } | null
 }
 
 const state: Guide = reactive({
-    active: 0,
-    isFirst: computed(() => state.active === 0),
-    isLast: computed(() => state.active === props.steps.length - 1),
-    step: computed(() => props.steps[state.active])
+  active: 0,
+  total: computed(() => props.steps.length),
+  isFirst: computed(() => state.active === 0),
+  isLast: computed(() => state.active >= props.steps.length - 1),
+  step: computed(() => props.steps[state.active]),
+  targetRect: computed(() => targetRect.value)
 })
 
-console.log('guide state', state.active)
+const teleportTarget = computed<string | ShadowRoot>(() => {
+  if (typeof document === 'undefined') return 'body'
+  const root = anchorRef.value?.getRootNode?.()
+  if (root && typeof ShadowRoot !== 'undefined' && root instanceof ShadowRoot) {
+    return root
+  }
+  return 'body'
+})
+
+const findTarget = (target: unknown): Element | null => {
+  if (typeof document === 'undefined' || !target) return null
+  if (typeof HTMLElement !== 'undefined' && target instanceof HTMLElement) return target
+  if (typeof target === 'function') return (target as () => Element | null)()
+  if (typeof target === 'string') {
+    const root = anchorRef.value?.getRootNode?.() as ParentNode | undefined
+    return root?.querySelector?.(target) ?? document.querySelector(target)
+  }
+  return null
+}
+
+const clearHighlight = () => {
+  if (prevHighlightedEl) {
+    prevHighlightedEl.removeAttribute('data-target-highlighted')
+    prevHighlightedEl = null
+  }
+}
+
+const updateTargetRect = () => {
+  if (!props.modelValue || !state.step?.target) {
+    targetRect.value = null
+    clearHighlight()
+    return
+  }
+
+  const targetEl = findTarget(state.step.target)
+  if (!targetEl) {
+    targetRect.value = null
+    clearHighlight()
+    return
+  }
+
+  if (prevHighlightedEl && prevHighlightedEl !== targetEl) {
+    prevHighlightedEl.removeAttribute('data-target-highlighted')
+  }
+  targetEl.setAttribute('data-target-highlighted', '')
+  prevHighlightedEl = targetEl
+
+  const rect = targetEl.getBoundingClientRect()
+  targetRect.value = {
+    top: rect.top,
+    left: rect.left,
+    width: rect.width,
+    height: rect.height
+  }
+}
 
 const targetStyle = computed(() => {
-
-    const offset = 10
-
-    const targetDOM = document.querySelector(state.step?.target)
-    if (targetDOM) {
-        // 
-        targetDOM.setAttribute('data-target-highlighted', '')
-
-        // 目标元素坐标
-        const { top, left, right, bottom, width, height } = targetDOM.getBoundingClientRect()
-
-        return {
-            top: `${top - offset * 0.5}px`,
-            left: `${left - offset * 0.5}px`,
-            width: `${width + offset}px`,
-            height: `${height + offset}px`,
-        }
-    }
+  if (!targetRect.value) return undefined
+  const pad = 6
+  return {
+    top: `${targetRect.value.top - pad}px`,
+    left: `${targetRect.value.left - pad}px`,
+    width: `${targetRect.value.width + pad * 2}px`,
+    height: `${targetRect.value.height + pad * 2}px`
+  }
 })
 
 const next = () => {
-    if (state.active >= props.steps.length - 1) {
-        emit('update:modelValue', false)
-    } else {
-        state.active++
-    }
+  if (state.active >= props.steps.length - 1) {
+    emit('update:modelValue', false)
+    emit('finish')
+  } else {
+    state.active++
+    emit('change', state.active)
+  }
 }
 
 const prev = () => {
-    if (state.active === 0) return
-    state.active--
+  if (state.active === 0) return
+  state.active--
+  emit('change', state.active)
 }
 
 const skip = () => {
-    emit('update:modelValue', false)
+  emit('update:modelValue', false)
+  emit('close')
 }
+
+const onKeydown = (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && props.modelValue) {
+    skip()
+  }
+}
+
+watch(
+  () => props.modelValue,
+  async val => {
+    if (val) {
+      state.active = 0
+      await nextTick()
+      updateTargetRect()
+      if (typeof window !== 'undefined') {
+        window.addEventListener('scroll', updateTargetRect, true)
+        window.addEventListener('resize', updateTargetRect)
+        window.addEventListener('keydown', onKeydown)
+      }
+    } else {
+      targetRect.value = null
+      clearHighlight()
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('scroll', updateTargetRect, true)
+        window.removeEventListener('resize', updateTargetRect)
+        window.removeEventListener('keydown', onKeydown)
+      }
+    }
+  }
+)
+
+watch(
+  () => state.active,
+  async () => {
+    await nextTick()
+    updateTargetRect()
+  }
+)
+
+onBeforeUnmount(() => {
+  clearHighlight()
+  if (typeof window !== 'undefined') {
+    window.removeEventListener('scroll', updateTargetRect, true)
+    window.removeEventListener('resize', updateTargetRect)
+    window.removeEventListener('keydown', onKeydown)
+  }
+})
 
 provide('guide', state)
 </script>
 
 <template>
-    <teleport to="body">
-        <section class="w-guide" v-show="props.modelValue">
-            <div v-if="mask" class="w-guide-overlay"></div>
-            <div class="w-guide-target" :style="targetStyle"></div>
-            <div class="w-guide-step">
-                <transition name="fade">
-                    <step v-bind="{ ...state.step, direction }" @skip="skip()" @next="next()" @prev="prev()">
-                    </step>
-                </transition>
-            </div>
-        </section>
-    </teleport>
+  <span ref="anchorRef" style="display: none" aria-hidden="true" />
+  <Teleport :to="teleportTarget">
+    <section v-if="props.modelValue" class="w-guide" role="dialog" aria-modal="true">
+      <div
+        v-if="mask"
+        class="w-guide-overlay"
+        :class="{ 'has-spotlight': Boolean(targetRect) }"
+        @click="skip"
+      />
+      <div v-if="targetRect" class="w-guide-target" :style="targetStyle" />
+      <div class="w-guide-step">
+        <Transition name="fade">
+          <Step
+            v-if="state.step"
+            v-bind="{ ...state.step, direction: state.step.direction || direction }"
+            @skip="skip()"
+            @next="next()"
+            @prev="prev()"
+          />
+        </Transition>
+      </div>
+    </section>
+  </Teleport>
 </template>
 
-<style lang="scss" src="./guide.scss" /> 
+<style lang="scss" src="./guide.scss" />

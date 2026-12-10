@@ -5,8 +5,13 @@
       <input class="w-input__input" v-bind="inputAttrs" />
       <label v-if="label" class="float-label">{{ label }}</label>
       <slot name="end"></slot>
-      <span v-if="clearable" :class="['w-input__btn', { active: isClearBtn }]" role="button" @click="onClear">
-        <w-icon name="delete"></w-icon>
+      <span
+        v-if="clearable"
+        :class="['w-input__btn', { active: isClearBtn }]"
+        role="button"
+        @click="onClear"
+      >
+        <w-icon name="delete" />
       </span>
     </div>
 
@@ -28,8 +33,13 @@
     <input class="w-input__input" v-bind="inputAttrs" />
     <label v-if="label" class="float-label">{{ label }}</label>
     <slot name="end"></slot>
-    <span v-if="clearable" :class="['w-input__btn', { active: isClearBtn }]" role="button" @click="onClear">
-      <w-icon name="close-outlined"></w-icon>
+    <span
+      v-if="clearable"
+      :class="['w-input__btn', { active: isClearBtn }]"
+      role="button"
+      @click="onClear"
+    >
+      <w-icon name="close-outlined" />
     </span>
   </div>
 </template>
@@ -42,13 +52,16 @@ export default {
 
 <script setup lang="ts">
 import WIcon from '../../icon'
-import { inputProps, inputEmits } from './interface'
+import { inputEmits, inputProps } from './interface'
 import { useInput } from './useInput'
 
 const props = defineProps(inputProps)
 const emit = defineEmits(inputEmits)
 
-const { inputClass, inputAttrs, inputValue, isHelper, isClearBtn, onClear, focus } = useInput(props, emit)
+const { inputClass, inputAttrs, inputValue, isHelper, isClearBtn, onClear, focus } = useInput(
+  props,
+  emit
+)
 
 defineExpose({
   inputValue,

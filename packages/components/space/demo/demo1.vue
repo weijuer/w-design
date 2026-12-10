@@ -17,13 +17,13 @@
       <w-button v-for="theme of themes" :key="theme" :type="theme">{{ theme }}</w-button>
     </w-space>
 
-    <w-divider></w-divider>
+    <w-divider />
 
     <w-space size="2rem">
       <w-button v-for="theme of themes" :key="theme" :type="theme">{{ theme }}</w-button>
     </w-space>
 
-    <w-divider></w-divider>
+    <w-divider />
 
     <w-space :size="[18, 20]" wrap>
       <template v-for="i of 20" :key="i">

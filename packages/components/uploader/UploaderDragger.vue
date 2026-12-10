@@ -21,51 +21,52 @@
 <script>
 export default {
   name: 'UploadDragger'
-};
+}
 </script>
 
 <script setup>
-import { ref } from 'vue';
+import { ref } from 'vue'
+import WIcon from '../icon'
 
-const props = defineProps({
+defineProps({
   describe: {
     type: String,
     default: 'Drop file here or click to upload'
   },
   hint: String
-});
+})
 
-const emit = defineEmits(['handle-files', 'on-click']);
+const emit = defineEmits(['handle-files', 'on-click'])
 
-const dragging = ref(false);
+const dragging = ref(false)
 
 function onDragenter(e) {
-  dragging.value = true;
-  e.stopPropagation();
-  e.preventDefault();
+  dragging.value = true
+  e.stopPropagation()
+  e.preventDefault()
 }
 
 function onDragleave(e) {
-  dragging.value = false;
-  e.stopPropagation();
-  e.preventDefault();
+  dragging.value = false
+  e.stopPropagation()
+  e.preventDefault()
 }
 
 function onDragover(e) {
-  e.stopPropagation();
-  e.preventDefault();
+  e.stopPropagation()
+  e.preventDefault()
 }
 
 function onDrop(e) {
-  dragging.value = false;
-  e.stopPropagation();
-  e.preventDefault();
-  const files = e.dataTransfer.files;
-  emit('handle-files', files);
+  dragging.value = false
+  e.stopPropagation()
+  e.preventDefault()
+  const files = e.dataTransfer.files
+  emit('handle-files', files)
 }
 
 function onClick() {
-  emit('on-click');
+  emit('on-click')
 }
 </script>
 
@@ -76,15 +77,15 @@ function onClick() {
   width: 100%;
   height: 100%;
   text-align: center;
-  background: #fafafa;
+  background: var(--w-fill-light, #fafafa);
   box-sizing: border-box;
-  border: 1px dashed #d9d9d9;
+  border: 1px dashed var(--w-border-color, #d9d9d9);
   border-radius: 4px;
   cursor: pointer;
   transition: border-color 0.3s;
 
   &:hover {
-    border-color: #1890ff;
+    border-color: var(--color-primary, #4827ec);
   }
 
   .w-uploader-dragger-icon {

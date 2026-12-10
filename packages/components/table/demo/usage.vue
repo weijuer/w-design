@@ -1,8 +1,9 @@
 <template>
   <w-preview title="Use Case Example">
     <template #desc>
-      When creating a table, you usually need core functionalities like sorting, pagination, and filtering. In the
-      example below, we combined all these functionalities to create a complete table.
+      When creating a table, you usually need core functionalities like sorting, pagination, and
+      filtering. In the example below, we combined all these functionalities to create a complete
+      table.
     </template>
     <w-space fill>
       <w-table
@@ -17,7 +18,7 @@
       >
         <template #name="{ row }">
           <div class="user">
-            <w-avatar></w-avatar>
+            <w-avatar />
             <div class="info">
               <span class="name">{{ row.name }}</span>
               <span class="desc">{{ row.email }}</span>
@@ -38,24 +39,25 @@
 
         <template #actions="{ row }">
           <div class="btn-group">
-            <w-button @click="onDetailsClick(row)" icon="password-on"></w-button>
-            <w-button icon="file"></w-button>
-            <w-button type="danger" icon="delete-filled"></w-button>
+            <w-button @click="onDetailsClick(row)" icon="password-on" />
+            <w-button icon="file" />
+            <w-button type="danger" icon="delete-filled" />
           </div>
         </template>
 
         <template #top>
           <w-space justify="space-between">
-            <w-input-search v-model="state.name" label="Name" placeholder="Name"></w-input-search>
+            <w-input-search v-model="state.name" label="Name" placeholder="Name" />
             <w-space>
-              <w-select v-model="state.status" :options="statusOptions"></w-select>
-              <w-select multiple v-model="state.columns" :options="columnsOptions"></w-select>
+              <w-select v-model="state.status" :options="statusOptions" />
+              <w-select multiple v-model="state.columns" :options="columnsOptions" />
             </w-space>
           </w-space>
           <w-space justify="space-between">
             <div>Total {{ pagination.total }} users</div>
             <div>
-              Rows per page: <w-select v-model="pagination.pageSize" :options="pagination.pageSizeOptions"></w-select>
+              Rows per page:
+              <w-select v-model="pagination.pageSize" :options="pagination.pageSizeOptions" />
             </div>
           </w-space>
         </template>
@@ -77,8 +79,8 @@ export default {
 </script>
 
 <script setup>
-import { reactive, computed } from 'vue'
-import { statusOptions, usageColumns, usageRows, statusColorMap } from './data'
+import { computed, reactive } from 'vue'
+import { statusColorMap, statusOptions, usageColumns, usageRows } from './data'
 import useAsyncList from './useAsyncList'
 
 const state = reactive({
@@ -95,19 +97,21 @@ const pagination = reactive({
   pageSizeOptions: [5, 10, 20],
   total: usageRows.length,
   onChange(current, pageSize) {
-    console.log('onChange: pagination', current, pageSize)
+    console.info('onChange: pagination', current, pageSize)
     usageLoadMore.value = true
     pagination.current = current
   }
 })
 
-const usageLoadingState = computed(() => (isUsageLoading.value || usageData?.length === 0 ? 'loading' : 'idle'))
+const usageLoadingState = computed(() =>
+  isUsageLoading.value || usageData?.length === 0 ? 'loading' : 'idle'
+)
 
 const columnsOptions = computed(() => {
   return usageColumns.map(({ label, key: value }) => ({ label, value }))
 })
 
-const columns = computed(() => usageColumns.filter((item) => state.columns.includes(item.key)))
+const columns = computed(() => usageColumns.filter(item => state.columns.includes(item.key)))
 
 const {
   isLoading: isUsageLoading,
@@ -116,7 +120,7 @@ const {
 } = useAsyncList({
   async load() {
     // 模拟数据
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
       setTimeout(() => {
         const start = (pagination.current - 1) * pagination.pageSize
         const end = pagination.current * pagination.pageSize

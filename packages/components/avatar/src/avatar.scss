@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-avatar-width: 2em;
   --w-avatar-height: 2em;
   --w-avatar-border-radius: 6px;

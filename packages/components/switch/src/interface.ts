@@ -1,27 +1,27 @@
-import { type PropType, type ExtractPropTypes } from 'vue'
+import type { ExtractPropTypes, PropType } from 'vue'
 
 export type Type = 'default' | 'primary' | 'success' | 'warning' | 'info' | 'danger'
 export type Size = number | 'default' | 'small' | 'medium' | 'large'
 
 export const switchProps = {
-    modelValue: Boolean,
-    size: {
-        type: [Number, String] as PropType<Size>,
-        dafault: ''
-    },
-    type: {
-        type: String as PropType<Type>,
-        default: ''
-    },
-    checked: {
-        type: Boolean,
-        default: undefined
-    },
-    defaultChecked: Boolean,
-    name: String,
-    autoFocus: Boolean,
-    loading: Boolean,
-    disabled: Boolean
+  modelValue: Boolean,
+  size: {
+    type: [Number, String] as PropType<Size>,
+    default: ''
+  },
+  type: {
+    type: String as PropType<Type>,
+    default: ''
+  },
+  checked: {
+    type: Boolean,
+    default: undefined
+  },
+  defaultChecked: Boolean,
+  name: String,
+  autoFocus: Boolean,
+  loading: Boolean,
+  disabled: Boolean
 }
 
 export const switchEmits = ['update:modelValue', 'change']

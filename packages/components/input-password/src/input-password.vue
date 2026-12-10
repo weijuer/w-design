@@ -1,5 +1,10 @@
 <template>
-  <w-input ref="_ref" class="w-input-password" v-bind="$attrs" :type="visible ? 'text' : 'password'">
+  <w-input
+    ref="_ref"
+    class="w-input-password"
+    v-bind="$attrs"
+    :type="visible ? 'text' : 'password'"
+  >
     <template #end>
       <w-button
         size="small"
@@ -9,7 +14,7 @@
         @mousedown="onMousedown"
       >
         <slot name="icon">
-          <w-icon :name="visible ? 'password-on' : 'password-off'"></w-icon>
+          <w-icon :name="visible ? 'password-on' : 'password-off'" />
         </slot>
       </w-button>
     </template>

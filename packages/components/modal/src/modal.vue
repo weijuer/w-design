@@ -6,35 +6,44 @@
         class="w-modal"
         ref="_ref"
         :class="modalClass"
-        :style="modalStyle"
         :data-open="modelValue"
         :data-dismissable="dismissable"
       >
         <div class="w-modal__overlay" @click="onOverlayClick"></div>
-        <div class="w-modal__content" :style="bodyStyle">
+        <div
+          class="w-modal__content"
+          role="dialog"
+          aria-modal="true"
+          :aria-labelledby="title ? titleId : undefined"
+          :style="[modalStyle, bodyStyle]"
+        >
           <w-button
             v-if="closable"
             @click="onCancel"
             class="w-modal__close-btn"
+            aria-label="关闭弹窗"
             plain
             round
-            icon="delete-filled"
-          ></w-button>
+            size="small"
+            icon="close-outlined"
+          />
           <slot name="header">
-            <header class="w-modal__header">
+            <header v-if="title" :id="titleId" class="w-modal__header">
               {{ title }}
             </header>
           </slot>
 
           <div class="w-modal__body">
-            <Content v-if="typeof content === 'function'" :render="content"></Content>
+            <Content v-if="typeof content === 'function'" :render="content" />
             <slot v-else>{{ content }}</slot>
           </div>
 
           <slot name="footer">
             <footer class="w-modal__footer">
               <w-button type="default" @click="onCancel">{{ cancelText }}</w-button>
-              <w-button :type="okType" :loading="confirmLoading" @click="onOk">{{ okText }}</w-button>
+              <w-button :type="okType" :loading="confirmLoading" @click="onOk">
+                {{ okText }}
+              </w-button>
             </footer>
           </slot>
         </div>
@@ -44,6 +53,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useId } from 'vue'
 import { WButton } from '../../button'
 import { modalEmits, modalProps } from './interface'
 import { useModal } from './useModal'
@@ -56,6 +66,7 @@ defineOptions({
 
 const props = defineProps(modalProps)
 const emit = defineEmits(modalEmits)
+const titleId = `w-modal-title-${useId()}`
 
 const { _ref, modalClass, modalStyle, onOk, onCancel, onOverlayClick } = useModal(props, emit)
 </script>

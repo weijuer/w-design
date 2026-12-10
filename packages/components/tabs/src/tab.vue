@@ -2,6 +2,10 @@
 import { computed, inject, ref } from 'vue'
 import type { TabsProvider } from './tabs.vue'
 
+defineOptions({
+  name: 'WTab'
+})
+
 export interface Tab {
   title: string
   disabled: boolean
@@ -71,6 +75,8 @@ const isActive = computed(() => tabs.activeIndex.value === index.value)
   animation: fadeIn 0.3s ease;
 
   .w-tab-content {
+    color: var(--w-text-color, #1f2937);
+    font-size: 14px;
     line-height: 1.6;
   }
 }

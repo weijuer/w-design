@@ -1,58 +1,61 @@
-import { SetupContext, computed, inject } from 'vue'
-import { type MenuItemProps, MenuItemEmits, MENU_KEY, MenuProvide } from './interface'
-import { Numeric } from '../../_utils'
+import { type SetupContext, computed, inject, useId } from 'vue'
+import { MENU_KEY, type MenuItemEmits, type MenuItemProps, type MenuProvide } from './interface'
+import type { Numeric } from '../../_utils'
 
 export const useMenuItem = (props: MenuItemProps, emit: SetupContext<MenuItemEmits>['emit']) => {
-    const menuContext: any = inject(MENU_KEY, null)
+  const menuContext: any = inject(MENU_KEY, null)
+  const uid = useId()
+  const itemKey = computed<Numeric>(
+    () => props.value || props.name || props.title || props.label || uid
+  )
 
-    const menuItemClass = computed(() => {
-        const { value } = props
+  const menuItemClass = computed(() => {
+    return [
+      'w-menu__item',
+      {
+        'is-selected': menuContext?.isSelected(itemKey.value) ?? false,
+        'is-expanded': expanded.value,
+        'is-disabled': isDisabled.value
+      }
+    ]
+  })
 
-        return [
-            'w-menu__item',
-            {
-                'is-selected': menuContext.isSelected(value),
-                'is-expanded': expanded.value,
-                'is-disabled': isDisabled.value
-            }
-        ]
-    })
+  const isDisabled = computed(() => {
+    const { disabled } = props
 
-    const isDisabled = computed(() => {
-        const { disabled } = props
+    if (menuContext) {
+      return menuContext.props.disabled || disabled
+    } else {
+      return disabled
+    }
+  })
 
-        if (menuContext) {
-            return menuContext.props.disabled || disabled
-        } else {
-            return disabled
-        }
-    })
+  const expanded = computed(
+    () => (menuContext as unknown as MenuProvide | null)?.isExpanded(itemKey.value) ?? false
+  )
 
-    const expanded = computed(() => (menuContext as unknown as MenuProvide).isExpanded(props.value))
-
-    const onSelect = (value: Numeric) => {
-        const { disabled } = props
-        if (disabled) {
-            return
-        }
-
-        if (menuContext) {
-            menuContext.select(value)
-        } else {
-            emit('select', value)
-        }
+  const onSelect = (value?: Numeric) => {
+    const { disabled } = props
+    if (disabled) {
+      return
     }
 
-    const onToggle = () => {
-        console.log('onToggle', props.value, expanded.value)
-        menuContext.toggle(props.value, expanded.value)
+    const key = value !== undefined && value !== '' ? value : itemKey.value
+    emit('click', key)
+    if (menuContext) {
+      menuContext.select(key)
     }
+  }
 
-    return {
-        menuItemClass,
-        isDisabled,
-        expanded,
-        onSelect,
-        onToggle
-    }
+  const onToggle = () => {
+    menuContext?.toggle(itemKey.value, expanded.value)
+  }
+
+  return {
+    menuItemClass,
+    isDisabled,
+    expanded,
+    onSelect,
+    onToggle
+  }
 }

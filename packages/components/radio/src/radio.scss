@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-radio-radius: 50%;
   --w-radio-size: 10px;
   --w-radio-checked-color: var(--color-primary);

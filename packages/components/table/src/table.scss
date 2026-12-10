@@ -4,7 +4,8 @@
 
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-table-size: 2.25rem;
   --w-table-color: white;
   --w-table-delay: 0.2s;
@@ -24,6 +25,9 @@ $sizes: (
   flex-direction: column;
   justify-content: space-between;
   gap: 1rem;
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #1f2937);
+  border: 1px solid var(--w-border-color, #e5e7eb);
   border-radius: var(--w-radius-large);
   box-shadow: var(--w-shadow);
 
@@ -55,7 +59,8 @@ $sizes: (
         text-align: left;
         white-space: nowrap;
         vertical-align: middle;
-        background-color: #f4f4f5;
+        color: var(--w-text-secondary, #52525b);
+        background-color: var(--w-fill-light, #f4f4f5);
 
         &:first-child {
           border-top-left-radius: 0.5rem;
@@ -75,8 +80,8 @@ $sizes: (
             top: 50%;
             inset-inline-end: 0;
             width: 1px;
-            height: 1.6em;
-            background-color: color.adjust(#f4f4f5, $lightness: -10%);
+            height: 1.4em;
+            background-color: var(--w-border-color, #e4e4e7);
             transform: translateY(-50%);
             transition: background-color 0.2s;
           }
@@ -85,18 +90,18 @@ $sizes: (
         &.w-table__thead-column-sort {
           cursor: pointer;
 
-          &:active {
-            background-color: color.adjust(#f4f4f5, $lightness: -6%);
+          &:hover {
+            color: var(--w-text-color, #111827);
           }
 
           .w-table__sort-icon .arrow-up,
           .w-table__sort-icon .arrow-down {
-            fill: var(--color-contrast-low);
+            fill: var(--w-text-secondary, #9ca3af);
           }
 
           &.w-table__thead-column--ascend .w-table__sort-icon .arrow-up,
           &.w-table__thead-column--descend .w-table__sort-icon .arrow-down {
-            fill: var(--color-contrast-higher);
+            fill: var(--color-primary, #4827ec);
           }
         }
       }

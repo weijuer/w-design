@@ -5,14 +5,14 @@
   "description": "A simple components library based on Vue 3.x",
   "packageManager": "pnpm@9.1.2",
   "type": "module",
-  "main": "lib/w-design-icon.umd.cjs",
-  "module": "lib/w-design-icon.js",
-  "types": "lib/w-design-icon.d.ts",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "types": "./src/index.ts",
   "exports": {
     ".": {
-      "types": "./lib/w-design-icon.d.ts",
-      "import": "./lib/w-design-icon.js",
-      "require": "./lib/w-design-icon.umd.cjs"
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "require": "./src/index.ts"
     },
     "./package.json": "./package.json"
   },

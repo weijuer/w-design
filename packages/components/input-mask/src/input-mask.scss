@@ -1,6 +1,7 @@
 @use '../../_common/static';
 
-:root {
+:root,
+:host {
   --w-input-mask-width: 7em;
   --w-input-mask-btn-width: 1.75em;
   --w-input-mask-btn-gap: 4px;

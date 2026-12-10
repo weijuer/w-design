@@ -5,7 +5,7 @@
       alt="Default"
       src-set="https://cdn.pixabay.com/photo/2017/10/23/02/19/beach-2879929_960_720.jpg 1x, https://cdn.pixabay.com/photo/2017/10/23/02/19/beach-2879929_1280.jpg 2x"
       src="https://cdn.pixabay.com/photo/2017/10/23/02/19/beach-2879929_1280.jpg"
-    ></w-image>
+    />
   </w-preview>
 
   <w-preview title="Rounded" desc="Rounded">
@@ -14,7 +14,7 @@
       alt="Blured"
       rounded
       src="https://cdn.pixabay.com/photo/2017/10/23/02/19/beach-2879929_1280.jpg"
-    ></w-image>
+    />
   </w-preview>
 
   <w-preview title="Blured" desc="Blured">
@@ -23,7 +23,7 @@
       alt="Blured"
       blurred
       src="https://cdn.pixabay.com/photo/2017/10/23/02/19/beach-2879929_1280.jpg"
-    ></w-image>
+    />
   </w-preview>
 
   <w-preview title="Zoomed" desc="Zoomed">
@@ -32,7 +32,7 @@
       alt="Zoomed"
       zoomed
       src="https://cdn.pixabay.com/photo/2018/09/06/19/23/outlook-3659088_1280.jpg"
-    ></w-image>
+    />
   </w-preview>
 
   <w-preview title="Object-fit" desc="Object-fit">
@@ -44,10 +44,10 @@
         :object-fit="objectFit"
         :object-position="objectPosition"
         src="https://cdn.pixabay.com/photo/2018/09/06/19/23/outlook-3659088_1280.jpg"
-      ></w-image>
+      />
 
-      <w-radio-group v-model="objectFit" :options="objectFitOpts"></w-radio-group>
-      <w-radio-group v-model="objectPosition" :options="objectPositionOpts"></w-radio-group>
+      <w-radio-group v-model="objectFit" :options="objectFitOpts" />
+      <w-radio-group v-model="objectPosition" :options="objectPositionOpts" />
     </w-space>
   </w-preview>
 
@@ -60,9 +60,9 @@
         @load="onLoad"
         @error="onError"
         src="https://cdn.pixabay.com/photo/2018/09/06/19/23/outlook-3659088_1280.jpg"
-      ></w-image>
+      />
 
-      <w-radio-group v-model="loading" :options="loadingOpts"></w-radio-group>
+      <w-radio-group v-model="loading" :options="loadingOpts" />
     </w-space>
   </w-preview>
 </template>
@@ -77,11 +77,11 @@ const loading = ref('eager')
 const objectFit = ref('none')
 const objectPosition = ref('center')
 
-const onLoad = (e) => {
-  console.log(e)
+const onLoad = e => {
+  console.info(e)
 }
 
-const onError = (e) => {
-  console.log(e)
+const onError = e => {
+  console.info(e)
 }
 </script>

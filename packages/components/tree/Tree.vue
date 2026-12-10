@@ -3,29 +3,31 @@
     <slot v-if="treeData">
       <w-tree-node
         v-for="(node, index) in treeData"
-        :key="'node' + index"
+        :key="node.key ?? 'node-' + index"
         :node="node.key"
         :title="node.title"
+        :disabled="disabled || Boolean(node.disabled)"
+        :checkable="checkable"
         :selected="isNodeSelected(node.key)"
         :expanded="isNodeExpanded(node.key)"
+        :checked="isNodeChecked(node.key)"
+        :half-checked="isNodeHalfChecked(node.key)"
         :children="node.children"
-        v-on="$listeners"
-      >
-      </w-tree-node>
+      />
     </slot>
   </ul>
 </template>
 
 <script>
 export default {
-  name: 'w-tree',
+  name: 'WTree',
   inheritAttrs: false
-};
+}
 </script>
 
 <script setup>
-import { provide, reactive, watch } from 'vue';
-import WTreeNode from './TreeNode.vue';
+import { provide, reactive, watch } from 'vue'
+import WTreeNode from './TreeNode.vue'
 
 const props = defineProps({
   treeData: {
@@ -38,95 +40,207 @@ const props = defineProps({
   checkedNodes: Array,
   defaultExpandedNodes: Array,
   expandedNodes: Array,
+  checkable: Boolean,
+  checkStrictly: Boolean,
   multiple: Boolean,
   disabled: Boolean
-});
+})
 
-const emit = defineEmits(['update:checkedNodes']);
-provide('wTree', { onNodeSelect, onNodeExpand, isNodeSelected, isNodeExpanded });
+const emit = defineEmits(['update:checkedNodes', 'check', 'select', 'expand'])
+
+const collectChildKeys = (children = []) => {
+  const keys = []
+  for (const child of children) {
+    if (!child.disabled) {
+      keys.push(child.key)
+    }
+    if (Array.isArray(child.children) && child.children.length > 0) {
+      keys.push(...collectChildKeys(child.children))
+    }
+  }
+  return keys
+}
+
+const syncCascadeChecked = rawKeys => {
+  if (props.checkStrictly) {
+    return { checked: [...rawKeys], half: [] }
+  }
+  const checkedSet = new Set(rawKeys)
+  const halfSet = new Set()
+
+  const walk = (nodes = []) => {
+    for (const node of nodes) {
+      if (Array.isArray(node.children) && node.children.length > 0) {
+        walk(node.children)
+        const enabledChildren = node.children.filter(c => !c.disabled)
+        if (enabledChildren.length > 0) {
+          const allChecked = enabledChildren.every(c => checkedSet.has(c.key))
+          const someChecked = enabledChildren.some(c => checkedSet.has(c.key) || halfSet.has(c.key))
+          if (allChecked) {
+            checkedSet.add(node.key)
+            halfSet.delete(node.key)
+          } else if (someChecked) {
+            checkedSet.delete(node.key)
+            halfSet.add(node.key)
+          } else {
+            checkedSet.delete(node.key)
+            halfSet.delete(node.key)
+          }
+        }
+      }
+    }
+  }
+
+  walk(props.treeData)
+  return { checked: [...checkedSet], half: [...halfSet] }
+}
+
+const initialCheck = syncCascadeChecked(props.checkedNodes ?? props.defaultCheckedNodes ?? [])
 
 const state = reactive({
-  _selectedNodes: [], // 当前选中的节点
-  _expandedNodes: [] // 当前展开的节点
-});
+  _selectedNodes: props.selectedNodes ?? props.defaultSelectedNodes ?? [],
+  _expandedNodes: props.expandedNodes ?? props.defaultExpandedNodes ?? [],
+  _checkedNodes: initialCheck.checked,
+  _halfCheckedNodes: initialCheck.half
+})
 
 watch(
   () => props.expandedNodes,
-  (val) => {
-    state._expandedNodes = [].concat(val);
-  },
-  { immediate: true }
-);
+  val => {
+    if (val !== undefined) {
+      state._expandedNodes = [...val]
+    }
+  }
+)
 
 watch(
   () => props.selectedNodes,
-  (val) => {
-    state._selectedNodes = [].concat(val);
-  },
-  { immediate: true }
-);
+  val => {
+    if (val !== undefined) {
+      state._selectedNodes = [...val]
+    }
+  }
+)
 
-// 选中节点
+watch(
+  () => props.checkedNodes,
+  val => {
+    if (val !== undefined) {
+      const synced = syncCascadeChecked(val)
+      state._checkedNodes = synced.checked
+      state._halfCheckedNodes = synced.half
+    }
+  }
+)
+
+watch(
+  () => props.checkStrictly,
+  () => {
+    const synced = syncCascadeChecked(state._checkedNodes)
+    state._checkedNodes = synced.checked
+    state._halfCheckedNodes = synced.half
+    emit('update:checkedNodes', synced.checked)
+  }
+)
+
 function onNodeSelect(e, treeNode) {
-  console.log('onNodeSelect', e, treeNode);
-  let { _selectedNodes: selectedNodes } = state;
-  const { multiple } = this.$props;
-  const { node, selected } = treeNode;
-  const targetSelected = !selected;
+  let selectedNodes = state._selectedNodes
+  const { multiple } = props
+  const { node, selected } = treeNode
+  const targetSelected = !selected
 
   if (targetSelected) {
-    selectedNodes.push(node);
+    selectedNodes = multiple ? [...selectedNodes, node] : [node]
   } else if (!multiple) {
-    selectedNodes = [node];
+    selectedNodes = [node]
   } else {
-    selectedNodes = selectedNodes.filter((item) => item !== node);
+    selectedNodes = selectedNodes.filter(item => item !== node)
   }
+  state._selectedNodes = selectedNodes
 
-  const eventObj = {
+  emit('select', selectedNodes, {
     event: 'select',
     selected: targetSelected,
     node: treeNode,
     nativeEvent: e
-  };
-  emit('select', selectedNodes, eventObj);
+  })
 }
 
-// 展开节点
 function onNodeExpand(e, treeNode) {
-  console.log('onNodeExpand', e, treeNode);
-  let { _expandedNodes: expandedNodes } = state;
-  const { node, expanded } = treeNode;
+  let expandedNodes = state._expandedNodes
+  const { node, expanded } = treeNode
+  const targetExpanded = !expanded
 
-  const targetExpanded = !expanded;
   if (targetExpanded) {
-    expandedNodes.push(node);
+    expandedNodes = expandedNodes.includes(node) ? expandedNodes : [...expandedNodes, node]
   } else {
-    expandedNodes = expandedNodes.filter((item) => item !== node);
+    expandedNodes = expandedNodes.filter(item => item !== node)
   }
-  const eventObj = {
+  state._expandedNodes = expandedNodes
+
+  emit('expand', expandedNodes, {
     event: 'expand',
-    expanded,
+    expanded: targetExpanded,
     node: treeNode,
     nativeEvent: e
-  };
-  emit('expand', expandedNodes, eventObj);
+  })
 }
 
-// 子节点是否被选中
+function onNodeCheck(checked, treeNode) {
+  const { node, children = [] } = treeNode
+  const affectedKeys = props.checkStrictly ? [node] : [node, ...collectChildKeys(children)]
+  let checkedNodes = [...state._checkedNodes]
+
+  if (checked) {
+    for (const k of affectedKeys) {
+      if (!checkedNodes.includes(k)) {
+        checkedNodes.push(k)
+      }
+    }
+  } else {
+    checkedNodes = checkedNodes.filter(k => !affectedKeys.includes(k))
+  }
+
+  const synced = syncCascadeChecked(checkedNodes)
+  state._checkedNodes = synced.checked
+  state._halfCheckedNodes = synced.half
+  emit('update:checkedNodes', synced.checked)
+  emit('check', synced.checked, { checked, node: treeNode })
+}
+
 function isNodeSelected(node) {
-  return state._selectedNodes.indexOf(node) !== -1;
+  return state._selectedNodes.includes(node)
 }
 
-// 子节点是否展开
 function isNodeExpanded(node) {
-  return state._expandedNodes.indexOf(node) !== -1;
+  return state._expandedNodes.includes(node)
 }
+
+function isNodeChecked(node) {
+  return state._checkedNodes.includes(node)
+}
+
+function isNodeHalfChecked(node) {
+  return state._halfCheckedNodes.includes(node)
+}
+
+provide('wTree', {
+  onNodeSelect,
+  onNodeExpand,
+  onNodeCheck,
+  isNodeSelected,
+  isNodeExpanded,
+  isNodeChecked,
+  isNodeHalfChecked
+})
 </script>
 
 <style lang="scss">
 .w-tree {
+  interpolate-size: allow-keywords;
   box-sizing: border-box;
-  color: rgba(0, 0, 0, 0.65);
+  width: 100%;
+  color: var(--w-text-color, #374151);
   font-size: 14px;
   font-variant: tabular-nums;
   line-height: 1.5;
@@ -138,79 +252,113 @@ function isNodeExpanded(node) {
   .w-tree-node {
     position: relative;
 
+    &.is-disabled > .w-tree-node__content {
+      opacity: 0.5;
+      cursor: not-allowed;
+
+      .w-tree-title,
+      .w-tree-switcher {
+        cursor: not-allowed;
+      }
+    }
+
     .w-tree-switcher {
-      display: inline-block;
-      width: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
       height: 24px;
+      flex-shrink: 0;
       margin: 0;
-      line-height: 24px;
-      text-align: center;
-      vertical-align: top;
-      border: 0;
-      outline: none;
+      color: var(--w-text-secondary, #6b7280);
       cursor: pointer;
+      transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+
+      &.is-expanded {
+        transform: rotate(90deg);
+        color: var(--color-primary, #4827ec);
+      }
     }
 
     .w-tree-node__content {
-      flex: 1;
       display: flex;
       align-items: center;
-      line-height: 24px;
+      gap: 4px;
+      min-height: 28px;
+      padding: 2px 4px;
+      border-radius: 6px;
 
-      &.bold {
-        font-weight: bold;
+      &.bold > .w-tree-title {
+        font-weight: 500;
       }
 
       .w-tree-title {
-        padding: 0 5px;
+        flex: 1;
+        padding: 2px 6px;
+        border-radius: 6px;
         cursor: pointer;
         user-select: none;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
 
         &:hover {
-          background-color: #f2f2f2;
+          background-color: var(--w-fill-light, rgba(0, 0, 0, 0.04));
         }
-      }
-
-      .fa {
-        cursor: pointer;
-        transition: transform 0.3s ease-in-out;
       }
     }
 
     .w-tree-node__children {
-      padding-left: 16px;
+      padding-left: 20px;
+      margin: 0;
       list-style: none;
     }
 
-    &.active {
-      background-color: #f5f5f5;
-    }
-
-    &.w-tree-node-selected {
-      > .w-tree-node__content {
-        .w-tree-title {
-          color: #1890ff;
-          background-color: #f5f5f5;
-        }
-      }
+    &.w-tree-node-selected > .w-tree-node__content .w-tree-title {
+      color: var(--color-primary, #4827ec);
+      background-color: color-mix(in srgb, var(--color-primary, #4827ec) 10%, transparent);
     }
   }
 }
 
 .slide-down-enter-active,
 .slide-down-leave-active {
-  transition: max-height 0.3s ease-in-out;
+  overflow: hidden;
+  transition: block-size 0.25s ease-in-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .slide-down-enter-to,
-.slide-down-leave {
+.slide-down-leave-from {
   overflow: hidden;
-  max-height: 500px;
+  block-size: auto;
 }
 
-.slide-down-enter,
+.slide-down-enter-from,
 .slide-down-leave-to {
   overflow: hidden;
-  max-height: 0;
+  block-size: 0;
+}
+
+@supports not (interpolate-size: allow-keywords) {
+  .slide-down-enter-active,
+  .slide-down-leave-active {
+    transition: max-height 0.25s ease-in-out;
+  }
+
+  .slide-down-enter-to,
+  .slide-down-leave-from {
+    max-height: 500px;
+  }
+
+  .slide-down-enter-from,
+  .slide-down-leave-to {
+    max-height: 0;
+  }
 }
 </style>

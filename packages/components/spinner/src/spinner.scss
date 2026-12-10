@@ -3,7 +3,8 @@
 
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-spinner-size: 2rem;
   --w-spinner-color: var(--color-primary);
   --w-spinner-delay: 0.8s;

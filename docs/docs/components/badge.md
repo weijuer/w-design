@@ -1,66 +1,74 @@
 # Badge 徽标
 
-用于标记和计数。
+图标或元素右上角的数字或状态点标记，支持主题色、上限封顶与自定义位置。
 
-## 基础用法
+## 基础用法与数字封顶
 
 ```vue preview
 <script setup lang="ts">
-import { WBadge } from 'w-design-vue'
-
+import { WBadge, WButton } from 'w-design-vue'
 </script>
 
 <template>
-  <div class="demo-space">
-    <WBadge content="9">
-      <button class="demo-btn">消息</button>
+  <div class="demo-row">
+    <WBadge :count="5" status="primary">
+      <WButton>主题消息</WButton>
     </WBadge>
-    <WBadge content="99+">
-      <button class="demo-btn">通知</button>
+    <WBadge :count="12" status="danger">
+      <WButton>未读告警</WButton>
     </WBadge>
-    <WBadge dot>
-      <button class="demo-btn">提醒</button>
+    <WBadge :count="100" :max="99" status="primary">
+      <WButton>封顶 99+</WButton>
+    </WBadge>
+    <WBadge :count="0" show-zero status="info">
+      <WButton>显示零</WButton>
     </WBadge>
   </div>
 </template>
 
 <style scoped>
-.demo-space {
+.demo-row {
   display: flex;
-  gap: 24px;
-}
-
-.demo-btn {
-  padding: 8px 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  background: white;
-  cursor: pointer;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 </style>
 ```
 
-## 状态点
+## 状态点与自定义颜色
 
 ```vue preview
 <script setup lang="ts">
-import { WBadge } from 'w-design-vue'
-
+import { WBadge, WButton } from 'w-design-vue'
 </script>
 
 <template>
-  <div class="demo-space">
-    <WBadge status="success"></WBadge>
-    <WBadge status="warning"></WBadge>
-    <WBadge status="error"></WBadge>
-    <WBadge status="info"></WBadge>
+  <div class="demo-row">
+    <WBadge dot status="primary">
+      <WButton>Primary</WButton>
+    </WBadge>
+    <WBadge dot status="success">
+      <WButton>Success</WButton>
+    </WBadge>
+    <WBadge dot status="warning">
+      <WButton>Warning</WButton>
+    </WBadge>
+    <WBadge dot status="danger">
+      <WButton>Danger</WButton>
+    </WBadge>
+    <WBadge count="NEW" color="#7c3aed">
+      <WButton>自定义文本</WButton>
+    </WBadge>
   </div>
 </template>
 
 <style scoped>
-.demo-space {
+.demo-row {
   display: flex;
-  gap: 12px;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 </style>
 ```
@@ -69,13 +77,19 @@ import { WBadge } from 'w-design-vue'
 
 | 属性 | 类型 | 默认值 | 说明 |
 |------|------|--------|------|
-| content | `string \| number` | - | 徽标内容 |
-| dot | `boolean` | `false` | 是否显示红点 |
-| status | `string` | - | 状态类型：`success`、`warning`、`error`、`info` |
-| max | `number` | `99` | 最大值，超过时显示 `${max}+` |
+| count | `number \| string` | `0` | 显示的数字或文本 |
+| max | `number` | `99` | 封顶数值，超出显示 `{max}+` |
+| dot | `boolean` | `false` | 是否展示为小红点 |
+| show-zero | `boolean` | `false` | 当 count 为 0 时是否显示 |
+| status | `'primary' \| 'success' \| 'warning' \| 'info' \| 'danger'` | `''` | 徽标状态颜色 |
+| color | `string` | `''` | 自定义徽标背景色 |
+| position | `'top-right' \| 'top-left' \| 'bottom-right' \| 'bottom-left'` | `'top-right'` | 徽标定位角落 |
+| offset | `[number, number]` | - | 位置偏移量 `[x, y]` |
+| show-outline | `boolean` | `true` | 是否显示白色描边 |
 
 ## Slots
 
 | 名称 | 说明 |
 |------|------|
-| default | 包裹的元素 |
+| default | 宿主元素 |
+| content | 自定义徽标内容 |

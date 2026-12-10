@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>🎭 趣味猜谜语</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px 60px;
+            user-select: none;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .game-subtitle {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .progress-wrap {
+            width: 100%;
+            max-width: 380px;
+            margin: 12px 0 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd200, #f7971e);
+            border-radius: 10px;
+            transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: -22px;
+            right: 0;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .riddle-card {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 28px 22px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            margin-bottom: 20px;
+            animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .riddle-emoji {
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 12px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .riddle-hint {
+            font-size: 0.75rem;
+            color: #ffd200;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .riddle-text {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .options {
+            width: 100%;
+            max-width: 380px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 18px;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-align: center;
+        }
+
+        .option:active {
+            transform: scale(0.97);
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            border-color: #38ef7d;
+            animation: correctPulse 0.5s;
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            border-color: #ff4b2b;
+            animation: wrongShake 0.4s;
+        }
+
+        @keyframes correctPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(56, 239, 125, 0.6);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes wrongShake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-8px);
+            }
+
+            75% {
+                transform: translateX(8px);
+            }
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .answer-reveal {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            line-height: 1.6;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .btn {
+            margin-top: 16px;
+            background: linear-gradient(135deg, #ffd200, #f7971e);
+            color: #333;
+            border: none;
+            padding: 13px 36px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(247, 151, 30, 0.4);
+            transition: transform 0.15s;
+            display: none;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .btn.show {
+            display: block;
+            animation: cardIn 0.4s;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* SVG 装饰 */
+        .deco {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        .deco-1 {
+            top: -30px;
+            left: -30px;
+            width: 150px;
+            animation: spin 20s linear infinite;
+        }
+
+        .deco-2 {
+            bottom: -20px;
+            right: -20px;
+            width: 120px;
+            animation: spin 25s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 结束画面 */
+        .result-card {
+            display: none;
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+            animation: cardIn 0.6s;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-emoji {
+            font-size: 4rem;
+            margin-bottom: 12px;
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #ffd200;
+            margin: 10px 0;
+        }
+
+        .result-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .game-content.hide {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG 装饰 -->
+    <svg class="deco deco-1"
+         viewBox="0 0 100 100">
+        <g fill="rgba(255,255,255,0.2)">
+            <polygon points="50,5 61,35 95,35 68,57 79,91 50,70 21,91 32,57 5,35 39,35" />
+        </g>
+    </svg>
+    <svg class="deco deco-2"
+         viewBox="0 0 100 100">
+        <g fill="rgba(255,210,0,0.25)">
+            <circle cx="50"
+                    cy="50"
+                    r="8" />
+            <circle cx="50"
+                    cy="20"
+                    r="5" />
+            <circle cx="50"
+                    cy="80"
+                    r="5" />
+            <circle cx="20"
+                    cy="50"
+                    r="5" />
+            <circle cx="80"
+                    cy="50"
+                    r="5" />
+        </g>
+    </svg>
+
+    <div class="game-content"
+         id="game-content">
+        <div class="header">
+            <div class="game-title">🎭 趣味猜谜语</div>
+            <div class="game-subtitle">开动脑筋，看你能答对几道！</div>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress-bar"
+                 id="progress-bar"
+                 style="width: 0%"></div>
+            <div class="progress-text"><span id="current-num">1</span>/<span id="total-num">0</span></div>
+        </div>
+
+        <div class="riddle-card"
+             id="riddle-card">
+            <div class="riddle-emoji"
+                 id="riddle-emoji">💭</div>
+            <div class="riddle-hint"
+                 id="riddle-hint">💡 提示</div>
+            <div class="riddle-text"
+                 id="riddle-text"></div>
+            <div class="answer-reveal"
+                 id="answer-reveal"
+                 style="display:none"></div>
+        </div>
+
+        <div class="options"
+             id="options"></div>
+        <button class="btn"
+                id="next-btn"
+                onclick="nextRiddle()">下一题 →</button>
+    </div>
+
+    <div class="result-card"
+         id="result-card">
+        <div class="result-emoji"
+             id="result-emoji">🎉</div>
+        <div class="result-title"
+             id="result-title">挑战完成！</div>
+        <div class="result-score"><span id="score-num">0</span>/<span id="total-score">0</span></div>
+        <div class="result-desc"
+             id="result-desc"></div>
+        <button class="btn show"
+                onclick="restart()"
+                style="margin-top: 24px;">再来一轮 🔄</button>
+    </div>
+
+    <script>
+        const RIDDLES = [
+            {
+                emoji: "🌙",
+                hint: "自然现象",
+                text: "有时落在山腰，有时挂在树梢，有时像面圆镜，有时像把镰刀。",
+                answer: "月亮",
+                options: ["月亮", "太阳", "星星", "云朵"],
+                explain: "月亮有阴晴圆缺，位置也会变化~"
+            },
+            {
+                emoji: "💧",
+                hint: "自然现象",
+                text: "千条线，万条线，掉到水里看不见。",
+                answer: "雨滴",
+                options: ["雨滴", "阳光", "彩虹", "雪花"],
+                explain: "下雨时的雨丝落入水中就消失啦！"
+            },
+            {
+                emoji: "🍎",
+                hint: "水果",
+                text: "身穿红衣裳，肚里水汪汪，生的子儿多，个个黑脸膛。",
+                answer: "西瓜",
+                options: ["苹果", "西瓜", "草莓", "葡萄"],
+                explain: "西瓜红皮、多汁，籽是黑色的~"
+            },
+            {
+                emoji: "🐟",
+                hint: "动物",
+                text: "没脚也能游，没手也划船，一生离不开水，长大跳上岸。",
+                answer: "青蛙",
+                options: ["鱼", "青蛙", "螃蟹", "虾"],
+                explain: "青蛙幼时在水中长大，成蛙可跳上岸！"
+            },
+            {
+                emoji: "🏠",
+                hint: "日常物品",
+                text: "有面没有口，有脚没有手，虽有四只脚，自己不会走。",
+                answer: "桌子",
+                options: ["椅子", "桌子", "柜子", "床"],
+                explain: "桌子有台面但没口，有桌脚但不会走~"
+            },
+            {
+                emoji: "⏰",
+                hint: "日常物品",
+                text: "会走没有腿，会说没有嘴，它会告诉你，什么时候起。",
+                answer: "闹钟",
+                options: ["手机", "闹钟", "手表", "收音机"],
+                explain: "闹钟能报时叫你起床！"
+            },
+            {
+                emoji: "🎨",
+                hint: "自然现象",
+                text: "天上架起七色桥，红橙黄绿蓝靛紫，太阳公公来帮忙。",
+                answer: "彩虹",
+                options: ["烟花", "彩虹", "晚霞", "彩色云"],
+                explain: "雨后太阳折射形成美丽的彩虹~"
+            },
+            {
+                emoji: "🌸",
+                hint: "植物",
+                text: "青枝绿叶开白花，秋来枝头挂金瓜，金瓜里面藏银子，银子里面裹娃娃。",
+                answer: "棉花",
+                options: ["橘子", "棉花", "柚子", "向日葵"],
+                explain: "棉花像银子包裹着棉籽宝宝！"
+            },
+            {
+                emoji: "🦁",
+                hint: "动物",
+                text: "森林之王住山头，吼声一震万物抖，满头金发威风显，百兽见了都低头。",
+                answer: "狮子",
+                options: ["老虎", "狮子", "熊", "大象"],
+                explain: "狮子被称为百兽之王，威风凛凛！"
+            },
+            {
+                emoji: "📚",
+                hint: "日常物品",
+                text: "小小书本方又方，里面字字是宝藏，有山有水有故事，打开就能见真章。",
+                answer: "书",
+                options: ["报纸", "书", "地图", "字典"],
+                explain: "书籍是知识的海洋！"
+            }
+        ];
+
+        let riddles = [];
+        let current = 0;
+        let score = 0;
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a.slice(0, 8);
+        }
+
+        function init() {
+            riddles = shuffle(RIDDLES);
+            document.getElementById('total-num').textContent = riddles.length;
+            current = 0;
+            score = 0;
+            renderRiddle();
+        }
+
+        function renderRiddle() {
+            const r = riddles[current];
+            document.getElementById('current-num').textContent = current + 1;
+            document.getElementById('progress-bar').style.width = ((current) / riddles.length * 100) + '%';
+
+            const card = document.getElementById('riddle-card');
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = '';
+
+            document.getElementById('riddle-emoji').textContent = r.emoji;
+            document.getElementById('riddle-hint').textContent = '💡 ' + r.hint;
+            document.getElementById('riddle-text').textContent = r.text;
+            document.getElementById('answer-reveal').style.display = 'none';
+            document.getElementById('next-btn').classList.remove('show');
+
+            const optionsEl = document.getElementById('options');
+            optionsEl.innerHTML = '';
+            r.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.textContent = opt;
+                btn.onclick = () => checkAnswer(opt, btn);
+                optionsEl.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selected, btn) {
+            const r = riddles[current];
+            const isCorrect = selected === r.answer;
+
+            document.querySelectorAll('.option').forEach(o => {
+                o.classList.add('disabled');
+                if (o.textContent === r.answer) o.classList.add('correct');
+            });
+
+            if (!isCorrect) btn.classList.add('wrong');
+            else score++;
+
+            document.getElementById('answer-reveal').style.display = 'block';
+            document.getElementById('answer-reveal').innerHTML =
+                `<strong>${isCorrect ? '✅ 答对啦！' : '❌ 正确答案：' + r.answer}</strong><br>${r.explain}`;
+
+            document.getElementById('next-btn').classList.add('show');
+        }
+
+        function nextRiddle() {
+            current++;
+            if (current >= riddles.length) {
+                showResult();
+            } else {
+                renderRiddle();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('progress-bar').style.width = '100%';
+            document.getElementById('game-content').classList.add('hide');
+            document.getElementById('result-card').classList.add('show');
+            document.getElementById('score-num').textContent = score;
+            document.getElementById('total-score').textContent = riddles.length;
+
+            const pct = score / riddles.length;
+            let emoji, title, desc;
+            if (pct === 1) { emoji = "🏆"; title = "满分大师！"; desc = "太厉害了！你就是谜语之王！"; }
+            else if (pct >= 0.75) { emoji = "🌟"; title = "聪明绝顶！"; desc = "你的大脑转得比谁都快！"; }
+            else if (pct >= 0.5) { emoji = "👍"; title = "不错哦！"; desc = "继续加油，再来一轮吧！"; }
+            else { emoji = "💪"; title = "再接再厉！"; desc = "多猜多练，你会越来越棒！"; }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-desc').textContent = desc;
+        }
+
+        function restart() {
+            document.getElementById('game-content').classList.remove('hide');
+            document.getElementById('result-card').classList.remove('show');
+            init();
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

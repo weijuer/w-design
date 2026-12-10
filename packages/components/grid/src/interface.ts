@@ -1,31 +1,39 @@
-import { type PropType, type ExtractPropTypes, InjectionKey } from 'vue'
+import type { ExtractPropTypes, InjectionKey, PropType } from 'vue'
 
 export type Numeric = string | number
 
 export type GridProvide = {
-    auto: Boolean
-    toggle: (name: Numeric, expanded: boolean) => void
+  auto: boolean
+  toggle: (name: Numeric, expanded: boolean) => void
 }
 
 export const GIRD_KEY: InjectionKey<GridProvide> = Symbol('grid')
 
 export const gridProps = {
-    activeKey: {
-        type: [String, Number, Array] as PropType<Numeric | Numeric[]>,
-        dafault: ''
-    },
-    auto: Boolean
+  activeKey: {
+    type: [String, Number, Array] as PropType<Numeric | Numeric[]>,
+    default: ''
+  },
+  auto: Boolean,
+  columns: {
+    type: [Number, String] as PropType<Numeric>,
+    default: undefined
+  },
+  gap: {
+    type: [Number, String] as PropType<Numeric>,
+    default: undefined
+  }
 }
 
 export const gridItemProps = {
-    offset: {
-        type: [String, Number] as PropType<Numeric>,
-        dafault: ''
-    },
-    span: {
-        type: [String, Number] as PropType<Numeric>,
-        default: ''
-    }
+  offset: {
+    type: [String, Number] as PropType<Numeric>,
+    default: ''
+  },
+  span: {
+    type: [String, Number] as PropType<Numeric>,
+    default: ''
+  }
 }
 
 export const gridEmits = ['change', 'update:activeKey']

@@ -1,0 +1,29 @@
+.w-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  text-align: center;
+
+  &__image {
+    margin-bottom: 12px;
+
+    img,
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__description {
+    font-size: 14px;
+    color: var(--w-text-secondary, #6b7280);
+    line-height: 1.5;
+  }
+
+  &__bottom {
+    margin-top: 16px;
+  }
+}

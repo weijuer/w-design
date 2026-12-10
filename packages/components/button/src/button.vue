@@ -8,8 +8,8 @@
     :type="attrType"
     :class="buttonClass"
   >
-    <w-icon class="w-button__loading w-button__icon-left" v-if="loading" name="loading"></w-icon>
-    <w-icon class="w-button__icon-left" v-if="icon && !loading" :name="icon"></w-icon>
+    <w-icon class="w-button__loading w-button__icon-left" v-if="loading" name="loading" />
+    <w-icon class="w-button__icon-left" v-if="icon && !loading" :name="icon" />
     <slot name="start"></slot>
     <slot></slot>
     <slot name="end"></slot>

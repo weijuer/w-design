@@ -6,7 +6,7 @@
 
 <script lang="ts">
 export default {
-  name: 'w-menu'
+  name: 'WMenu'
 }
 </script>
 

@@ -1,0 +1,50 @@
+.w-anchor {
+  display: block;
+  width: 100%;
+  border-left: 2px solid var(--w-border-color, #e5e7eb);
+  padding-left: 12px;
+
+  &.is-affix {
+    position: sticky;
+    top: 24px;
+  }
+
+  &__list,
+  &__sublist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__sublist {
+    padding-left: 14px;
+    margin-top: 6px;
+  }
+
+  &__link {
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--w-text-secondary, #6b7280);
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: var(--color-primary, #4827ec);
+    }
+
+    &.is-active {
+      color: var(--color-primary, #4827ec);
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+}

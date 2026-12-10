@@ -1,13 +1,13 @@
 <template>
   <w-preview title="Default" desc="Default">
     <w-space>
-      <w-spinner label="loading..."></w-spinner>
+      <w-spinner label="loading..." />
     </w-space>
   </w-preview>
 
   <w-preview title="Sizes" desc="Sizes">
     <w-space>
-      <w-spinner v-for="size of sizes" :key="size" :size="size"></w-spinner>
+      <w-spinner v-for="size of sizes" :key="size" :size="size" />
     </w-space>
   </w-preview>
 

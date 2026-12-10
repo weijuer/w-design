@@ -9,6 +9,8 @@
       @change="onChange"
       class="w-switch__input"
       type="checkbox"
+      role="switch"
+      :aria-checked="isChecked"
     />
     <div class="w-switch__marker">
       <div v-if="slots.on" class="w-switch__on">
@@ -35,7 +37,7 @@ export default {
 
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
-import { switchProps, switchEmits } from './interface'
+import { switchEmits, switchProps } from './interface'
 import { useSwitch } from './useSwitch'
 
 const props = defineProps(switchProps)

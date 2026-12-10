@@ -1,7 +1,7 @@
 <template>
   <w-preview title="Default" desc="Default">
     <w-space>
-      <w-input-password v-model="value" label="password" placeholder="password"></w-input-password>
+      <w-input-password v-model="value" label="password" placeholder="password" />
     </w-space>
   </w-preview>
 </template>

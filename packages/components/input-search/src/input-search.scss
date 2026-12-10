@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-input-search-padding: 1.85em;
   --w-input-search-color: white;
   --w-input-search-radius: 14px;

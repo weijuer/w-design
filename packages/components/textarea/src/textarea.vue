@@ -7,8 +7,7 @@
       icon="delete-filled"
       :class="['w-textarea__btn', { active: isClearBtn }]"
       @click="onClear"
-    >
-    </w-button>
+    />
     <div class="w-textarea__helper" aria-live="polite" aria-atomic="true">
       {{ characterCount }}
     </div>
@@ -25,7 +24,7 @@ export default {
 <script setup lang="ts">
 import WButton from '../../button'
 
-import { textareaProps, textareaEmits } from './interface'
+import { textareaEmits, textareaProps } from './interface'
 import { useTextarea } from './useTextarea'
 
 const props = defineProps(textareaProps)

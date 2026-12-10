@@ -35,14 +35,14 @@
     <w-space>
       <w-chip>
         <template #start>
-          <w-icon name="sun"></w-icon>
+          <w-icon name="sun" />
         </template>
         Sun
       </w-chip>
 
       <w-chip>
         <template #end>
-          <w-icon name="moon"></w-icon>
+          <w-icon name="moon" />
         </template>
         Moon
       </w-chip>
@@ -74,12 +74,12 @@ const sizes = ['small', 'medium', 'large']
 
 const fruits = ref(initialFruits)
 
-const onClose = (e) => {
-  console.log(e)
+const onClose = e => {
+  console.info(e)
 }
 
-const handleClose = (fruitToRemove) => {
-  fruits.value = fruits.value.filter((fruit) => fruit !== fruitToRemove)
+const handleClose = fruitToRemove => {
+  fruits.value = fruits.value.filter(fruit => fruit !== fruitToRemove)
 
   if (fruits.value.length === 0) {
     fruits.value = initialFruits

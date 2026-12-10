@@ -1,6 +1,7 @@
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-collapse-padding: 1rem;
   --w-radius-medium: 12px;
   --triangle-color: #d1d5db;
@@ -8,6 +9,7 @@
 }
 
 .w-collapse {
+  width: 100%;
   margin: 0;
   padding: 0;
   border-radius: var(--w-radius-medium, 12px);
@@ -15,7 +17,7 @@
 
   .w-collapse__item {
     &:not(:last-child) {
-      border-bottom: 1px solid #d1d5db;
+      border-bottom: 1px solid var(--w-border-color, #d1d5db);
     }
 
     .w-collapse__header {
@@ -54,7 +56,7 @@
   }
 
   &.is-bordered {
-    border: 2px solid #d1d5db;
+    border: 2px solid var(--w-border-color, #d1d5db);
 
     > .w-collapse__item {
       padding-left: var(--w-collapse-padding);

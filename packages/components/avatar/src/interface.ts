@@ -1,24 +1,24 @@
-import { type PropType, type ExtractPropTypes } from 'vue'
+import type { ExtractPropTypes, PropType } from 'vue'
 
 export type Size = number | 'default' | 'small' | 'medium' | 'large'
 
 export const avatarProps = {
-    icon: {
-        type: Object,
-        default: () => {}
-    },
-    size: {
-        type: [Number, String] as PropType<Size>,
-        dafault: ''
-    },
-    square: Boolean,
-    status: Boolean,
-    bordered: Boolean,
-    statusColor: String,
-    statusStyle: Object,
-    alt: String,
-    src: String,
-    srcSet: String
+  icon: {
+    type: Object,
+    default: () => {}
+  },
+  size: {
+    type: [Number, String] as PropType<Size>,
+    default: ''
+  },
+  square: Boolean,
+  status: Boolean,
+  bordered: Boolean,
+  statusColor: String,
+  statusStyle: Object,
+  alt: String,
+  src: String,
+  srcSet: String
 }
 
 export const avatarEmits = ['click']

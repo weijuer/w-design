@@ -1,13 +1,18 @@
 <template>
   <w-preview title="Default" desc="Default">
     <w-space>
-      <w-select v-model="state.select1" :options="plainOptions" placeholder="select an fruit"></w-select>
+      <w-select v-model="state.select1" :options="plainOptions" placeholder="select an fruit" />
     </w-space>
   </w-preview>
 
   <w-preview title="Multiple" desc="Multiple">
     <w-space orientation="vertical">
-      <w-select v-model="state.select2" multiple :options="fullOptions" placeholder="select an fruit"></w-select>
+      <w-select
+        v-model="state.select2"
+        multiple
+        :options="fullOptions"
+        placeholder="select an fruit"
+      />
     </w-space>
   </w-preview>
 
@@ -15,7 +20,7 @@
     <w-space orientation="vertical">
       <w-select v-model="state.select3" :loading="isLoading" placeholder="select an fruit">
         <template v-for="option of items" :key="option.value">
-          <w-select-option :label="option.name" :value="option.name"></w-select-option>
+          <w-select-option :label="option.name" :value="option.name" />
         </template>
       </w-select>
     </w-space>
@@ -23,13 +28,13 @@
 
   <w-preview title="Disabled" desc="Disabled">
     <w-space orientation="vertical">
-      <w-select v-model="state.select4" disabled></w-select>
+      <w-select v-model="state.select4" disabled />
     </w-space>
   </w-preview>
 
   <w-preview title="Group" desc="Group">
     <w-space orientation="vertical">
-      <w-select v-model="state.select5" :options="groupOptions"></w-select>
+      <w-select v-model="state.select5" :options="groupOptions" />
     </w-space>
   </w-preview>
 
@@ -37,7 +42,11 @@
     <w-space>
       <w-select v-model="state.select6">
         <template v-for="option of fullOptions" :key="option.value">
-          <w-select-option :label="option.label" :value="option.value" :disabled="option.disabled"></w-select-option>
+          <w-select-option
+            :label="option.label"
+            :value="option.value"
+            :disabled="option.disabled"
+          />
         </template>
       </w-select>
     </w-space>

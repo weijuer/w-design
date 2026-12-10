@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚡ 知识问答大闯关</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 16px 60px;
+            user-select: none;
+            position: relative;
+        }
+
+        /* 动态背景 */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, rgba(236, 72, 153, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .game-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00d4ff, #7b2ff7, #f107a3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .score-display {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.5);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .score-display span {
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        /* SVG 进度环 */
+        .progress-ring-wrap {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 4px;
+        }
+
+        .progress-ring {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .ring-bg {
+            stroke: rgba(255, 255, 255, 0.1);
+        }
+
+        .ring-progress {
+            stroke: url(#ringGradient);
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            filter: drop-shadow(0 0 6px rgba(0, 212, 255, 0.5));
+        }
+
+        .ring-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-num {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #00d4ff;
+        }
+
+        .ring-label {
+            font-size: 0.6rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* 计时条 */
+        .timer-wrap {
+            width: 100%;
+            max-width: 400px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #f107a3);
+            border-radius: 2px;
+            transition: width 0.1s linear;
+        }
+
+        /* 题目卡片 */
+        .question-card {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 16px;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .q-tag {
+            display: inline-block;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .q-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* 选项 */
+        .options {
+            width: 100%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            padding: 14px 12px;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:active {
+            transform: scale(0.96);
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .option .letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.15);
+            font-size: 0.72rem;
+            margin-right: 6px;
+            font-weight: 800;
+        }
+
+        .option.correct {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.3), rgba(34, 197, 94, 0.5));
+            border-color: #22c55e;
+            animation: correctFlash 0.5s;
+        }
+
+        .option.wrong {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(239, 68, 68, 0.5));
+            border-color: #ef4444;
+            animation: wrongX 0.4s;
+        }
+
+        .option.disabled {
+            pointer-events: none;
+        }
+
+        @keyframes correctFlash {
+            0% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            }
+
+            100% {
+                box-shadow: 0 0 0 20px rgba(34, 197, 94, 0);
+            }
+        }
+
+        @keyframes wrongX {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-6px);
+            }
+
+            75% {
+                transform: translateX(6px);
+            }
+        }
+
+        /* 连击提示 */
+        .combo {
+            position: fixed;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f107a3, #7b2ff7, #00d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 100;
+            pointer-events: none;
+            text-shadow: 0 0 30px rgba(241, 7, 163, 0.5);
+        }
+
+        .combo.show {
+            animation: comboIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes comboIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-15deg);
+                opacity: 0;
+            }
+
+            30% {
+                transform: translate(-50%, -50%) scale(1.3) rotate(5deg);
+                opacity: 1;
+            }
+
+            60% {
+                transform: translate(-50%, -50%) scale(1) rotate(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(0);
+                opacity: 0;
+            }
+        }
+
+        /* 结果 */
+        .result-card {
+            display: none;
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 36px 24px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.6s;
+        }
+
+        .result-card.show {
+            display: block;
+        }
+
+        .result-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7, #f107a3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+        }
+
+        .stat-item .num {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #00d4ff;
+        }
+
+        .stat-item .label {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #fff;
+            border: none;
+            padding: 13px 36px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 8px 24px rgba(123, 47, 247, 0.4);
+            transition: transform 0.15s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-start {
+            margin-top: 20px;
+            display: block;
+        }
+
+        .game-content.hide,
+        .start-screen.hide {
+            display: none;
+        }
+
+        .start-screen {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .start-emoji {
+            font-size: 5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .start-title {
+            font-size: 1.6rem;
+            font-weight: 900;
+            margin: 16px 0 8px;
+        }
+
+        .start-desc {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+        }
+
+        .tag {
+            display: inline-block;
+            margin: 4px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- 开始界面 -->
+    <div class="start-screen"
+         id="start-screen">
+        <div class="start-emoji">⚡</div>
+        <div class="start-title">知识问答大闯关</div>
+        <div class="start-desc">限时答题，连击加分<br>看看你能坚持到第几题！</div>
+        <div style="margin-top: 20px;">
+            <span class="tag">⏱ 限时 15 秒</span>
+            <span class="tag">🔥 连击加分</span>
+            <span class="tag">🏆 积分排行榜</span>
+        </div>
+        <button class="btn btn-start"
+                onclick="startGame()">🚀 开始挑战</button>
+    </div>
+
+    <!-- 游戏界面 -->
+    <div class="game-content hide"
+         id="game-content">
+        <div class="header">
+            <div class="game-title">⚡ 大闯关</div>
+            <div class="score-display">得分 <span id="score">0</span></div>
+        </div>
+
+        <div class="progress-ring-wrap">
+            <svg class="progress-ring"
+                 viewBox="0 0 80 80">
+                <defs>
+                    <linearGradient id="ringGradient"
+                                    x1="0%"
+                                    y1="0%"
+                                    x2="100%"
+                                    y2="100%">
+                        <stop offset="0%"
+                              style="stop-color:#00d4ff" />
+                        <stop offset="50%"
+                              style="stop-color:#7b2ff7" />
+                        <stop offset="100%"
+                              style="stop-color:#f107a3" />
+                    </linearGradient>
+                </defs>
+                <circle class="ring-bg"
+                        cx="40"
+                        cy="40"
+                        r="34"
+                        fill="none"
+                        stroke-width="6" />
+                <circle class="ring-progress"
+                        id="ring-progress"
+                        cx="40"
+                        cy="40"
+                        r="34"
+                        fill="none"
+                        stroke-width="6"
+                        stroke-dasharray="213.6"
+                        stroke-dashoffset="213.6" />
+            </svg>
+            <div class="ring-text">
+                <div class="ring-num"
+                     id="q-num">1</div>
+                <div class="ring-label">第 / 共</div>
+            </div>
+        </div>
+
+        <div class="timer-wrap">
+            <div class="timer-bar"
+                 id="timer-bar"
+                 style="width: 100%"></div>
+        </div>
+
+        <div class="question-card"
+             id="question-card">
+            <div class="q-tag"
+                 id="q-tag">通用知识</div>
+            <div class="q-text"
+                 id="q-text"></div>
+        </div>
+
+        <div class="options"
+             id="options"></div>
+    </div>
+
+    <!-- 结果界面 -->
+    <div class="result-card"
+         id="result-card">
+        <div class="result-score"
+             id="final-score">0</div>
+        <div style="font-size: 0.9rem; color: rgba(255,255,255,0.6);">最终得分</div>
+        <div class="result-stats">
+            <div class="stat-item">
+                <div class="num"
+                     id="correct-num">0</div>
+                <div class="label">答对</div>
+            </div>
+            <div class="stat-item">
+                <div class="num"
+                     id="wrong-num">0</div>
+                <div class="label">答错</div>
+            </div>
+            <div class="stat-item">
+                <div class="num"
+                     id="best-combo">0</div>
+                <div class="label">最高连击</div>
+            </div>
+        </div>
+        <div id="result-msg"
+             style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 16px;"></div>
+        <button class="btn"
+                onclick="restart()">🔄 再来一局</button>
+    </div>
+
+    <div class="combo"
+         id="combo">🔥 COMBO!</div>
+
+    <script>
+        const QUESTIONS = [
+            { tag: "科学", q: "水的化学分子式是？", options: ["H₂O", "CO₂", "NaCl", "O₂"], answer: 0 },
+            { tag: "地理", q: "世界上最长的河流是？", options: ["亚马逊河", "尼罗河", "长江", "密西西比河"], answer: 1 },
+            { tag: "动物", q: "长颈鹿的脖子有几块颈椎骨？", options: ["5块", "6块", "7块", "8块"], answer: 2 },
+            { tag: "历史", q: "秦始皇统一中国是在哪一年？", options: ["公元前230年", "公元前221年", "公元前206年", "公元前202年"], answer: 1 },
+            { tag: "天文", q: "太阳系中最大的行星是？", options: ["土星", "木星", "天王星", "海王星"], answer: 1 },
+            { tag: "音乐", q: "贝多芬是哪国作曲家？", options: ["法国", "奥地利", "德国", "意大利"], answer: 2 },
+            { tag: "数学", q: "圆的周长公式是？", options: ["πr²", "2πr", "πd²", "2πd"], answer: 1 },
+            { tag: "文学", q: "《红楼梦》的作者是？", options: ["罗贯中", "施耐庵", "吴承恩", "曹雪芹"], answer: 3 },
+            { tag: "体育", q: "奥运会每几年举办一次？", options: ["2年", "3年", "4年", "5年"], answer: 2 },
+            { tag: "科学", q: "光在真空中的速度约为？", options: ["3×10⁵ km/s", "3×10⁶ km/s", "3×10⁸ m/s", "3×10⁸ km/s"], answer: 2 },
+            { tag: "地理", q: "世界上最大的海洋是？", options: ["大西洋", "印度洋", "太平洋", "北冰洋"], answer: 2 },
+            { tag: "美食", q: "以下哪个是川菜？", options: ["东坡肉", "麻婆豆腐", "白切鸡", "锅包肉"], answer: 1 },
+            { tag: "植物", q: "光合作用主要需要什么？", options: ["水分", "氧气", "阳光", "土壤"], answer: 2 },
+            { tag: "地理", q: "中国的首都是？", options: ["上海", "北京", "广州", "深圳"], answer: 1 },
+            { tag: "物理", q: "万有引力定律是谁发现的？", options: ["爱因斯坦", "牛顿", "伽利略", "开普勒"], answer: 1 },
+            { tag: "历史", q: "长城最初是为了防御谁？", options: ["匈奴", "蒙古", "日本", "印度"], answer: 0 },
+            { tag: "天文", q: "地球自转一周需要多久？", options: ["12小时", "24小时", "24.5小时", "36小时"], answer: 1 },
+            { tag: "生物", q: "人体最大的器官是？", options: ["心脏", "肝脏", "皮肤", "肺"], answer: 2 },
+            { tag: "数学", q: "π 约等于多少？", options: ["3.14", "2.72", "1.41", "1.62"], answer: 0 },
+            { tag: "文学", q: "莎士比亚是哪国人？", options: ["美国", "英国", "法国", "西班牙"], answer: 1 },
+        ];
+
+        let questions = [];
+        let current = 0;
+        let score = 0;
+        let correct = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let timer, timerLeft;
+        const RING_CIRC = 213.6;
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a.slice(0, 10);
+        }
+
+        function startGame() {
+            document.getElementById('start-screen').classList.add('hide');
+            document.getElementById('game-content').classList.remove('hide');
+            document.getElementById('result-card').classList.remove('show');
+
+            questions = shuffle(QUESTIONS);
+            current = 0; score = 0; correct = 0; combo = 0; maxCombo = 0;
+            updateScore();
+            renderQuestion();
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score;
+        }
+
+        function updateRing() {
+            document.getElementById('q-num').textContent = current + 1;
+            const pct = (current) / questions.length;
+            document.getElementById('ring-progress').style.strokeDashoffset =
+                RING_CIRC * (1 - pct);
+        }
+
+        function renderQuestion() {
+            updateRing();
+            const q = questions[current];
+
+            const card = document.getElementById('question-card');
+            card.style.animation = 'none';
+            card.offsetHeight;
+            card.style.animation = '';
+
+            document.getElementById('q-tag').textContent = q.tag;
+            document.getElementById('q-text').textContent = q.q;
+
+            const optionsEl = document.getElementById('options');
+            optionsEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.innerHTML = `<span class="letter">${letters[i]}</span>${opt}`;
+                btn.onclick = () => checkAnswer(i, btn);
+                optionsEl.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timer);
+            timerLeft = 15;
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = '100%';
+            const start = Date.now();
+            timer = setInterval(() => {
+                const elapsed = (Date.now() - start) / 1000;
+                timerLeft = 15 - elapsed;
+                const pct = Math.max(0, timerLeft / 15 * 100);
+                bar.style.width = pct + '%';
+                if (timerLeft <= 0) {
+                    clearInterval(timer);
+                    checkAnswer(-1, null);
+                }
+            }, 50);
+        }
+
+        function showCombo() {
+            const el = document.getElementById('combo');
+            el.textContent = combo + ' 🔥 COMBO!';
+            el.classList.remove('show');
+            void el.offsetWidth;
+            el.classList.add('show');
+        }
+
+        function checkAnswer(selected, btn) {
+            clearInterval(timer);
+            const q = questions[current];
+            const isCorrect = selected === q.answer;
+
+            document.querySelectorAll('.option').forEach((o, i) => {
+                o.classList.add('disabled');
+                if (i === q.answer) o.classList.add('correct');
+                else if (i === selected && !isCorrect) o.classList.add('wrong');
+            });
+
+            let baseScore = 10;
+            if (isCorrect) {
+                correct++;
+                combo++;
+                if (combo > maxCombo) maxCombo = combo;
+
+                const timeBonus = Math.ceil(timerLeft);
+                const comboBonus = Math.min(combo, 5) * 5;
+                const earned = baseScore + timeBonus + comboBonus;
+                score += earned;
+
+                if (combo >= 2) showCombo();
+            } else {
+                combo = 0;
+            }
+            updateScore();
+
+            setTimeout(() => {
+                current++;
+                if (current >= questions.length) showResult();
+                else renderQuestion();
+            }, 1200);
+        }
+
+        function showResult() {
+            document.getElementById('game-content').classList.add('hide');
+            document.getElementById('result-card').classList.add('show');
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('correct-num').textContent = correct;
+            document.getElementById('wrong-num').textContent = questions.length - correct;
+            document.getElementById('best-combo').textContent = maxCombo;
+
+            const pct = correct / questions.length;
+            let msg;
+            if (pct === 1) msg = "🏆 完美通关！你就是百科全书！";
+            else if (pct >= 0.8) msg = "🌟 知识渊博！继续保持！";
+            else if (pct >= 0.6) msg = "👍 不错哦，还有进步空间！";
+            else if (pct >= 0.4) msg = "💪 加油！多读书多看报！";
+            else msg = "📚 学海无涯，慢慢来~";
+            document.getElementById('result-msg').textContent = msg;
+        }
+
+        function restart() {
+            startGame();
+        }
+    </script>
+</body>
+
+</html>

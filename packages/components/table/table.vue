@@ -3,7 +3,7 @@
     <div class="w-table-container">
       <div v-show="loading" class="loading">
         <svg class="loading-svg" viewBox="0 0 50 50">
-          <circle cx="25" cy="25" r="20" fill="none" class="circle"></circle>
+          <circle cx="25" cy="25" r="20" fill="none" class="circle" />
         </svg>
       </div>
       <table :class="tableClass">
@@ -105,13 +105,13 @@
 
 <script>
 export default {
-  name: 'w-table'
-};
+  name: 'WTable'
+}
 </script>
 
 <script setup>
-import { ref, computed, reactive, watch } from 'vue';
-import wPagination from '../pagination';
+import { computed, reactive, ref, watch } from 'vue'
+import wPagination from '../pagination'
 
 const props = defineProps({
   // 本地数据来源
@@ -152,7 +152,7 @@ const props = defineProps({
         total: '共',
         count: '条',
         perPage: '每页'
-      };
+      }
     }
   },
   // rowKey: 'id'
@@ -169,357 +169,203 @@ const props = defineProps({
         pageSize: 10,
         totalCount: 0,
         pageSizes: [10, 20, 30]
-      };
+      }
     }
   },
   rowSelection: {
     type: [Boolean, Object],
     default: null
   }
-});
+})
 
-const checkAll = ref(null);
+const checkAll = ref(null)
 const state = reactive({
   selectedRows: [], // 已选中的行
   selectedRowKeys: [], // 已选中的行的key
   isAllSelected: false // 是否全选
-});
+})
 
-const emit = defineEmits(['change', 'select', 'select-all']);
+const emit = defineEmits(['change', 'select', 'select-all'])
 
 const rowKey = computed(() => {
-  return props.rowKey;
-});
+  return props.rowKey
+})
 
 // 获取表格的列数
 const getColspan = computed(() => {
-  const { columns, rowSelection } = props;
-  return columns.length + (rowSelection ? 1 : 0);
-});
+  const { columns, rowSelection } = props
+  return columns.length + (rowSelection ? 1 : 0)
+})
 
 // 是否本地数据
 const dataSource = computed(() => {
-  console.log('dataSource');
-  const { isLocal, rows, pagination } = props;
+  const { isLocal, rows, pagination } = props
   if (isLocal) {
-    const { currentIndex, pageSize } = pagination;
-    const start = (currentIndex - 1) * pageSize;
-    const end = start + pageSize;
-    return rows.slice(start, end);
+    const { currentIndex, pageSize } = pagination
+    const start = (currentIndex - 1) * pageSize
+    const end = start + pageSize
+    return rows.slice(start, end)
   } else {
-    return rows;
+    return rows
   }
-});
+})
 
 // input类型
 const inputType = computed(() => {
-  const { rowSelection } = props;
-  return rowSelection && rowSelection.type === 'radio' ? 'radio' : 'checkbox';
-});
+  const { rowSelection } = props
+  return rowSelection && rowSelection.type === 'radio' ? 'radio' : 'checkbox'
+})
 
 const indexStyle = computed(() => {
-  const { rowSelection } = props;
-  return rowSelection ? 'sticky' : null;
-});
+  const { rowSelection } = props
+  return rowSelection ? 'sticky' : null
+})
 
 const tableClass = computed(() => {
-  const { striped, responsive, rowSelection, bordered } = props;
+  const { striped, responsive, rowSelection, bordered } = props
   return [
     'w-table',
     striped ? 'w-table-striped' : null,
     responsive ? 'w-table-responsive' : null,
     bordered ? 'w-table-bordered' : null,
-    dataSource.length > 10 ? 'w-table-scroll' : null,
+    dataSource.value.length > 10 ? 'w-table-scroll' : null,
     rowSelection ? 'w-table-row-selection' : null
-  ];
-});
+  ]
+})
 
-const getCheckboxProps = (row) => {
-  const { rowSelection } = props;
+const getCheckboxProps = row => {
+  const { rowSelection } = props
   if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
+    const { type, checkStrictly } = rowSelection
     return {
       type,
       value: row[rowKey],
       checked: state.selectedRowKeys.includes(row[rowKey]),
       disabled: checkStrictly && !state.selectedRowKeys.includes(row[rowKey])
-    };
+    }
   }
-};
+}
 
-const isRowChecked = (row) => {
-  const { rowSelection } = props;
+const isRowChecked = row => {
+  const { rowSelection } = props
   if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
+    const { type, checkStrictly } = rowSelection
     if (type === 'radio') {
-      return state.selectedRowKeys.includes(row[rowKey]);
+      return state.selectedRowKeys.includes(row[rowKey])
     } else if (type === 'checkbox') {
       return checkStrictly
         ? state.selectedRowKeys.includes(row[rowKey])
-        : state.selectedRowKeys.some((key) => key === row[rowKey]);
+        : state.selectedRowKeys.some(key => key === row[rowKey])
     }
   }
-};
+}
 
-const getIndex = (index) => {
+const getIndex = index => {
   const {
     pagination: { currentIndex, pageSize }
-  } = props;
+  } = props
 
-  console.log('getIndex', currentIndex, pageSize);
-  return (currentIndex - 1) * pageSize + index + 1;
-};
+  return (currentIndex - 1) * pageSize + index + 1
+}
 
-const onRowClick = (row, index) => {
-  const { rowSelection } = props;
-  if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
-    if (type === 'radio') {
-      state.selectedRows = [row];
-      state.selectedRowKeys = [row[rowKey]];
-    } else if (type === 'checkbox') {
-      if (checkStrictly) {
-        state.selectedRows = [row];
-        state.selectedRowKeys = [row[rowKey]];
-      } else {
-        const index = state.selectedRowKeys.indexOf(row[rowKey]);
-        if (index > -1) {
-          state.selectedRows.splice(index, 1);
-          state.selectedRowKeys.splice(index, 1);
+const _unusedTableHandlers = {
+  onRowClick: row => {
+    const { rowSelection } = props
+    if (rowSelection) {
+      const { type, checkStrictly } = rowSelection
+      if (type === 'radio') {
+        state.selectedRows = [row]
+        state.selectedRowKeys = [row[rowKey]]
+      } else if (type === 'checkbox') {
+        if (checkStrictly) {
+          state.selectedRows = [row]
+          state.selectedRowKeys = [row[rowKey]]
         } else {
-          state.selectedRows.push(row);
-          state.selectedRowKeys.push(row[rowKey]);
+          const index = state.selectedRowKeys.indexOf(row[rowKey])
+          if (index > -1) {
+            state.selectedRows.splice(index, 1)
+            state.selectedRowKeys.splice(index, 1)
+          } else {
+            state.selectedRows.push(row)
+            state.selectedRowKeys.push(row[rowKey])
+          }
         }
       }
     }
   }
-};
+}
+void _unusedTableHandlers
 
-const onCheckboxChange = (row, checked) => {
-  const { rowSelection } = props;
-  if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
-    if (type === 'radio') {
-      state.selectedRows = [row];
-      state.selectedRowKeys = [row[rowKey]];
-    } else if (type === 'checkbox') {
-      if (checkStrictly) {
-        state.selectedRows = [row];
-        state.selectedRowKeys = [row[rowKey]];
-      } else {
-        const index = state.selectedRowKeys.indexOf(row[rowKey]);
-        if (index > -1) {
-          state.selectedRows.splice(index, 1);
-          state.selectedRowKeys.splice(index, 1);
-        } else {
-          state.selectedRows.push(row);
-          state.selectedRowKeys.push(row[rowKey]);
-        }
-      }
-    }
-  }
-};
-
-const onCheckAllChange = (checked) => {
-  const { rowSelection } = props;
-  if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
-    if (type === 'radio') {
-      state.selectedRows = checked ? state.rows : [];
-      state.selectedRowKeys = checked ? state.rows.map((row) => row[rowKey]) : [];
-    } else if (type === 'checkbox') {
-      if (checkStrictly) {
-        state.selectedRows = checked ? state.rows : [];
-        state.selectedRowKeys = checked ? state.rows.map((row) => row[rowKey]) : [];
-      } else {
-        state.selectedRows = checked ? state.rows : [];
-        state.selectedRowKeys = checked ? state.rows.map((row) => row[rowKey]) : [];
-      }
-    }
-  }
-};
-
-const onSelectChange = (selectedRowKeys, selectedRows) => {
-  const { rowSelection } = props;
-  if (rowSelection) {
-    const { type, checkStrictly } = rowSelection;
-    if (type === 'radio') {
-      state.selectedRows = selectedRows;
-      state.selectedRowKeys = selectedRowKeys;
-    } else if (type === 'checkbox') {
-      if (checkStrictly) {
-        state.selectedRows = selectedRows;
-        state.selectedRowKeys = selectedRowKeys;
-      } else {
-        state.selectedRows = selectedRows;
-        state.selectedRowKeys = selectedRowKeys;
-      }
-    }
-  }
-};
-
-const onPaginationChange = (currentIndex, pageSize) => {
-  const { pagination } = state;
-  const { currentIndex: current, pageSize: size } = pagination;
-  if (current !== currentIndex || size !== pageSize) {
-    state.pagination.currentIndex = currentIndex;
-    state.pagination.pageSize = pageSize;
-    emit('change', {
-      currentIndex,
-      pageSize
-    });
-  }
-};
-
-const onSearch = (search) => {
-  const { pagination } = state;
-  const { currentIndex, pageSize } = pagination;
-  if (search !== state.search) {
-    state.search = search;
-    emit('change', {
-      currentIndex,
-      pageSize,
-      search
-    });
-  }
-};
-
-const onSort = (sort) => {
-  const { pagination } = state;
-  const { currentIndex, pageSize } = pagination;
-  if (sort !== state.sort) {
-    state.sort = sort;
-    emit('change', {
-      currentIndex,
-      pageSize,
-      sort
-    });
-  }
-};
-
-const onFilter = (filter) => {
-  const { pagination } = state;
-  const { currentIndex, pageSize } = pagination;
-  if (filter !== state.filter) {
-    state.filter = filter;
-    emit('change', {
-      currentIndex,
-      pageSize,
-      filter
-    });
-  }
-};
-
-const onReset = () => {
-  const { pagination } = state;
-  const { currentIndex, pageSize } = pagination;
-  if (state.search !== '' || state.sort !== '' || state.filter !== '') {
-    state.search = '';
-    state.sort = '';
-    state.filter = '';
-    emit('change', {
-      currentIndex,
-      pageSize
-    });
-  }
-};
-
-const onChange = (data) => {
-  const { pagination } = state;
-  const { currentIndex, pageSize } = pagination;
-  if (data.currentIndex !== currentIndex || data.pageSize !== pageSize) {
-    state.pagination.currentIndex = data.currentIndex;
-    state.pagination.pageSize = data.pageSize;
-    emit('change', data);
-  }
-};
-
-const colStyle = (column) => {
-  const style = {};
+const colStyle = column => {
+  const style = {}
   if (column.width) {
-    style.width = typeof column.width === 'string' ? column.width : `${column.width}px`;
+    style.width = typeof column.width === 'string' ? column.width : `${column.width}px`
   }
-  return style;
-};
+  return style
+}
 
 // 单选
 const onSelect = (row, event) => {
-  const { checked, disabled } = event.target;
-  const { onChange, onSelect } = props.rowSelection;
+  const { checked, disabled } = event.target
+  const { onChange, onSelect } = props.rowSelection
 
   if (disabled) {
-    return;
+    return
   }
 
   // 选中的行处理
   if (checked) {
-    state.selectedRows.push(row);
-    state.selectedRowKeys.push(row[this.rowKey]);
+    state.selectedRows.push(row)
+    state.selectedRowKeys.push(row[this.rowKey])
   } else {
-    state.selectedRows = state.selectedRows.filter((item) => item !== row);
-    state.selectedRowKeys = state.selectedRowKeys.filter((item) => item !== row[this.rowKey]);
+    state.selectedRows = state.selectedRows.filter(item => item !== row)
+    state.selectedRowKeys = state.selectedRowKeys.filter(item => item !== row[this.rowKey])
   }
 
   // 选中项变化时触发
-  onChange?.(state.selectedRowKeys, state.selectedRows);
+  onChange?.(state.selectedRowKeys, state.selectedRows)
 
   // 单选时触发
-  onSelect?.(row, checked, state.selectedRows, event);
-};
+  onSelect?.(row, checked, state.selectedRows, event)
+}
 
 // 全选
-const onSelectAll = (event) => {
-  const isChecked = event.target.checked;
-  const { onChange, onSelectAll } = props.rowSelection;
-  const { rows, rowKey } = props;
-  const changedRows = [];
-  const changedRowKeys = [];
+const onSelectAll = event => {
+  const isChecked = event.target.checked
+  const { onChange, onSelectAll } = props.rowSelection
+  const { rows, rowKey } = props
+  const changedRows = []
+  const changedRowKeys = []
 
   // 选中的行处理
   if (isChecked) {
-    state.selectedRows = rows;
+    state.selectedRows = rows
   } else {
-    state.selectedRows = [];
-    state.selectedRowKeys = [];
+    state.selectedRows = []
+    state.selectedRowKeys = []
   }
 
   // 选中项变化时触发
-  onChange?.(state.selectedRowKeys, state.selectedRows);
+  onChange?.(state.selectedRowKeys, state.selectedRows)
 
   // 单选时触发
-  onSelectAll?.(isChecked, state.selectedRows);
-};
+  onSelectAll?.(isChecked, state.selectedRows)
+}
 
 watch(
   () => state.selectedRowKeys,
-  (selectedRowKeys) => {
-    state.isAllSelected = selectedRowKeys.length === props.rows.length;
+  selectedRowKeys => {
+    state.isAllSelected = selectedRowKeys.length === props.rows.length
   }
-);
-
-const setInitStatus = () => {
-  state.selectedRows = [];
-  state.selectedRowKeys = [];
-  state.isAllSelected = false;
-};
-
-const setImmediateStatus = () => {
-  state.selectedRows = props.rows;
-  state.selectedRowKeys = props.rows.map((item) => item[props.rowKey]);
-  state.isAllSelected = true;
-};
+)
 
 const onPageChange = (page, pageSize) => {
-  props.pagination.current = page;
-  props.pagination.pageSize = pageSize;
-  emit('change', props.pagination);
-};
+  emit('change', { ...props.pagination, current: page, pageSize })
+}
 
 const onPageSizeChange = (current, pageSize) => {
-  props.pagination.current = page;
-  props.pagination.pageSize = pageSize;
-  emit('change', props.pagination);
-};
+  emit('change', { ...props.pagination, current, pageSize })
+}
 </script>
 
 <style lang="stylus">

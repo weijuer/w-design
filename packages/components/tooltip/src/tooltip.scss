@@ -4,7 +4,8 @@
 
 @use '../../_common/var' as *;
 
-:root {
+:root,
+:host {
   --w-tooltip-size: 2.25rem;
   --w-tooltip-color: white;
   --w-tooltip-delay: 0.2s;

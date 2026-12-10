@@ -2,9 +2,10 @@
 @use '../../_common/var' as *;
 @use '../../_common/static' as *;
 
-:root {
+:root,
+:host {
   --w-input-padding: 1.85em;
-  --w-input-color: white;
+  --w-input-color: var(--color-bg);
   --w-input-radius: 14px;
 }
 
@@ -63,6 +64,11 @@ $input-sizes: (
     outline: 0;
     appearance: none;
     background-color: transparent;
+    color: inherit;
+
+    &::placeholder {
+      color: var(--color-contrast-low);
+    }
 
     // &,
     // &:focus,
