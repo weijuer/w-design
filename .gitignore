@@ -14,6 +14,9 @@ pnpm-debug.log*
 # Cache
 cache
 
+# pnpm store
+.pnpm-store/
+
 # Dist
 es
 lib

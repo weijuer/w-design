@@ -66,16 +66,17 @@
       border-radius: var(--w-radius-medium);
     }
 
-    &.is-selected,
     &:not(.is-expanded):hover {
       > .w-menu__item-link {
-        background-color: var(--color-bg-darker);
+        background-color: var(--w-hover-bg, #f3f4f6);
       }
     }
 
     &.is-selected {
       > .w-menu__item-link {
-        color: var(--color-contrast-higher);
+        background-color: color-mix(in srgb, var(--color-primary, #4827ec) 12%, transparent);
+        color: var(--color-primary, #4827ec);
+        font-weight: 600;
       }
     }
 

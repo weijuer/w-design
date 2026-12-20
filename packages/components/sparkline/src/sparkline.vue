@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, useId } from 'vue'
+import { computed, ref } from 'vue'
+import { useId } from '../../_utils'
 import type { SparklineProps } from './interface'
 
 defineOptions({ name: 'WSparkline' })

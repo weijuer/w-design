@@ -1,6 +1,6 @@
-import { type SetupContext, computed, inject, useId } from 'vue'
+import { type SetupContext, computed, inject } from 'vue'
 import { MENU_KEY, type MenuItemEmits, type MenuItemProps, type MenuProvide } from './interface'
-import type { Numeric } from '../../_utils'
+import { type Numeric, useId } from '../../_utils'
 
 export const useMenuItem = (props: MenuItemProps, emit: SetupContext<MenuItemEmits>['emit']) => {
   const menuContext: any = inject(MENU_KEY, null)

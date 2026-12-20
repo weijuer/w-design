@@ -7,12 +7,15 @@ import {
   WChip,
   WForm,
   WFormItem,
+  WHoverCard,
   WInput,
   WMessage,
   WModal,
+  WPageHeader,
   WProgress,
   WSelect,
   WStatistic,
+  WStatus,
   WSwitch,
   WTable
 } from 'w-design-vue'
@@ -95,20 +98,17 @@ const handleBindSubmit = () => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          多平台账号矩阵管理
-          <WChip type="primary" size="small" flat>
-            {{ mediaStore.accounts.length }} 个绑定账号
-          </WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          集中管理国内外主流自媒体平台 OAuth 授权、日更配额与自动同步开关。
-        </p>
-      </div>
-      <WButton type="primary" @click="bindModalVisible = true">+ 绑定平台账号</WButton>
-    </div>
+    <WPageHeader
+      title="多平台账号矩阵管理"
+      subtitle="集中管理国内外主流自媒体平台 OAuth 授权、日更配额与自动同步开关。"
+    >
+      <template #tags>
+        <WChip type="primary" size="small" flat>{{ mediaStore.accounts.length }} 个绑定账号</WChip>
+      </template>
+      <template #extra>
+        <WButton type="primary" @click="bindModalVisible = true">+ 绑定平台账号</WButton>
+      </template>
+    </WPageHeader>
 
     <div class="media-grid-3">
       <WCard>
@@ -136,13 +136,27 @@ const handleBindSubmit = () => {
 
       <WTable :columns="columns" :rows="filteredAccounts" striped hoverable>
         <template #account="{ row }">
-          <div class="account-cell">
-            <WAvatar size="small">{{ row.accountName.charAt(0) }}</WAvatar>
-            <div>
-              <div class="account-name">{{ row.accountName }}</div>
-              <div class="account-handle">{{ row.handle }} · 运营：{{ row.operator }}</div>
+          <WHoverCard placement="right" width="260px">
+            <template #trigger>
+              <div class="account-cell">
+                <WAvatar size="small">{{ row.accountName.charAt(0) }}</WAvatar>
+                <div>
+                  <div class="account-name">{{ row.accountName }}</div>
+                  <div class="account-handle">{{ row.handle }} · 运营：{{ row.operator }}</div>
+                </div>
+              </div>
+            </template>
+            <div class="account-preview">
+              <div class="account-preview__title">{{ row.accountName }}</div>
+              <div class="account-preview__meta">
+                {{ platformMap[row.platform].name }} · {{ row.niche }}
+              </div>
+              <div class="account-preview__stats">
+                <span>粉丝 {{ row.followers.toLocaleString() }}</span>
+                <span>有效期 {{ row.expireAt }}</span>
+              </div>
             </div>
-          </div>
+          </WHoverCard>
         </template>
 
         <template #platform="{ row }">
@@ -173,9 +187,11 @@ const handleBindSubmit = () => {
         </template>
 
         <template #auth="{ row }">
-          <WChip :type="authMeta[row.authStatus].type" size="small" flat>
-            {{ authMeta[row.authStatus].label }}
-          </WChip>
+          <WStatus
+            :type="authMeta[row.authStatus].type"
+            :label="authMeta[row.authStatus].label"
+            :pulse="row.authStatus === 'authorized'"
+          />
         </template>
 
         <template #sync="{ row }">
@@ -252,5 +268,32 @@ const handleBindSubmit = () => {
 .expire-hint {
   font-size: 12px;
   color: var(--w-text-secondary, #9ca3af);
+}
+
+.account-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-preview__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--w-text-color, #111827);
+}
+
+.account-preview__meta {
+  font-size: 12px;
+  color: var(--w-text-secondary, #6b7280);
+}
+
+.account-preview__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-primary, #4827ec);
+  font-weight: 600;
+  padding-top: 4px;
+  border-top: 1px solid var(--w-border-color, #e5e7eb);
 }
 </style>

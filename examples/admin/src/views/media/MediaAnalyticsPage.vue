@@ -5,6 +5,7 @@ import {
   WChip,
   WDescriptions,
   WDescriptionsItem,
+  WPageHeader,
   WProgress,
   WSegmented,
   WSparkline,
@@ -62,26 +63,25 @@ const roiValueMap: Record<string, string> = {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          跨平台归因分析
-          <WChip type="primary" size="small" flat>数据模型 v2.4</WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          追踪全网曝光到私域/商业变现的完整转化漏斗与平台 ROI 贡献。
-        </p>
-      </div>
-      <WSegmented
-        v-model="cycle"
-        :options="[
-          { label: '近 7 天', value: '7d' },
-          { label: '近 30 天', value: '30d' },
-          { label: '近 90 天', value: '90d' }
-        ]"
-        size="small"
-      />
-    </div>
+    <WPageHeader
+      title="跨平台归因分析"
+      subtitle="追踪全网曝光到私域/商业变现的完整转化漏斗与平台 ROI 贡献。"
+    >
+      <template #tags>
+        <WChip type="primary" size="small" flat>数据模型 v2.4</WChip>
+      </template>
+      <template #extra>
+        <WSegmented
+          v-model="cycle"
+          :options="[
+            { label: '近 7 天', value: '7d' },
+            { label: '近 30 天', value: '30d' },
+            { label: '近 90 天', value: '90d' }
+          ]"
+          size="small"
+        />
+      </template>
+    </WPageHeader>
 
     <div class="media-kpi-grid">
       <WCard>

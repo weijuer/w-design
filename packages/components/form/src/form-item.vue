@@ -25,8 +25,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { isEmail, isURL } from '@w-design/utils'
+import { useId } from '../../_utils'
 import { FORM_KEY, type FormRule, type FormValidateTrigger, formItemProps } from './interface'
 
 defineOptions({

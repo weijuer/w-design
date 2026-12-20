@@ -1,0 +1,86 @@
+:root,
+:host {
+  --w-status-size: 8px;
+}
+
+.w-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--w-text-color, var(--color-contrast-higher, #111827));
+
+  &--small {
+    --w-status-size: 6px;
+    font-size: 12px;
+  }
+
+  &--large {
+    --w-status-size: 10px;
+    font-size: 14px;
+  }
+
+  &--default {
+    --w-status-color: var(--color-default, #94a3b8);
+  }
+  &--primary {
+    --w-status-color: var(--color-primary, #4827ec);
+  }
+  &--success {
+    --w-status-color: var(--color-success, #52c41a);
+  }
+  &--warning {
+    --w-status-color: var(--color-warning, #faad14);
+  }
+  &--danger {
+    --w-status-color: var(--color-danger, #ff4d4f);
+  }
+  &--info {
+    --w-status-color: var(--color-info, #1890ff);
+  }
+
+  &__dot {
+    position: relative;
+    width: var(--w-status-size);
+    height: var(--w-status-size);
+    border-radius: 9999px;
+    background-color: var(--w-status-color);
+    flex-shrink: 0;
+  }
+
+  &.is-pulse &__dot::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 9999px;
+    background-color: var(--w-status-color);
+    opacity: 0.38;
+    animation: w-status-pulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  &__label {
+    font-weight: 500;
+  }
+}
+
+@keyframes w-status-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-status.is-pulse .w-status__dot::after {
+    animation: none;
+  }
+}

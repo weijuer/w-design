@@ -13,6 +13,7 @@
           <WMenuItem value="contact" title="预约演示" />
         </WMenu>
         <div class="portal-nav__actions">
+          <WStatus type="success" label="v2.0 在线" pulse size="small" />
           <WSwitch v-model="isDark" type="primary" />
           <WLink external href="https://vuejs.org">文档中心</WLink>
           <WButton type="primary" size="small" @click="trialVisible = true">免费试用</WButton>
@@ -21,6 +22,12 @@
     </WHeader>
 
     <main class="portal-main">
+      <WBanner
+        type="primary"
+        icon="sparkles"
+        title="W.Design Vue 2.0 正式发布"
+        description="新增 WSparkline 迷你趋势图、WCommand 命令面板、WBanner 与 WStatus，支持亮暗双主题与 Shadow DOM。"
+      />
       <!-- Hero Section -->
       <section id="hero" class="hero-section">
         <WChip type="primary" flat>全新 2.0 架构 · Vue 3 + Design Tokens</WChip>
@@ -47,12 +54,21 @@
         <div class="feature-grid">
           <WCard hoverable title="统一 Design Tokens">
             基于 CSS Custom Properties 与 color-mix 动态计算，支持品牌色实时切换与明暗主题无缝过渡。
+            <div style="margin-top: 12px">
+              <WSparkline :data="[28, 36, 42, 58, 66, 84, 96]" type="area" color="primary" :height="36" />
+            </div>
           </WCard>
           <WCard hoverable title="全自研交互选择器">
             DatePicker（单日/区间/时间）、TimePicker、ColorPicker 与 Cascader 均内置 Shadow DOM 感知定位。
+            <div style="margin-top: 12px">
+              <WSparkline :data="[18, 29, 34, 48, 52, 68, 79]" type="line" color="success" :height="36" />
+            </div>
           </WCard>
           <WCard hoverable title="指令式与声明式兼备">
             同时支持模板标签与 modal.confirm / message / notification / alert 函数式调用，开发效率倍增。
+            <div style="margin-top: 12px">
+              <WSparkline :data="[20, 32, 28, 44, 56, 64, 88]" type="bar" color="warning" :height="36" />
+            </div>
           </WCard>
         </div>
 

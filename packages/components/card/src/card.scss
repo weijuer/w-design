@@ -9,6 +9,8 @@
   background-color: var(--w-bg-color, #fff);
   color: var(--w-text-color, #1f2937);
   border-radius: 10px;
+  border: 1px solid var(--w-border-color, transparent);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 
   &.w-card-sticky {
     position: sticky;
@@ -23,18 +25,18 @@
       font-size: 1rem;
       font-weight: 500;
       margin-bottom: 0;
-      color: #595d6e;
+      color: var(--w-text-color, #1f2937);
     }
 
     .w-card__extra {
       display: inline-block;
       margin-top: 0.2rem;
-      color: #74788d;
+      color: var(--w-text-secondary, #6b7280);
     }
   }
 
   &__body {
-    color: #575962;
+    color: var(--w-text-color, #1f2937);
   }
 }
 

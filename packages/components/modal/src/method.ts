@@ -39,14 +39,21 @@ const createModal = (options: ModalOptions | string): Promise<boolean> => {
     const finish = (result: boolean) => {
       if (settled) return
       settled = true
-      if (vnode.component?.props) {
-        vnode.component.props.modelValue = false
-      }
+      // 通过重新渲染传入新的 modelValue 关闭弹窗，避免直接改写组件 props
+      render(createVNode(ModalComponent, { ...vnodeProps, modelValue: false }), container)
       cleanup()
       resolve(result)
     }
 
-    const vnode = createVNode(ModalComponent, {
+    // 组件的出现方式（按钮、遮罩、Esc）都会先 emit('cancel') 再 emit('update:modelValue')，
+    // 统一收敛到这里并用 settled 去重，保证用户回调只触发一次
+    const handleCancel = () => {
+      if (settled) return
+      normalized.onCancel?.()
+      finish(false)
+    }
+
+    const vnodeProps = {
       modelValue: true,
       title: normalized.title ?? '提示',
       content: normalized.content ?? '',
@@ -58,8 +65,7 @@ const createModal = (options: ModalOptions | string): Promise<boolean> => {
       backdrop: normalized.backdrop ?? 'opaque',
       'onUpdate:modelValue': (val: boolean) => {
         if (!val) {
-          normalized.onCancel?.()
-          finish(false)
+          handleCancel()
         }
       },
       onOk: async () => {
@@ -67,12 +73,11 @@ const createModal = (options: ModalOptions | string): Promise<boolean> => {
         finish(true)
       },
       onCancel: () => {
-        normalized.onCancel?.()
-        finish(false)
+        handleCancel()
       }
-    })
+    }
 
-    render(vnode, container)
+    render(createVNode(ModalComponent, vnodeProps), container)
   })
 }
 

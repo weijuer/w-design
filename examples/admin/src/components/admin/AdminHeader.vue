@@ -13,6 +13,7 @@ import {
   WIcon,
   WKbd,
   WPopover,
+  WStatus,
   WTooltip,
   WUser
 } from 'w-design-vue'
@@ -165,10 +166,7 @@ const notifications = [
       </button>
       <div class="header-title-wrap">
         <span class="header-title">{{ pageTitle }}</span>
-        <span class="live-pulse">
-          <span class="live-pulse__dot" />
-          LIVE 同步中
-        </span>
+        <WStatus type="success" label="LIVE 同步中" pulse size="small" />
       </div>
     </div>
 

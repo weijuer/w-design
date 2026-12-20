@@ -47,4 +47,10 @@
       border-radius: 4px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__link {
+      transition: none;
+    }
+  }
 }

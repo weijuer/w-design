@@ -53,8 +53,8 @@
 </template>
 
 <script lang="ts" setup>
-import { useId } from 'vue'
 import { WButton } from '../../button'
+import { useId } from '../../_utils'
 import { modalEmits, modalProps } from './interface'
 import { useModal } from './useModal'
 import Content from './content'

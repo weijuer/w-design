@@ -259,9 +259,13 @@ $sizes: (
 
   &.is-hoverable {
     .w-table__tbody {
+      tr {
+        transition: background-color 0.16s ease;
+      }
+
       tr:hover {
         td {
-          background-color: #f5f4f5;
+          background-color: var(--w-hover-bg, #f5f4f5);
         }
       }
     }
@@ -271,7 +275,7 @@ $sizes: (
     .w-table__tbody {
       tr:nth-child(even) {
         td {
-          background-color: #f5f4f5;
+          background-color: var(--w-fill-light, #f9fafb);
         }
       }
     }

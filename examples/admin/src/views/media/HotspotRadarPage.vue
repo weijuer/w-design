@@ -10,6 +10,7 @@ import {
   WDrawer,
   WInput,
   WMessage,
+  WPageHeader,
   WProgress,
   WSegmented,
   WSelect,
@@ -96,17 +97,14 @@ const tagChipType = (tag: HotspotItem['tag']) => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          实时热点雷达
-          <WChip type="danger" size="small" flat>每 5 分钟自动更新</WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          聚合国内外 7 大平台热榜飙升话题，一键拆解借势角度并收入创作灵感库。
-        </p>
-      </div>
-    </div>
+    <WPageHeader
+      title="实时热点雷达"
+      subtitle="聚合国内外 7 大平台热榜飙升话题，一键拆解借势角度并收入创作灵感库。"
+    >
+      <template #tags>
+        <WChip type="danger" size="small" flat>每 5 分钟自动更新</WChip>
+      </template>
+    </WPageHeader>
 
     <WCard>
       <div class="media-toolbar">

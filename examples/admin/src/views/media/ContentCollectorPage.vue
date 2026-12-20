@@ -10,6 +10,7 @@ import {
   WInput,
   WMessage,
   WModal,
+  WPageHeader,
   WRate,
   WSegmented,
   WSelect,
@@ -153,20 +154,17 @@ const confirmSchedule = () => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          内容搜集与灵感库
-          <WChip type="primary" size="small" flat>
-            共 {{ mediaStore.collectedItems.length }} 条
-          </WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          粘贴全网作品链接一键解析收藏，支持打标归档、价值评分与二创排期分发。
-        </p>
-      </div>
-      <WButton type="primary" @click="createModalVisible = true">+ 手动新建灵感</WButton>
-    </div>
+    <WPageHeader
+      title="内容搜集与灵感库"
+      subtitle="粘贴全网作品链接一键解析收藏，支持打标归档、价值评分与二创排期分发。"
+    >
+      <template #tags>
+        <WChip type="primary" size="small" flat>共 {{ mediaStore.collectedItems.length }} 条</WChip>
+      </template>
+      <template #extra>
+        <WButton type="primary" @click="createModalVisible = true">+ 手动新建灵感</WButton>
+      </template>
+    </WPageHeader>
 
     <WCard>
       <div class="quick-collect-bar">

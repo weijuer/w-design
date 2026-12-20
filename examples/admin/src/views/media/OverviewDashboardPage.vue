@@ -8,6 +8,7 @@ import {
   WCard,
   WChip,
   WCountdown,
+  WMarquee,
   WProgress,
   WSegmented,
   WSparkline,
@@ -84,6 +85,19 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
         <WButton size="small" type="primary" @click="router.push('/hotspots')">立即查看</WButton>
       </template>
     </WBanner>
+
+    <WMarquee :duration="26" pause-on-hover>
+      <WChip
+        v-for="spot in mediaStore.hotspots"
+        :key="spot.id"
+        :type="spot.tag === '爆' ? 'danger' : spot.tag === '飙升' ? 'warning' : 'primary'"
+        flat
+        style="cursor: pointer"
+        @click="router.push('/hotspots')"
+      >
+        {{ spot.tag }} · {{ spot.title }}（{{ spot.surge }}）
+      </WChip>
+    </WMarquee>
 
     <div class="hero-banner">
       <div class="hero-banner__left">

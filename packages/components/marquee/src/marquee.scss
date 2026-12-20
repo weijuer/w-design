@@ -1,0 +1,65 @@
+:root,
+:host {
+  --w-marquee-duration: 28s;
+  --w-marquee-gap: 16px;
+}
+
+.w-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  &.has-fade {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 6%,
+      #000 94%,
+      transparent 100%
+    );
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    gap: var(--w-marquee-gap);
+    animation: w-marquee-scroll var(--w-marquee-duration) linear infinite;
+  }
+
+  &.is-reverse &__track {
+    animation-direction: reverse;
+  }
+
+  &.is-pause-hover:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: var(--w-marquee-gap);
+    flex-shrink: 0;
+  }
+}
+
+@keyframes w-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--w-marquee-gap) / 2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-marquee__track {
+    animation: none;
+  }
+}

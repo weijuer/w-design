@@ -9,6 +9,7 @@ import {
   WFormItem,
   WInput,
   WMessage,
+  WPageHeader,
   WSegmented,
   WSnippet,
   WTab,
@@ -55,21 +56,18 @@ const pushToSchedule = () => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          AI 创作工作台
-          <WChip type="primary" size="small" flat>一稿多端智能适配</WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          输入核心选题，一键生成适配小红书、公众号与抖音口播的差异化文案，并实时预览呈现效果。
-        </p>
-      </div>
-      <div class="media-toolbar__group">
+    <WPageHeader
+      title="AI 创作工作台"
+      subtitle="输入核心选题，一键生成适配小红书、公众号与抖音口播的差异化文案，并实时预览呈现效果。"
+    >
+      <template #tags>
+        <WChip type="primary" size="small" flat>一稿多端智能适配</WChip>
+      </template>
+      <template #extra>
         <WButton @click="regenerateCopy">AI 智能润色</WButton>
         <WButton type="primary" @click="pushToSchedule">一键推送至排期</WButton>
-      </div>
-    </div>
+      </template>
+    </WPageHeader>
 
     <div class="media-grid-2">
       <WCard>

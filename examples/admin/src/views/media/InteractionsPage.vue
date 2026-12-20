@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { WAvatar, WButton, WCard, WChip, WInput, WMessage, WSegmented } from 'w-design-vue'
+import {
+  WAvatar,
+  WButton,
+  WCard,
+  WChip,
+  WInput,
+  WMessage,
+  WPageHeader,
+  WSegmented
+} from 'w-design-vue'
 import { platformMap, type PlatformKey } from '@/mock/media'
 
 defineOptions({ name: 'InteractionsPage' })
@@ -82,27 +91,28 @@ const sendReply = (item: InteractionItem) => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          评论与私信聚合中心
-          <WChip type="danger" size="small" flat>
-            {{ items.filter(i => !i.replied).length }} 条待回复
-          </WChip>
-        </h2>
-        <p class="media-page-subtitle">一站式处理全平台高赞评论、粉丝私信与高意向商务合作线索。</p>
-      </div>
-      <WSegmented
-        v-model="filterType"
-        :options="[
-          { label: '全部互动', value: 'all' },
-          { label: '高赞评论', value: 'comment' },
-          { label: '粉丝私信', value: 'dm' },
-          { label: '商务线索', value: 'lead' }
-        ]"
-        size="small"
-      />
-    </div>
+    <WPageHeader
+      title="评论与私信聚合中心"
+      subtitle="一站式处理全平台高赞评论、粉丝私信与高意向商务合作线索。"
+    >
+      <template #tags>
+        <WChip type="danger" size="small" flat>
+          {{ items.filter(i => !i.replied).length }} 条待回复
+        </WChip>
+      </template>
+      <template #extra>
+        <WSegmented
+          v-model="filterType"
+          :options="[
+            { label: '全部互动', value: 'all' },
+            { label: '高赞评论', value: 'comment' },
+            { label: '粉丝私信', value: 'dm' },
+            { label: '商务线索', value: 'lead' }
+          ]"
+          size="small"
+        />
+      </template>
+    </WPageHeader>
 
     <div class="interaction-list">
       <WCard v-for="item in filtered" :key="item.id">

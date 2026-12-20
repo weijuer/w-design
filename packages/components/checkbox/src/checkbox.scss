@@ -75,7 +75,7 @@ $checkbox-sizes: (
     width: var(--w-checkbox-size);
     font-size: 1rem;
     color: #c8c8c8;
-    background-color: #fff;
+    background-color: var(--w-bg-color, #fff);
     border-radius: var(--w-checkbox-radius);
     // box-shadow: inset 0 0 0 1px currentColor;
     border: 2px solid currentColor;

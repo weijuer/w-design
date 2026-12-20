@@ -7,6 +7,7 @@ import {
   WDescriptions,
   WDescriptionsItem,
   WMessage,
+  WPageHeader,
   WProgress,
   WSegmented,
   WSnippet,
@@ -43,28 +44,27 @@ const copyText = async (text: string, label: string) => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          热门爆款拆解实验室
-          <WChip type="warning" size="small" flat>拉片级结构分析</WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          深度拆解 10w+ 长文、高收藏图文与百万播放口播的黄金三秒钩子、节奏卡点与可复用模板。
-        </p>
-      </div>
-      <WSegmented
-        v-model="platformFilter"
-        :options="[
-          { label: '全部案例', value: 'all' },
-          { label: '小红书', value: 'xiaohongshu' },
-          { label: '公众号', value: 'wechat' },
-          { label: '抖音', value: 'douyin' },
-          { label: 'INS', value: 'instagram' }
-        ]"
-        size="small"
-      />
-    </div>
+    <WPageHeader
+      title="热门爆款拆解实验室"
+      subtitle="深度拆解 10w+ 长文、高收藏图文与百万播放口播的黄金三秒钩子、节奏卡点与可复用模板。"
+    >
+      <template #tags>
+        <WChip type="warning" size="small" flat>拉片级结构分析</WChip>
+      </template>
+      <template #extra>
+        <WSegmented
+          v-model="platformFilter"
+          :options="[
+            { label: '全部案例', value: 'all' },
+            { label: '小红书', value: 'xiaohongshu' },
+            { label: '公众号', value: 'wechat' },
+            { label: '抖音', value: 'douyin' },
+            { label: 'INS', value: 'instagram' }
+          ]"
+          size="small"
+        />
+      </template>
+    </WPageHeader>
 
     <div class="breakdown-layout">
       <div class="breakdown-list">

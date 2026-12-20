@@ -31,12 +31,15 @@ import WDesignVue, {
   WFormItem,
   WGrid,
   WGridItem,
+  WHoverCard,
   WIcon,
   WInputMask,
   WLink,
+  WMarquee,
   WMenu,
   WMenuItem,
   WNotification,
+  WPageHeader,
   WPopconfirm,
   WPopover,
   WPreview,
@@ -52,6 +55,7 @@ import WDesignVue, {
   WSnippet,
   WSparkline,
   WStatistic,
+  WStatus,
   WStep,
   WSteps,
   WSwitch,
@@ -119,6 +123,7 @@ describe('w-design-vue registry', () => {
     expect(app.component('WRate')).toBeDefined()
     expect(app.component('WNotification')).toBeDefined()
     expect(app.component('WStatistic')).toBeDefined()
+    expect(app.component('WAnchor')).toBeDefined()
     expect(app.component('WDatePicker')).toBeDefined()
     expect(app.component('WTimePicker')).toBeDefined()
     expect(app.component('WColorPicker')).toBeDefined()
@@ -685,5 +690,37 @@ describe('w-design-vue SSR rendering', () => {
       })
     )
     expect(commandHtml).toContain('teleport')
+
+    const statusHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WStatus, { type: 'success', label: 'Online', pulse: true })
+      })
+    )
+    expect(statusHtml).toContain('w-status')
+    expect(statusHtml).toContain('Online')
+
+    const pageHeaderHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WPageHeader, { title: 'Dashboard', subtitle: 'Overview' })
+      })
+    )
+    expect(pageHeaderHtml).toContain('w-page-header')
+    expect(pageHeaderHtml).toContain('Dashboard')
+
+    const hoverCardHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WHoverCard, {}, { trigger: () => 'Trigger', default: () => 'Preview' })
+      })
+    )
+    expect(hoverCardHtml).toContain('w-hover-card')
+    expect(hoverCardHtml).toContain('Trigger')
+
+    const marqueeHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WMarquee, {}, () => 'Scrolling Item')
+      })
+    )
+    expect(marqueeHtml).toContain('w-marquee')
+    expect(marqueeHtml).toContain('Scrolling Item')
   })
 })

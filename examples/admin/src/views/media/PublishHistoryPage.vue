@@ -14,6 +14,7 @@ import {
   WInput,
   WMessage,
   WModal,
+  WPageHeader,
   WSelect,
   WSegmented,
   WTab,
@@ -119,18 +120,17 @@ const handleCreatePublish = () => {
 
 <template>
   <div class="media-page">
-    <div class="media-page-header">
-      <div>
-        <h2 class="media-page-title">
-          发布历史与多平台排期
-          <WChip type="success" size="small" flat>支持一键多端同步</WChip>
-        </h2>
-        <p class="media-page-subtitle">
-          统一追踪公众号、小红书、抖音、视频号与海外矩阵的分发状态、数据回流与失败重试。
-        </p>
-      </div>
-      <WButton type="primary" @click="createModalVisible = true">+ 新建多平台分发</WButton>
-    </div>
+    <WPageHeader
+      title="发布历史与多平台排期"
+      subtitle="统一追踪公众号、小红书、抖音、视频号与海外矩阵的分发状态、数据回流与失败重试。"
+    >
+      <template #tags>
+        <WChip type="success" size="small" flat>支持一键多端同步</WChip>
+      </template>
+      <template #extra>
+        <WButton type="primary" @click="createModalVisible = true">+ 新建多平台分发</WButton>
+      </template>
+    </WPageHeader>
 
     <WCard>
       <WTabs v-model="activeTab">

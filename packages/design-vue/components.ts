@@ -33,6 +33,7 @@ import { WGrid } from '@w-design/components/grid'
 import { WGridItem } from '@w-design/components/grid-item'
 import { WGuide } from '@w-design/components/guide'
 import { WHeader } from '@w-design/components/header'
+import { WHoverCard } from '@w-design/components/hover-card'
 import { WIcon } from '@w-design/components/icon'
 import { WImage } from '@w-design/components/image'
 import { WInput } from '@w-design/components/input'
@@ -44,10 +45,12 @@ import { WKbd } from '@w-design/components/keyboard'
 import { WLayout } from '@w-design/components/layout'
 import { WLink } from '@w-design/components/link'
 import { WMain } from '@w-design/components/main'
+import { WMarquee } from '@w-design/components/marquee'
 import { WMenu, WMenuItem, WMenuItemGroup, WSubMenu } from '@w-design/components/menu'
 import { WMessage } from '@w-design/components/message'
 import { WModal } from '@w-design/components/modal'
 import { WNotification } from '@w-design/components/notification'
+import { WPageHeader } from '@w-design/components/page-header'
 import { WPagination } from '@w-design/components/pagination'
 import { WPopconfirm } from '@w-design/components/popconfirm'
 import { WPopover } from '@w-design/components/popover'
@@ -66,6 +69,7 @@ import { WSpace } from '@w-design/components/space'
 import { WSparkline } from '@w-design/components/sparkline'
 import { WSpinner } from '@w-design/components/spinner'
 import { WStatistic } from '@w-design/components/statistic'
+import { WStatus } from '@w-design/components/status'
 import { WStep, WSteps } from '@w-design/components/steps'
 import { WSwitch } from '@w-design/components/switch'
 import { WTable } from '@w-design/components/table'
@@ -181,5 +185,9 @@ export default [
   WSparkline,
   WWatermark,
   WBanner,
-  WCommand
+  WCommand,
+  WStatus,
+  WPageHeader,
+  WHoverCard,
+  WMarquee
 ] as Plugin[]

@@ -1,4 +1,5 @@
-import { computed, ref, useId } from 'vue'
+import { computed, ref } from 'vue'
+import { useId } from '../../_utils'
 import type { CollapseItemProps } from './interface'
 import { COLLAPSE_KEY, type CollapseProvide } from '../../collapse/src/interface'
 import { useParent } from '@w-design/hooks'

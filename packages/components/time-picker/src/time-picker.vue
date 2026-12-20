@@ -90,8 +90,9 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useId, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import WIcon from '../../icon'
+import { useId } from '../../_utils'
 import { useFloatingPopup } from '../../_utils/popup'
 import { timePickerEmits, timePickerProps } from './interface'
 
