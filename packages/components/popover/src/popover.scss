@@ -1,3 +1,6 @@
+@use '../../_common/glass' as *;
+@use '../../_common/mixin' as *;
+
 .w-popover__trigger {
   display: inline-flex;
   align-items: center;
@@ -9,28 +12,40 @@
   min-width: 160px;
   max-width: 320px;
   padding: 12px 14px;
-  border-radius: 8px;
-  background: var(--w-bg-color, #ffffff);
-  color: var(--w-text-color, #1f2937);
-  border: 1px solid var(--w-border-color, #e5e7eb);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
-  font-size: 14px;
+  border-radius: var(--w-radius-small, 8px);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  box-shadow: var(--w-shadow-md, 0 12px 28px -8px rgba(15, 23, 42, 0.14));
+  font-size: var(--w-font-size-base, 0.875rem);
   line-height: 1.5;
+
+  &.is-glass {
+    --w-arrow-bg: var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84));
+    --w-arrow-border: var(--w-glass-border, rgba(255, 255, 255, 0.56));
+    @include liquid-glass(true);
+  }
+
+  &.is-arrowed {
+    @include floating-arrow('w-popover--', var(--w-bg-elevated, #ffffff), 14px, 12px);
+  }
 
   &__title {
     font-weight: 600;
     margin-bottom: 6px;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
   }
 
   &__content {
-    color: var(--w-text-secondary, #4b5563);
+    color: var(--w-text-secondary, #64748b);
   }
 }
 
 .w-popover-fade-enter-active,
 .w-popover-fade-leave-active {
-  transition: opacity 0.16s ease, transform 0.16s ease;
+  transition:
+    opacity var(--w-duration-fast, 160ms) var(--w-ease-standard, ease),
+    transform var(--w-duration-fast, 160ms) var(--w-ease-standard, ease);
 }
 
 .w-popover-fade-enter-from,

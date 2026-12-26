@@ -13,4 +13,6 @@ export interface BannerProps {
   closable?: boolean
   /** Sticky at top */
   sticky?: boolean
+  /** Enable Liquid Glass surface */
+  glass?: boolean
 }

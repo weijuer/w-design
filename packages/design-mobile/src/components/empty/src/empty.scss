@@ -1,0 +1,17 @@
+.wm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  color: var(--w-text-secondary, #64748b);
+
+  &__description {
+    margin: 12px 0 0;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+  }
+
+  &__bottom {
+    margin-top: 16px;
+  }
+}

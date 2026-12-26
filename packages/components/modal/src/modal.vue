@@ -6,6 +6,7 @@
         class="w-modal"
         ref="_ref"
         :class="modalClass"
+        :style="{ zIndex: dynamicZIndex }"
         :data-open="modelValue"
         :data-dismissable="dismissable"
       >
@@ -68,7 +69,10 @@ const props = defineProps(modalProps)
 const emit = defineEmits(modalEmits)
 const titleId = `w-modal-title-${useId()}`
 
-const { _ref, modalClass, modalStyle, onOk, onCancel, onOverlayClick } = useModal(props, emit)
+const { _ref, dynamicZIndex, modalClass, modalStyle, onOk, onCancel, onOverlayClick } = useModal(
+  props,
+  emit
+)
 </script>
 
 <style src="./modal.scss" lang="scss" />

@@ -16,6 +16,10 @@ export const backTopProps = {
   target: {
     type: String,
     default: ''
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

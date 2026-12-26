@@ -8,7 +8,9 @@ const props = withDefaults(defineProps<HoverCardProps>(), {
   placement: 'bottom',
   openDelay: 180,
   closeDelay: 140,
-  width: '280px'
+  width: '280px',
+  showArrow: true,
+  glass: true
 })
 
 const open = ref(false)
@@ -62,7 +64,10 @@ onBeforeUnmount(clearTimers)
       <div
         v-if="open"
         class="w-hover-card__panel"
-        :class="`is-${placement}`"
+        :class="[
+          `is-${placement}`,
+          { 'is-glass': glass, 'is-solid': !glass, 'is-arrowed': showArrow }
+        ]"
         :style="cardStyle"
         role="tooltip"
       >

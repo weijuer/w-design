@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { cloneVNode, computed, ref, shallowRef, useId, VNode } from 'vue'
-import { WButton } from '../../components/button'
+import { WButton } from '@w-design/components'
 
 export interface TooltipProps {
   placement?: Placement

@@ -1,0 +1,21 @@
+.w-text-ellipsis {
+  font-size: var(--w-font-size-base, 0.875rem);
+  line-height: 1.6;
+  color: var(--w-text-color, #0f172a);
+
+  &__content.is-collapsed {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__action {
+    margin-top: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--color-primary, #4827ec);
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    cursor: pointer;
+  }
+}

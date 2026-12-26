@@ -31,9 +31,9 @@
 
   &__label {
     flex-shrink: 0;
-    font-size: 14px;
+    font-size: var(--w-font-size-base, 0.875rem);
     line-height: 32px;
-    color: var(--w-text-color, #374151);
+    color: var(--w-text-color, #0f172a);
     font-weight: 500;
   }
 
@@ -52,7 +52,7 @@
   }
 
   &__error {
-    font-size: 12px;
+    font-size: var(--w-font-size-xs, 0.75rem);
     line-height: 1.4;
     color: var(--w-danger-color, #ef4444);
   }

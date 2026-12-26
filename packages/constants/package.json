@@ -1,6 +1,29 @@
 {
-    "name": "@w-design/constants",
-    "private": true,
-    "license": "MIT",
-    "main": "index.ts"
+  "name": "@w-design/constants",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shared constants and InjectionKeys for W Design",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "types": "es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "es",
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rimraf es lib",
+    "build": "vite build"
+  }
 }

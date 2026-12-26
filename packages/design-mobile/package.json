@@ -1,0 +1,69 @@
+{
+  "name": "w-design-mobile",
+  "version": "1.0.0",
+  "type": "module",
+  "title": "W Design Mobile",
+  "description": "Enterprise-grade Vue 3 mobile UI component library with Liquid Glass & Design Tokens",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "unpkg": "dist/w-design-mobile.js",
+  "browser": "dist/w-design-mobile.mjs",
+  "types": "es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.js",
+      "require": "./lib/index.js"
+    },
+    "./package.json": "./package.json",
+    "./style.css": "./dist/index.css",
+    "./dist/style.css": "./dist/index.css",
+    "./components/*": {
+      "types": "./es/components/*/index.d.ts",
+      "import": "./es/components/*/index.js",
+      "require": "./lib/components/*/index.js"
+    },
+    "./es/*": "./es/*",
+    "./lib/*": "./lib/*",
+    "./resolver": {
+      "types": "./es/resolver.d.ts",
+      "import": "./es/resolver.js",
+      "require": "./lib/resolver.js"
+    }
+  },
+  "files": [
+    "dist",
+    "es",
+    "lib",
+    "README.md"
+  ],
+  "style": "dist/index.css",
+  "sideEffects": [
+    "es/components/*/style/*",
+    "lib/components/*/style/*",
+    "*.vue",
+    "dist/*",
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rimraf 'dist/*' 'lib/*' 'es/*'",
+    "build:es": "vite build -c vite.config.ts",
+    "build:browser": "vite build -c vite.config.esm-browser.ts",
+    "build": "pnpm run clean && pnpm run build:es && pnpm run build:browser",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit"
+  },
+  "dependencies": {
+    "@w-design/constants": "workspace:*",
+    "@w-design/hooks": "workspace:*",
+    "@w-design/icons": "workspace:*",
+    "@w-design/utils": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "^3.3.7"
+  },
+  "license": "MIT"
+}

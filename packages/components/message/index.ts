@@ -1,15 +1,14 @@
-import type { App } from 'vue'
 import { withInstall } from '@w-design/utils'
 import Message from './src/message.vue'
 import { message } from './src/method'
 
-export const WMessage = withInstall(Message)
+export const WMessage = Object.assign(withInstall(Message), message)
 
 const originalInstall = WMessage.install!
-WMessage.install = (app: App) => {
+WMessage.install = (app => {
   originalInstall(app)
-  app.config.globalProperties.$message = message
-}
+  ;(app.config.globalProperties as Record<string, unknown>).$message = message
+}) as typeof WMessage.install
 
 export { message }
 export default WMessage

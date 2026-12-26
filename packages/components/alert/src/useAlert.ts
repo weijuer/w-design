@@ -5,9 +5,13 @@ export const useAlert = (props: AlertProps, emit: SetupContext<AlertEmits>['emit
   const isActive = ref(true)
 
   const alertClass = computed(() => {
-    const { className, type } = props
+    const { className, type, glass } = props
 
-    return [className, type ? 'w-alert__' + type : '', { active: isActive.value }]
+    return [
+      className,
+      type ? 'w-alert__' + type : '',
+      { active: isActive.value, 'is-glass': glass }
+    ]
   })
 
   const alertIconName = computed(() => {

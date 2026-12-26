@@ -37,7 +37,8 @@ export const menuProps = {
   },
   multiple: Boolean,
   accordion: Boolean,
-  disabled: Boolean
+  disabled: Boolean,
+  glass: Boolean
 }
 
 export const menuItemProps = {

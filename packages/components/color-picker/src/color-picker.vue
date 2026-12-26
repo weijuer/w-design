@@ -33,6 +33,7 @@
         v-if="isOpen"
         ref="panelRef"
         class="w-color-picker__panel"
+        :class="{ 'is-glass': glass }"
         :style="panelStyle"
         role="dialog"
         aria-label="颜色选择器"

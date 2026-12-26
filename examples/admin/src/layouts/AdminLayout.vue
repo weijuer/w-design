@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { WWatermark } from 'w-design-vue'
+import { WBackTop, WWatermark } from 'w-design-vue'
 import AdminHeader from '@/components/admin/AdminHeader.vue'
 import AdminSidebar from '@/components/admin/AdminSidebar.vue'
 import AdminTabs from '@/components/admin/AdminTabs.vue'
@@ -79,6 +79,7 @@ const adminClass = computed(() => ({
               </transition>
             </router-view>
           </div>
+          <WBackTop />
         </main>
       </div>
     </div>

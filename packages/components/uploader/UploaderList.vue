@@ -27,7 +27,7 @@
 
 <script>
 export default {
-  name: 'UploaderList'
+  name: 'WUploaderList'
 }
 </script>
 

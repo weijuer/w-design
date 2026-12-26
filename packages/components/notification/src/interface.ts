@@ -12,6 +12,7 @@ export interface NotificationOptions {
   duration?: number
   closable?: boolean
   offset?: number
+  glass?: boolean
   onClose?: () => void
 }
 
@@ -57,6 +58,10 @@ export const notificationProps = {
   offset: {
     type: Number,
     default: 16
+  },
+  glass: {
+    type: Boolean,
+    default: false
   },
   onClose: {
     type: Function as PropType<() => void>,

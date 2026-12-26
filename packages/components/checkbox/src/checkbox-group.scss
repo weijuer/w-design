@@ -12,7 +12,7 @@
 
   &-label {
     position: relative;
-    color: #71717a;
+    color: var(--w-text-secondary, #64748b);
   }
 
   &.w-checkbox__group-vertical {

@@ -1,15 +1,35 @@
 {
-    "name": "@w-design/utils",
-    "private": true,
-    "version": "1.0.0",
-    "description": "Common utility functions for w-design",
-    "main": "index.ts",
-    "module": "index.ts",
-    "types": "index.d.ts",
-    "peerDependencies": {
-        "vue": "catalog:"
+  "name": "@w-design/utils",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Common utility functions and unplugin resolvers for W Design",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "types": "es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.js",
+      "require": "./lib/index.js"
     },
-    "devDependencies": {
-        "vue": "catalog:"
-    }
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "es",
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rimraf es lib",
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  }
 }

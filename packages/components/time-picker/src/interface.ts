@@ -32,8 +32,12 @@ export const timePickerProps = {
   clearable: {
     type: Boolean,
     default: true
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
-} as const
+}
 
 export const timePickerEmits = {
   'update:modelValue': (val: string) => typeof val === 'string',

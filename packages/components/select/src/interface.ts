@@ -91,7 +91,16 @@ export const selectProps = {
   borderd: Boolean,
   disabled: Boolean,
   loading: Boolean,
-  closable: Boolean
+  closable: Boolean,
+  filterable: Boolean,
+  searchPlaceholder: {
+    type: String,
+    default: '搜索...'
+  },
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const selectOptionProps = {

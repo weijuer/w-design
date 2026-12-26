@@ -1,3 +1,4 @@
+// Accessibility Utilities
 .sr-only,
 .sr-only-focusable:not(:focus):not(:focus-within) {
   position: absolute;
@@ -10,4 +11,52 @@
   padding: 0;
   border: 0;
   white-space: nowrap;
+}
+
+// Surface & Liquid Glass Utilities
+.w-glass {
+  background: var(--w-glass-bg);
+  backdrop-filter: var(--w-glass-blur);
+  -webkit-backdrop-filter: var(--w-glass-blur);
+  border: 1px solid var(--w-glass-border);
+  box-shadow: var(--w-glass-shadow);
+}
+
+.w-surface {
+  background: var(--w-bg-color);
+  color: var(--w-text-color);
+  border: 1px solid var(--w-border-color);
+  border-radius: var(--w-radius-medium);
+}
+
+.w-surface-elevated {
+  background: var(--w-bg-elevated);
+  color: var(--w-text-color);
+  border: 1px solid var(--w-border-color);
+  border-radius: var(--w-radius-large);
+  box-shadow: var(--w-shadow-md);
+}
+
+// Typography & Interaction Utilities
+.w-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.w-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.w-focus-ring:focus-visible {
+  outline: 2px solid var(--focus, #4827ec);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .w-glass {
+    background: var(--w-bg-color);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }

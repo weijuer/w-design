@@ -35,6 +35,10 @@ export const cascaderProps = {
   expandTrigger: {
     type: String as PropType<'click' | 'hover'>,
     default: 'click'
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

@@ -1,0 +1,49 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-submit-bar {
+  background: var(--w-bg-color, #ffffff);
+  border-top: 1px solid var(--wm-hairline-color, #ebedf0);
+
+  &.is-glass {
+    @include liquid-glass();
+  }
+
+  &.is-safe-bottom {
+    padding-bottom: var(--wm-safe-bottom, env(safe-area-inset-bottom, 0px));
+  }
+
+  &__tip {
+    padding: 8px 12px;
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--color-warning, #ed6a0c);
+    background: var(--w-warning-soft, #fff7cc);
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    height: 50px;
+    padding: 0 16px;
+  }
+
+  &__text {
+    font-size: var(--w-font-size-base, 0.875rem);
+    color: var(--w-text-color, #0f172a);
+  }
+
+  &__price {
+    color: var(--color-danger, #ee0a24);
+    font-weight: 600;
+  }
+
+  &__integer {
+    font-size: 20px;
+  }
+
+  &__button {
+    min-width: 110px;
+    height: 40px;
+  }
+}

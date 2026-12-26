@@ -2,7 +2,7 @@ import { type SetupContext, ref } from 'vue'
 import type { InputSearchEmits, InputSearchProps } from './interface'
 
 export const useInputSearch = (
-  props: InputSearchProps,
+  _props: InputSearchProps,
   emit: SetupContext<InputSearchEmits>['emit']
 ) => {
   const _ref = ref<any>()

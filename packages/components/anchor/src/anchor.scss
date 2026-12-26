@@ -1,7 +1,7 @@
 .w-anchor {
   display: block;
   width: 100%;
-  border-left: 2px solid var(--w-border-color, #e5e7eb);
+  border-left: 2px solid var(--w-border-color, #e2e8f0);
   padding-left: 12px;
 
   &.is-affix {
@@ -26,9 +26,9 @@
 
   &__link {
     display: inline-block;
-    font-size: 13px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
     line-height: 1.5;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     text-decoration: none;
     transition: color 0.15s ease;
 

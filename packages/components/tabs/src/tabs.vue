@@ -27,6 +27,10 @@ const props = defineProps({
   centered: {
     type: Boolean,
     default: false
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 })
 
@@ -46,8 +50,12 @@ const sliderStyle = ref({})
 const showSlider = ref(false)
 
 const tabClass = computed(() => {
-  const { variant, position } = props
-  return [variant ? `w-tabs--${variant}` : '', position ? `w-tabs--${position}` : '']
+  const { variant, position, glass } = props
+  return [
+    variant ? `w-tabs--${variant}` : '',
+    position ? `w-tabs--${position}` : '',
+    { 'is-glass': glass }
+  ]
 })
 
 // 导航栏样式
@@ -182,7 +190,7 @@ onUnmounted(() => {
     .w-tab__slider {
       position: absolute;
       background-color: var(--color-primary, #4827ec);
-      box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--color-primary, #4827ec) 28%, transparent);
+      box-shadow: 0 4px 6px -1px color-mix(in oklab, var(--color-primary, #4827ec) 28%, transparent);
       border-radius: 0.5rem;
       transition: all 0.3s ease;
       z-index: 0;
@@ -264,7 +272,7 @@ onUnmounted(() => {
 
   &.w-tabs--underline {
     .w-tabs__header {
-      border-bottom: 1px solid var(--border, #e5e7eb);
+      border-bottom: 1px solid var(--w-border-color, #e5e7eb);
 
       .w-tab__slider {
         bottom: 0;
@@ -279,9 +287,21 @@ onUnmounted(() => {
         &.active {
           box-shadow: none;
           background-color: transparent;
-          color: var(--w-color-primary, #3b82f6);
+          color: var(--color-primary, #4827ec);
         }
       }
+    }
+  }
+
+  &.is-glass {
+    .w-tabs__header {
+      background: var(--w-glass-bg, rgba(255, 255, 255, 0.72));
+      backdrop-filter: var(--w-glass-blur, blur(18px) saturate(180%));
+      -webkit-backdrop-filter: var(--w-glass-blur, blur(18px) saturate(180%));
+      border: 1px solid var(--w-glass-border, rgba(255, 255, 255, 0.56));
+      box-shadow: var(--w-glass-shadow, 0 12px 32px -8px rgba(15, 23, 42, 0.14));
+      border-radius: var(--w-radius-medium, 12px);
+      padding: 4px;
     }
   }
 
@@ -291,7 +311,7 @@ onUnmounted(() => {
     }
 
     .w-tab-button {
-      border: 1px solid var(--border, #e5e7eb);
+      border: 1px solid var(--w-border-color, #e5e7eb);
       margin-bottom: -1px;
 
       &.active {
@@ -309,10 +329,10 @@ onUnmounted(() => {
     }
 
     .w-tabs__content {
-      border: 1px solid var(--border, #e5e7eb);
+      border: 1px solid var(--w-border-color, #e5e7eb);
       border-radius: 0 0 0.5rem 0.5rem;
       padding: 1rem 0.5rem;
-      background: var(--w-color-bg);
+      background: var(--w-bg-color, #ffffff);
     }
   }
 }

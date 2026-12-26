@@ -24,12 +24,12 @@
   }
 
   &.is-pressed {
-    background: color-mix(in srgb, var(--color-primary, #4827ec) 12%, transparent);
+    background: var(--w-primary-soft, color-mix(in oklab, var(--color-primary, #4827ec) 12%, transparent));
     color: var(--color-primary, #4827ec);
   }
 
   &--outline { border-color: var(--w-border-color-default, #e5e7eb); }
-  &--small { min-height: 1.875rem; padding: 0.3rem 0.55rem; font-size: 0.875rem; }
+  &--small { min-height: 1.875rem; padding: 0.3rem 0.55rem; font-size: var(--w-font-size-base, 0.875rem); }
   &--large { min-height: 2.75rem; padding: 0.6rem 1rem; }
 
   &.is-disabled { opacity: 0.5; cursor: not-allowed; }

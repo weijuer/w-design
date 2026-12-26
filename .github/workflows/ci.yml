@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint packages
+        run: ./node_modules/.bin/eslint packages/components packages/design-vue packages/design-mobile packages/hooks packages/utils packages/constants packages/eslint-config vitest.config.ts
+
+      - name: Run unit tests
+        run: ./node_modules/.bin/vitest run
+
+      - name: Build workspace packages
+        run: |
+          pnpm -F @w-design/icons build
+          pnpm -F w-design-vue build
+          pnpm -F w-design-mobile build
+          pnpm -F w-design-chat build
+          pnpm -F @w-design/cli build
+
+      - name: Build examples & docs
+        run: |
+          pnpm -C examples/admin build
+          pnpm -C examples/web build
+          pnpm -C examples/mobile build
+          mkdir -p docs/docs/public/mobile-preview
+          cp -r examples/mobile/dist/* docs/docs/public/mobile-preview/
+          pnpm -C play build
+          pnpm docs:build

@@ -1,0 +1,63 @@
+@use '../../_common/glass' as *;
+
+.w-mentions {
+  position: relative;
+  width: 100%;
+
+  &__input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-bg-color, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+    line-height: 1.5;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+
+    &:focus {
+      border-color: var(--color-primary, #4827ec);
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 4px);
+    z-index: 1500;
+    min-width: 180px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-bg-elevated, #ffffff);
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    box-shadow: var(--w-shadow-md, 0 8px 24px rgba(15, 23, 42, 0.14));
+
+    &.is-glass {
+      @include liquid-glass(true);
+    }
+  }
+
+  &__option {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    cursor: pointer;
+
+    &.is-active,
+    &:hover:not(.is-disabled) {
+      background: var(--w-primary-soft, rgba(72, 39, 236, 0.1));
+      color: var(--color-primary, #4827ec);
+    }
+
+    &.is-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+}

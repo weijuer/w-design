@@ -4,7 +4,7 @@
       v-show="visible"
       :id="id"
       class="w-notification"
-      :class="[`w-notification--${type}`, `is-${position}`]"
+      :class="[`w-notification--${type}`, `is-${position}`, { 'is-glass': glass }]"
       :style="positionStyle"
       role="alert"
       @mouseenter="clearTimer"

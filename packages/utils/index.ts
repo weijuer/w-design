@@ -1,5 +1,5 @@
 export * from './utils'
 export * from './mocks'
-import WDesignVueResolver from './resolver'
+import WDesignVueResolver, { WDesignMobileResolver } from './resolver'
 
-export { WDesignVueResolver }
+export { WDesignVueResolver, WDesignMobileResolver }

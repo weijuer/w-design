@@ -68,6 +68,10 @@ export * from './status'
 export * from './page-header'
 export * from './watermark'
 export * from './toggle'
+export * from './config-provider'
+export * from './affix'
+export * from './text-ellipsis'
+export * from './mentions'
 
 // form
 export * from './form'

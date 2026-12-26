@@ -8,7 +8,8 @@ defineOptions({ name: 'WBanner' })
 withDefaults(defineProps<BannerProps>(), {
   type: 'primary',
   closable: true,
-  sticky: false
+  sticky: false,
+  glass: true
 })
 
 const emit = defineEmits<{
@@ -27,7 +28,7 @@ const handleClose = () => {
   <div
     v-if="visible"
     class="w-banner"
-    :class="[`w-banner--${type}`, { 'is-sticky': sticky }]"
+    :class="[`w-banner--${type}`, { 'is-sticky': sticky, 'is-glass': glass, 'is-solid': !glass }]"
     role="region"
   >
     <div class="w-banner__content">

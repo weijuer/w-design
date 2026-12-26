@@ -1,7 +1,7 @@
 import { type SetupContext, ref } from 'vue'
 import type { ProgressEmits, ProgressProps } from './interface'
 
-export const useProgress = (props: ProgressProps, emit: SetupContext<ProgressEmits>['emit']) => {
+export const useProgress = (_props: ProgressProps, emit: SetupContext<ProgressEmits>['emit']) => {
   const _ref = ref<HTMLElement>()
   const expanded = ref(false)
 

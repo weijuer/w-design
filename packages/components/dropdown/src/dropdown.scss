@@ -11,17 +11,19 @@
     align-items: center;
     gap: 8px;
     padding: 7px 12px;
-    font-size: 14px;
+    font-size: var(--w-font-size-base, 0.875rem);
     line-height: 1.4;
-    border-radius: 6px;
-    color: var(--w-text-color, #1f2937);
+    border-radius: var(--w-radius-small, 6px);
+    color: var(--w-text-color, #0f172a);
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+      background-color var(--w-duration-fast, 150ms) var(--w-ease-standard, ease),
+      color var(--w-duration-fast, 150ms) var(--w-ease-standard, ease);
 
     &:hover:not(.is-disabled),
     &:focus-visible:not(.is-disabled) {
-      background: var(--w-hover-bg, #f3f4f6);
+      background: var(--w-hover-bg, #f1f5f9);
       outline: none;
     }
 
@@ -34,6 +36,6 @@
   &__divider {
     height: 1px;
     margin: 4px 0;
-    background: var(--w-border-color, #e5e7eb);
+    background: var(--w-border-color, #e2e8f0);
   }
 }

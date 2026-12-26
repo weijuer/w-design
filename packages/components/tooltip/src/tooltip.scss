@@ -3,11 +3,13 @@
 @use 'sass:meta';
 
 @use '../../_common/var' as *;
+@use '../../_common/glass' as *;
+@use '../../_common/mixin' as *;
 
 :root,
 :host {
   --w-tooltip-size: 2.25rem;
-  --w-tooltip-color: white;
+  --w-tooltip-color: var(--w-bg-elevated, #ffffff);
   --w-tooltip-delay: 0.2s;
 }
 
@@ -26,9 +28,7 @@ $placements:
   $vertical: top, bottom;
   $horizontal: left, right;
   $dir: list.nth($splitedString, 1);
-  $sub: if(
-    sass(list.length($splitedString) > 1): list.nth($splitedString, 2)
-  );
+  $sub: if(list.length($splitedString) > 1, list.nth($splitedString, 2), null);
 
   // A.direction
   @if $dir != null {
@@ -95,46 +95,41 @@ $placements:
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding: 0.35rem 1rem;
-    font-size: var(--w-font-size-small);
-    line-height: var(--w-line-height-small);
-    border-radius: var(--w-radius-small);
-    background-color: var(--color-white);
-    box-shadow: var(--w-shadow);
+    padding: 0.22rem 0.55rem;
+    font-size: 11.5px;
+    line-height: 1.35;
+    border-radius: 6px;
+    background-color: var(--w-bg-elevated, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    box-shadow: var(--w-shadow-md, 0 12px 28px -8px rgba(15, 23, 42, 0.14));
+  }
+
+  &.is-glass {
+    --w-arrow-bg: var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84));
+    --w-arrow-border: var(--w-glass-border, rgba(255, 255, 255, 0.56));
+
+    .w-tooltip__content {
+      @include liquid-glass(true);
+    }
   }
 
   // colors
   @each $theme-name, $theme-value in $themes {
     &.w-tooltip__#{$theme-name} {
-      &.is-arrowed {
-        --w-tooltip-color: var(--color-#{$theme-name});
-      }
+      --w-tooltip-color: var(--color-#{$theme-name}, #{$theme-value});
+      --w-arrow-bg: var(--color-#{$theme-name}, #{$theme-value});
+      --w-arrow-border: var(--color-#{$theme-name}, #{$theme-value});
 
       .w-tooltip__content {
-        background-color: $theme-value;
-        color: #fff;
+        background-color: var(--color-#{$theme-name}, #{$theme-value});
+        border-color: transparent;
+        color: var(--w-text-inverse, #ffffff);
       }
     }
   }
 
   &.is-arrowed {
-    &:before {
-      content: '';
-      position: absolute;
-      background: 0 0;
-      border: 6px solid transparent;
-      transition: opacity 0.2s;
-      filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0.6));
-      z-index: 10001;
-    }
-
-    // placements
-    @each $p in $placements {
-      &.w-tooltip__#{$p} {
-        &:before {
-          @include arrow($p);
-        }
-      }
-    }
+    @include floating-arrow('w-tooltip__', var(--w-bg-elevated, #ffffff), 12px, 10px);
   }
 }

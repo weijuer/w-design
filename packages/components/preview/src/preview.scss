@@ -30,7 +30,7 @@
       align-items: center;
       gap: var(--w-preview-divider-gap);
       height: 1px;
-      color: #777;
+      color: var(--w-text-secondary, #64748b);
 
       &::after,
       &::before {

@@ -49,6 +49,10 @@
     "build:lite": "pnpm clean && pnpm build && pnpm build:es-browser",
     "build:all": "pnpm run clean && pnpm run build:umd && pnpm run build:es-browser && pnpm run build:es && pnpm run build:lib"
   },
+  "dependencies": {
+    "@w-design/components": "workspace:*",
+    "@w-design/utils": "workspace:*"
+  },
   "peerDependencies": {
     "vue": "^3.2.0"
   },

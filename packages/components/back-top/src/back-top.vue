@@ -4,6 +4,7 @@
       v-show="visible"
       type="button"
       class="w-back-top"
+      :class="{ 'is-glass': glass }"
       :style="{ right: `${right}px`, bottom: `${bottom}px` }"
       aria-label="Back to top"
       @click="scrollToTop"

@@ -18,9 +18,15 @@
     "./package.json": "./package.json",
     "./style.css": "./dist/index.css",
     "./dist/style.css": "./dist/index.css",
+    "./components/*": {
+      "types": "./es/components/*/index.d.ts",
+      "import": "./es/components/*/index.js",
+      "require": "./lib/components/*/index.js"
+    },
     "./es/*": "./es/*",
     "./lib/*": "./lib/*",
     "./resolver": {
+      "types": "./es/resolver.d.ts",
       "import": "./es/resolver.js",
       "require": "./lib/resolver.js"
     }
@@ -31,6 +37,9 @@
     "lib",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "style": "dist/index.css",
   "sideEffects": [
     "es/components/*/style/*",
@@ -44,15 +53,12 @@
     "clean": "rimraf 'dist/*' 'lib/*' 'es/*'",
     "build:es": "vite build -c vite.config.ts",
     "build:es-browser": "vite build -c vite.config.esm-browser.ts",
-    "build": "pnpm run clean && pnpm run build:es && pnpm run build:es-browser",
-    "build:ts": "vue-tsc && vite build",
-    "build:package": "rollup -c",
+    "build:browser": "vite build -c vite.config.esm-browser.ts",
+    "build": "pnpm run clean && pnpm run build:es && pnpm run build:browser",
     "preview": "vite preview",
     "format": "prettier --write .",
     "lint": "eslint .",
-    "typecheck": "vue-tsc --noEmit",
-    "release": "bumpp --all",
-    "version": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0"
+    "typecheck": "vue-tsc --noEmit"
   },
   "keywords": [
     "w-design-vue",

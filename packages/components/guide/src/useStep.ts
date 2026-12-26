@@ -1,6 +1,6 @@
 import { type SetupContext, ref } from 'vue'
 import type { StepEmits, StepProps } from './interface'
-export const useStep = (props: StepProps, emit: SetupContext<StepEmits>['emit']) => {
+export const useStep = (_props: StepProps, emit: SetupContext<StepEmits>['emit']) => {
   const _ref = ref<HTMLElement>()
 
   const next = (evt: MouseEvent) => {

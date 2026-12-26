@@ -1,0 +1,55 @@
+.wm-dialog {
+  width: min(320px, calc(100vw - 48px));
+  overflow: hidden;
+
+  &__header {
+    padding: 22px 20px 0;
+    text-align: center;
+    font-size: var(--w-font-size-md, 1rem);
+    font-weight: 600;
+    color: var(--w-text-color, #0f172a);
+  }
+
+  &__content {
+    padding: 16px 24px 22px;
+    text-align: center;
+    font-size: var(--w-font-size-base, 0.875rem);
+    line-height: 20px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__message {
+    margin: 0;
+  }
+
+  &__footer {
+    display: flex;
+    border-top: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &__btn {
+    flex: 1;
+    height: 48px;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+
+    &:active {
+      background: var(--wm-active-bg, #f2f3f5);
+    }
+
+    &:not(:last-child) {
+      border-right: 1px solid var(--wm-hairline-color, #ebedf0);
+    }
+  }
+
+  &__cancel {
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__confirm {
+    color: var(--color-primary, #4827ec);
+    font-weight: 600;
+  }
+}

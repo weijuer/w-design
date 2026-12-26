@@ -1,0 +1,38 @@
+.wm-switch {
+  position: relative;
+  display: inline-block;
+  box-sizing: content-box;
+  width: 2em;
+  height: 1em;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1em;
+  background: var(--w-fill-light, #f8fafc);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+
+  &.is-checked {
+    background: var(--color-primary, #4827ec);
+
+    .wm-switch__node {
+      transform: translateX(1em);
+    }
+  }
+
+  &.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &__node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    background: var(--w-bg-elevated, #ffffff);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+    transition: transform 0.25s cubic-bezier(0.3, 1.05, 0.4, 1);
+  }
+}

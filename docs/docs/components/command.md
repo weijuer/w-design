@@ -5,16 +5,9 @@
 ## 基础用法
 
 ```vue preview
-<template>
-  <div>
-    <w-button type="primary" @click="open = true">打开命令面板 (⌘K)</w-button>
-    <w-command v-model="open" :items="items" @select="onSelect" />
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref } from 'vue'
-import { WMessage } from 'w-design-vue'
+import { WMessage, WCommand } from 'w-design-vue'
 
 const open = ref(false)
 const items = [
@@ -27,6 +20,13 @@ const onSelect = (item: { title: string }) => {
   WMessage.success(`已选择：${item.title}`)
 }
 </script>
+
+<template>
+  <div>
+    <w-button type="primary" @click="open = true">打开命令面板 (⌘K)</w-button>
+    <w-command v-model="open" :items="items" @select="onSelect" />
+  </div>
+</template>
 ```
 
 ## 空结果与工作流操作

@@ -1,17 +1,35 @@
 {
-    "name": "@w-design/hooks",
-    "type": "module",
-    "version": "1.0.0",
-    "description": "W Design Hooks",
-    "main": "index.ts",
-    "module": "index.ts",
-    "unpkg": "index.js",
-    "jsdelivr": "index.js",
-    "types": "index.d.ts",
-    "peerDependencies": {
-        "vue": "catalog:"
+  "name": "@w-design/hooks",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "W Design Vue 3 Composition Hooks",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "module": "es/index.js",
+  "types": "es/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./es/index.d.ts",
+      "import": "./es/index.js",
+      "require": "./lib/index.js"
     },
-    "devDependencies": {
-        "vue": "catalog:"
-    }
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "es",
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "clean": "rimraf es lib",
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "vue": "catalog:"
+  }
 }

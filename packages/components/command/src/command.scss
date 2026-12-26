@@ -1,7 +1,7 @@
 :root,
 :host {
-  --w-command-hover-bg: rgba(72, 39, 236, 0.08);
-  --w-command-active-bg: rgba(72, 39, 236, 0.12);
+  --w-command-hover-bg: var(--w-primary-soft, rgba(72, 39, 236, 0.08));
+  --w-command-active-bg: color-mix(in oklab, var(--color-primary, #4827ec) 14%, transparent);
 }
 
 .w-command {
@@ -16,7 +16,7 @@
 
   &__search-icon {
     color: var(--w-text-secondary, #64748b);
-    font-size: 16px;
+    font-size: var(--w-font-size-md, 1rem);
     flex-shrink: 0;
   }
 
@@ -25,12 +25,12 @@
     border: none;
     outline: none;
     background: transparent;
-    color: var(--w-text-color, #111827);
-    font-size: 14px;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
     line-height: 1.5;
 
     &::placeholder {
-      color: var(--w-text-secondary, #94a3b8);
+      color: var(--w-text-secondary, #64748b);
     }
   }
 
@@ -55,8 +55,8 @@
   &__empty {
     padding: 28px 12px;
     text-align: center;
-    font-size: 13px;
-    color: var(--w-text-secondary, #94a3b8);
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
   }
 
   &__item {
@@ -95,7 +95,7 @@
 
   &__item-icon {
     color: var(--color-primary, #4827ec);
-    font-size: 16px;
+    font-size: var(--w-font-size-md, 1rem);
     flex-shrink: 0;
   }
 
@@ -104,9 +104,9 @@
   }
 
   &__item-title {
-    font-size: 13px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
     font-weight: 600;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
   }
 
   &__item-desc {
@@ -148,7 +148,7 @@
     padding: 10px 16px;
     border-top: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.08));
     font-size: 11px;
-    color: var(--w-text-secondary, #94a3b8);
+    color: var(--w-text-secondary, #64748b);
   }
 }
 

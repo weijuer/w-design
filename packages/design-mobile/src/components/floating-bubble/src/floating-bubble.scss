@@ -1,0 +1,25 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-floating-bubble {
+  position: fixed;
+  z-index: 950;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  background: var(--color-primary, #4827ec);
+  color: var(--w-text-inverse, #ffffff);
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--w-shadow-lg, 0 12px 32px rgba(15, 23, 42, 0.2));
+  cursor: pointer;
+  touch-action: none;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.is-glass {
+    @include liquid-glass(true);
+    color: var(--color-primary, #4827ec);
+  }
+}

@@ -1,0 +1,16 @@
+.wm-space {
+  display: inline-flex;
+
+  &--vertical {
+    flex-direction: column;
+  }
+
+  &.is-wrap {
+    flex-wrap: wrap;
+  }
+
+  &.is-fill {
+    display: flex;
+    width: 100%;
+  }
+}

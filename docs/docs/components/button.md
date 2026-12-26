@@ -237,6 +237,23 @@ import { WButton, WSpace } from 'w-design-vue'
 </template>
 ```
 
+## Liquid Glass 液态玻璃
+
+```vue preview
+<script setup lang="ts">
+import { WButton, WSpace } from 'w-design-vue'
+</script>
+
+<template>
+  <div style="padding: 20px; border-radius: 12px; background: linear-gradient(135deg, #4827ec, #ec4899);">
+    <w-space>
+      <w-button glass>Liquid Glass</w-button>
+      <w-button glass round>Glass Round</w-button>
+    </w-space>
+  </div>
+</template>
+```
+
 ## Props
 
 | Prop | Type | default | Description |
@@ -246,6 +263,7 @@ import { WButton, WSpace } from 'w-design-vue'
 | disabled | `boolean` | `false` | disabled disabled button |
 | loading | `boolean` | `false` | loading button |
 | icon | `boolean` | `false` | show icon |
+| glass | `boolean` | `false` | enable Liquid Glass style |
 
 ## Events
 

@@ -4,8 +4,8 @@
   gap: 6px;
 
   &__title {
-    font-size: 13px;
-    color: var(--w-text-secondary, #6b7280);
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
     line-height: 1.4;
   }
 
@@ -15,15 +15,15 @@
     gap: 4px;
     font-size: 24px;
     font-weight: 600;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
     font-variant-numeric: tabular-nums;
     line-height: 1.25;
   }
 
   &__prefix,
   &__suffix {
-    font-size: 16px;
+    font-size: var(--w-font-size-md, 1rem);
     font-weight: 500;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
   }
 }

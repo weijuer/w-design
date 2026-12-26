@@ -5,6 +5,10 @@
 ## 基础用法
 
 ```vue preview
+<script setup lang="ts">
+import { ref } from 'vue'
+import { WStatus } from 'w-design-vue'
+</script>
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
     <w-status type="success" label="实时同步中" pulse />

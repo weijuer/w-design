@@ -17,14 +17,15 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   })
 
   const tooltipClass = computed(() => {
-    const { className, type, arrowed } = props
+    const { className, type, arrowed, showArrow, glass } = props
 
     return [
       className,
       type ? 'w-tooltip__' + type : '',
       placementInner.value ? 'w-tooltip__' + placementInner.value : '',
       {
-        'is-arrowed': arrowed
+        'is-arrowed': arrowed || showArrow,
+        'is-glass': glass
       }
     ]
   })
@@ -79,13 +80,13 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   }
 
   const updateVertical = (dir: string, sub: string | undefined) => {
-    const triangleSize = 6
+    const gap = props.arrowed || props.showArrow ? 10 : 8
     const { offsetWidth: popperWidth, offsetHeight: popperHeight } = popperRef.value!
     const { top, left, width, height } = targetWrapperRef.value!.getBoundingClientRect()
 
     const targetTop = top + window.scrollY
-    const popperOffsetTop = -(popperHeight + triangleSize * 2)
-    const popperOffsetBottom = height + triangleSize * 2
+    const popperOffsetTop = -(popperHeight + gap)
+    const popperOffsetBottom = height + gap
 
     // vertical
     if (dir === 'top') {
@@ -105,13 +106,13 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   }
 
   const updateHorizontal = (dir: string, sub: string | undefined) => {
-    const triangleSize = 6
+    const gap = props.arrowed || props.showArrow ? 10 : 8
     const { offsetWidth: popperWidth, offsetHeight: popperHeight } = popperRef.value!
     const { top, left, width, height } = targetWrapperRef.value!.getBoundingClientRect()
 
     const targetLeft = left + window.scrollX
-    const popperOffsetLeft = -(popperWidth + triangleSize * 2)
-    const popperOffsetRight = width + triangleSize * 2
+    const popperOffsetLeft = -(popperWidth + gap)
+    const popperOffsetRight = width + gap
 
     // horizontal
     if (dir === 'left') {
@@ -131,6 +132,7 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   }
 
   const updateTarget = () => {
+    if (!popperRef.value || !targetWrapperRef.value) return
     const [dir, sub] = placementInner.value.split('-')
 
     if (['top', 'bottom'].includes(dir)) {
@@ -163,12 +165,7 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   }
 
   const destory = () => {
-    const popper = popperRef.value
-
-    if (popper) {
-      visible.value = false
-      document.body.removeChild(popper)
-    }
+    visible.value = false
   }
 
   const reset = () => {
@@ -199,15 +196,10 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   const initEvents = () => {
     const { trigger } = props
 
-    // 监听target事件
-    useEventListener(targetWrapperRef, trigger === 'hover' ? 'mouseenter' : trigger, handleTrigger)
     useEventListener(window, 'resize', debouncedUpdateTarget)
     useEventListener(window, 'scroll', debouncedUpdateTarget)
 
-    //
-    if (trigger === 'hover') {
-      useEventListener(targetWrapperRef, 'mouseleave', handleUnTrigger)
-    } else {
+    if (trigger !== 'hover') {
       useEventListener(document, 'click', handleDocumentClick)
     }
   }
@@ -235,6 +227,8 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     tooltipClass,
     tooltipStyle,
     visible,
+    handleTrigger,
+    handleUnTrigger,
     reset,
     onClose,
     onChange

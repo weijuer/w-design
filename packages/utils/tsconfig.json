@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.web.json",
+  "compilerOptions": {
+    "composite": false,
+    "rootDir": ".",
+    "declaration": true
+  },
+  "include": ["index.ts", "utils/**/*.ts", "mocks/**/*.ts", "resolver/**/*.ts"],
+  "exclude": ["node_modules", "es", "lib", "__tests__", "vite.config.ts"]
+}

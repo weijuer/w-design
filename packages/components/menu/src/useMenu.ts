@@ -8,14 +8,15 @@ export const useMenu = (props: MenuProps, emit: SetupContext<MenuEmits>['emit'])
   const innerExpandedKeys = ref<Numeric | Numeric[]>(props.accordion ? '' : [])
 
   const menuClass = computed(() => {
-    const { mode, theme, disabled } = props
+    const { mode, theme, disabled, glass } = props
 
     return [
       'w-menu__list',
       mode ? 'w-menu__list--' + mode : '',
       theme ? 'w-menu__list--' + theme : '',
       {
-        'is-disabled': disabled
+        'is-disabled': disabled,
+        'is-glass': glass
       }
     ]
   })

@@ -7,10 +7,10 @@ export const ModalSymbol = Symbol('Modal')
 export type ModalResult = Record<string, unknown>
 
 export class Confirm {
-  private _app?: App = undefined
+  public app?: App = undefined
 
   constructor(app?: App) {
-    this._app = app
+    this.app = app
   }
 
   public open(modalOpts: ComponentOptions, props?: any): Promise<ModalResult> {

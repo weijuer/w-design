@@ -24,10 +24,12 @@ export const buttonProps = {
   loading: Boolean,
   disabled: Boolean,
   light: Boolean,
+  iconOnly: Boolean,
   autofocus: Boolean,
   dashed: Boolean,
   round: Boolean,
-  circle: Boolean
+  circle: Boolean,
+  glass: Boolean
 }
 
 export const buttonEmits = {

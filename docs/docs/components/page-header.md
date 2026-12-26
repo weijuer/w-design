@@ -5,6 +5,10 @@
 ## 基础用法
 
 ```vue preview
+<script setup lang="ts">
+import { WChip, WButton, WPageHeader } from 'w-design-vue'
+</script>
+
 <template>
   <w-page-header
     title="实时热点雷达"

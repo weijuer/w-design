@@ -143,12 +143,15 @@ const tagChipType = (tag: HotspotItem['tag']) => {
           <span
             class="platform-pill"
             :style="{
-              background: platformMap[row.platform].bg,
-              color: platformMap[row.platform].color
+              background: platformMap[row.platform as PlatformKey].bg,
+              color: platformMap[row.platform as PlatformKey].color
             }"
           >
-            <span class="platform-dot" :style="{ background: platformMap[row.platform].color }" />
-            {{ platformMap[row.platform].shortName }}
+            <span
+              class="platform-dot"
+              :style="{ background: platformMap[row.platform as PlatformKey].color }"
+            />
+            {{ platformMap[row.platform as PlatformKey].shortName }}
           </span>
         </template>
 

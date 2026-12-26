@@ -1,0 +1,51 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-floating-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2005;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px 16px 0 0;
+  background: var(--w-bg-elevated, #ffffff);
+  box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.14);
+  transition: height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+
+  &.is-dragging {
+    transition: none;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 28px;
+    flex-shrink: 0;
+    cursor: grab;
+  }
+
+  &__bar {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--w-border-color, #e2e8f0);
+  }
+
+  &__content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-floating-panel {
+    transition: none !important;
+  }
+}

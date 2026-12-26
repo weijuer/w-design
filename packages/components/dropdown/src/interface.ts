@@ -17,6 +17,14 @@ export const dropdownProps = {
   hideOnClick: {
     type: Boolean,
     default: true
+  },
+  showArrow: {
+    type: Boolean,
+    default: false
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

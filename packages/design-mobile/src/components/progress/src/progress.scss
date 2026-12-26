@@ -1,0 +1,30 @@
+.wm-progress {
+  position: relative;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--w-fill-light, #f8fafc);
+
+  &__portion {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-primary, #4827ec);
+    transition: width 0.3s ease;
+  }
+
+  &__pivot {
+    position: absolute;
+    top: 50%;
+    min-width: 28px;
+    padding: 0 6px;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+    color: var(--w-text-inverse, #ffffff);
+    background: var(--color-primary, #4827ec);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+}

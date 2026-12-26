@@ -25,9 +25,9 @@ $chip-sizes: (
   line-height: 1.25rem;
   font-size: var(--w-font-size-small);
   border: 0;
-  border-radius: var(--w-radius-full);
-  color: var(--color-contrast-higher);
-  background-color: rgb(212, 212, 216);
+  border-radius: var(--w-radius-full, 9999px);
+  color: var(--w-text-color, #0f172a);
+  background-color: var(--w-fill-light, #f8fafc);
   appearance: none;
   box-sizing: border-box;
 
@@ -58,7 +58,11 @@ $chip-sizes: (
   // sizes
   @each $key, $value in $chip-sizes {
     &.w-chip__#{$key} {
-      height: #{1.5rem + $value};
+      height: #{1.25rem + $value};
+
+      @if $key == 'small' {
+        font-size: 11px;
+      }
 
       @if $key == 'large' {
         font-size: var(--w-font-size-medium);
@@ -74,7 +78,8 @@ $chip-sizes: (
   // themes
   @each $theme-name, $theme-value in $themes {
     &.w-chip__#{$theme-name} {
-      color: var(--color-white);
+      color: var(--color-white, #ffffff);
+      font-weight: 500;
       background-color: $theme-value;
 
       &.is-outlined {

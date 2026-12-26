@@ -3,4 +3,6 @@ import { withInstall } from '@w-design/utils'
 
 export const WAvatar = withInstall(Avatar)
 
-export default Avatar
+export default WAvatar
+
+export { avatarProps, avatarEmits, type AvatarProps, type AvatarEmits } from './src/interface'

@@ -1,0 +1,57 @@
+.wm-sidebar {
+  width: 88px;
+  background: var(--w-fill-light, #f8fafc);
+  overflow-y: auto;
+}
+
+.wm-sidebar-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 12px;
+  border: none;
+  background: transparent;
+  color: var(--w-text-secondary, #64748b);
+  font-size: var(--w-font-size-base, 0.875rem);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
+    width: 4px;
+    height: 16px;
+    border-radius: 0 4px 4px 0;
+    background: var(--color-primary, #4827ec);
+    opacity: 0;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  }
+
+  &.is-active {
+    background: var(--w-bg-color, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    font-weight: 600;
+
+    &::before {
+      transform: translateY(-50%) scaleY(1);
+      opacity: 1;
+    }
+  }
+
+  &.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-sidebar-item,
+  .wm-sidebar-item::before {
+    transition: none !important;
+  }
+}

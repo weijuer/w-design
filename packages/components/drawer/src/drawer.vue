@@ -5,8 +5,11 @@
         v-if="!destroyOnClose || modelValue"
         v-show="modelValue"
         class="w-drawer"
-        :class="[`w-drawer--${placement}`, { 'is-open': modelValue }]"
-        :style="{ zIndex }"
+        :class="[
+          `w-drawer--${placement}`,
+          { 'is-open': modelValue, 'is-glass': glass, 'is-solid': !glass }
+        ]"
+        :style="{ zIndex: dynamicZIndex }"
         role="dialog"
         aria-modal="true"
         :aria-label="title || 'Drawer'"
@@ -47,7 +50,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useZIndex } from '@w-design/hooks'
 import WButton from '../../button'
 import { drawerEmits, drawerProps } from './interface'
 
@@ -57,6 +61,8 @@ defineOptions({
 
 const props = defineProps(drawerProps)
 const emit = defineEmits(drawerEmits)
+const { nextZIndex } = useZIndex(props.zIndex)
+const dynamicZIndex = ref(props.zIndex)
 
 const normalizedSize = computed(() =>
   typeof props.size === 'number' ? `${props.size}px` : props.size
@@ -99,6 +105,7 @@ watch(
   () => props.modelValue,
   val => {
     if (val) {
+      dynamicZIndex.value = nextZIndex()
       emit('open')
     }
     if (typeof window !== 'undefined') {

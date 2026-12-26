@@ -1,0 +1,30 @@
+@mixin liquid-glass($elevated: false) {
+  $surface: if(
+    $elevated,
+    var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84)),
+    var(--w-glass-bg, rgba(255, 255, 255, 0.72))
+  );
+  border: 1px solid transparent;
+  background:
+    linear-gradient($surface, $surface) padding-box,
+    var(
+      --w-glass-rim,
+      linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22))
+    )
+      border-box;
+  backdrop-filter: var(--w-glass-blur, blur(20px) saturate(190%));
+  -webkit-backdrop-filter: var(--w-glass-blur, blur(20px) saturate(190%));
+  box-shadow: var(--w-glass-shadow, 0 14px 36px -8px rgba(15, 23, 42, 0.14));
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background: var(--w-bg-elevated, #ffffff);
+    border-color: var(--w-border-color, #e2e8f0);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: var(--w-bg-elevated, #ffffff);
+    border-color: var(--w-border-color, #e2e8f0);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

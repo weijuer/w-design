@@ -1,0 +1,41 @@
+.wm-divider {
+  display: flex;
+  align-items: center;
+  margin: 16px 0;
+  color: var(--w-text-secondary, #64748b);
+  font-size: var(--w-font-size-sm, 0.8125rem);
+  border-color: var(--wm-hairline-color, #ebedf0);
+  border-style: solid;
+  border-width: 0;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-style: inherit;
+    border-color: inherit;
+    border-width: 1px 0 0;
+  }
+
+  &.is-dashed {
+    border-style: dashed;
+  }
+
+  &.is-hairline::before,
+  &.is-hairline::after {
+    transform: scaleY(0.5);
+  }
+
+  &.has-content::before {
+    margin-right: 12px;
+  }
+  &.has-content::after {
+    margin-left: 12px;
+  }
+  &--left::before {
+    max-width: 10%;
+  }
+  &--right::after {
+    max-width: 10%;
+  }
+}

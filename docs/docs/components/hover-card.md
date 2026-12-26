@@ -5,6 +5,9 @@
 ## 基础用法
 
 ```vue preview
+<script setup lang="ts">
+import { WHoverCard, WUser, WChip } from 'w-design-vue'
+</script>
 <template>
   <div style="padding: 24px 0; display: flex; justify-content: center;">
     <w-hover-card width="300px">

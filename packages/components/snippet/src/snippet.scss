@@ -5,23 +5,23 @@
   gap: 12px;
   padding: 6px 12px;
   border-radius: var(--w-radius-small, 8px);
-  font-size: 13px;
+  font-size: var(--w-font-size-sm, 0.8125rem);
   line-height: 1.5;
   border: 1px solid transparent;
 
   &--default.w-snippet--flat {
-    background: var(--w-fill-light, #f4f4f5);
-    color: var(--w-text-color, #1f2937);
+    background: var(--w-fill-light, #f8fafc);
+    color: var(--w-text-color, #0f172a);
   }
 
   &--default.w-snippet--bordered {
     background: transparent;
-    border-color: var(--w-border-color, #d1d5db);
-    color: var(--w-text-color, #1f2937);
+    border-color: var(--w-border-color, #e2e8f0);
+    color: var(--w-text-color, #0f172a);
   }
 
   &--primary.w-snippet--flat {
-    background: color-mix(in srgb, var(--color-primary, #4827ec) 12%, transparent);
+    background: var(--w-primary-soft, color-mix(in oklab, var(--color-primary, #4827ec) 12%, transparent));
     color: var(--color-primary, #4827ec);
   }
 
@@ -32,21 +32,21 @@
 
   &--primary.w-snippet--solid {
     background: var(--color-primary, #4827ec);
-    color: #ffffff;
+    color: var(--w-text-inverse, #ffffff);
   }
 
   &--success.w-snippet--flat {
-    background: color-mix(in srgb, var(--color-success, #52c41a) 14%, transparent);
+    background: var(--w-success-soft, color-mix(in oklab, var(--color-success, #52c41a) 14%, transparent));
     color: var(--color-success, #52c41a);
   }
 
   &--warning.w-snippet--flat {
-    background: color-mix(in srgb, var(--color-warning, #faad14) 14%, transparent);
+    background: var(--w-warning-soft, color-mix(in oklab, var(--color-warning, #faad14) 14%, transparent));
     color: var(--color-warning, #faad14);
   }
 
   &--danger.w-snippet--flat {
-    background: color-mix(in srgb, var(--color-danger, #ff4d4f) 14%, transparent);
+    background: var(--w-danger-soft, color-mix(in oklab, var(--color-danger, #ff4d4f) 14%, transparent));
     color: var(--color-danger, #ff4d4f);
   }
 
@@ -84,7 +84,7 @@
 
     &:hover {
       opacity: 1;
-      background: color-mix(in srgb, currentColor 10%, transparent);
+      background: color-mix(in oklab, currentColor 10%, transparent);
     }
 
     &:focus-visible {

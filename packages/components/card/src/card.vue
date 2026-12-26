@@ -1,5 +1,5 @@
 <template>
-  <div class="w-card" :class="cardClass">
+  <div class="w-card" :class="cardClass" @click="emit('click', $event)">
     <header v-if="$slots.title || title" class="w-card__header">
       <h3 class="w-card__title" v-if="$slots.title || title">
         <slot name="title">{{ title }}</slot>
@@ -42,7 +42,7 @@ const props = defineProps(previewProps)
 const emit = defineEmits(previewEmits)
 
 const cardClass = computed(() => {
-  const { type, size, bordered, loading, hoverable } = props
+  const { type, size, bordered, loading, hoverable, glass } = props
 
   return [
     type ? 'w-card__' + type : '',
@@ -50,7 +50,8 @@ const cardClass = computed(() => {
     {
       'is-loading': loading,
       'is-hoverable': hoverable,
-      'is-bordered': bordered
+      'is-bordered': bordered,
+      'is-glass': glass
     }
   ]
 })

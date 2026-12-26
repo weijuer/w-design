@@ -20,7 +20,7 @@
 
 <script>
 export default {
-  name: 'UploadDragger'
+  name: 'WUploaderDragger'
 }
 </script>
 

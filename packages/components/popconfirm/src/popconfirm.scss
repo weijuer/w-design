@@ -11,20 +11,20 @@
   }
 
   &__icon {
-    color: var(--w-warning-color, #f59e0b);
+    color: var(--color-warning, #faad14);
     flex-shrink: 0;
     margin-top: 2px;
   }
 
   &__title {
     font-weight: 500;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
   }
 
   &__description {
     margin-top: 4px;
-    font-size: 12px;
-    color: var(--w-text-secondary, #6b7280);
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
   }
 
   &__actions {

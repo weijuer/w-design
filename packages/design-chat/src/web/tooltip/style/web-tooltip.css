@@ -18,9 +18,9 @@
     background-color: light-dark(#000, #0e1217);
     color: light-dark(#fff, #fff);
 
-    position: absolute;
+    position: fixed;
     inset: auto;
-    z-index: 0;
+    z-index: 1000;
     position-anchor: var(--web-anchor);
     position-try:
         flip-block,

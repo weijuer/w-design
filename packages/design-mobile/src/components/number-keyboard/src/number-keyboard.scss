@@ -1,0 +1,69 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-number-keyboard {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2100;
+  padding: 6px;
+  background: var(--w-fill-light, #f8fafc);
+  border-top: 1px solid var(--wm-hairline-color, #ebedf0);
+  user-select: none;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+
+  &.is-safe-bottom {
+    padding-bottom: calc(6px + var(--wm-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 10px 8px;
+  }
+
+  &__title {
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: var(--color-primary, #4827ec);
+    font-size: var(--w-font-size-base, 0.875rem);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  &__key {
+    height: 46px;
+    border: none;
+    border-radius: 8px;
+    background: var(--w-bg-elevated, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    font-size: 20px;
+    font-weight: 500;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+
+    &.is-gray {
+      background: color-mix(in oklab, var(--w-fill-light, #f8fafc) 85%, #cbd5e1);
+      font-size: var(--w-font-size-md, 1rem);
+    }
+
+    &:active {
+      opacity: 0.75;
+    }
+  }
+}

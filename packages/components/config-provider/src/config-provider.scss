@@ -1,0 +1,19 @@
+.w-config-provider {
+  color: var(--w-text-color, #0f172a);
+  color-scheme: light;
+
+  &.dark,
+  &[data-theme='dark'] {
+    color-scheme: dark;
+    --w-bg-color: #111217;
+    --w-bg-elevated: #1c1e26;
+    --w-text-color: #f8fafc;
+    --w-text-secondary: #94a3b8;
+    --w-border-color: rgba(255, 255, 255, 0.12);
+    --w-fill-light: rgba(255, 255, 255, 0.06);
+    --w-hover-bg: rgba(255, 255, 255, 0.08);
+    --w-glass-bg: rgba(22, 24, 32, 0.72);
+    --w-glass-bg-elevated: rgba(28, 31, 42, 0.84);
+    --w-glass-border: rgba(255, 255, 255, 0.14);
+  }
+}

@@ -149,7 +149,7 @@ const handleBindSubmit = () => {
             <div class="account-preview">
               <div class="account-preview__title">{{ row.accountName }}</div>
               <div class="account-preview__meta">
-                {{ platformMap[row.platform].name }} · {{ row.niche }}
+                {{ platformMap[row.platform as PlatformKey].name }} · {{ row.niche }}
               </div>
               <div class="account-preview__stats">
                 <span>粉丝 {{ row.followers.toLocaleString() }}</span>
@@ -163,11 +163,11 @@ const handleBindSubmit = () => {
           <span
             class="platform-pill"
             :style="{
-              background: platformMap[row.platform].bg,
-              color: platformMap[row.platform].color
+              background: platformMap[row.platform as PlatformKey].bg,
+              color: platformMap[row.platform as PlatformKey].color
             }"
           >
-            {{ platformMap[row.platform].name }}
+            {{ platformMap[row.platform as PlatformKey].name }}
           </span>
         </template>
 
@@ -188,8 +188,8 @@ const handleBindSubmit = () => {
 
         <template #auth="{ row }">
           <WStatus
-            :type="authMeta[row.authStatus].type"
-            :label="authMeta[row.authStatus].label"
+            :type="authMeta[row.authStatus as MediaAccount['authStatus']].type"
+            :label="authMeta[row.authStatus as MediaAccount['authStatus']].label"
             :pulse="row.authStatus === 'authorized'"
           />
         </template>

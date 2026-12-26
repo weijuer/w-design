@@ -1,52 +1,85 @@
-# 当前执行文件名称
-name: Deploy docs action
+name: Deploy Docs & Examples
 
-# 触发时机
 on:
   push:
     branches:
       - main
     paths:
       - 'docs/**'
+      - 'packages/**'
+      - 'examples/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-and-deploy:
-    # 运行在ubuntu-latest环境的虚拟机中
     runs-on: ubuntu-latest
 
     steps:
-      # Checkout
-      - name: Checkout 🛎️
-        uses: actions/checkout@v6
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      # Install pnpm
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          cache: true
+          node-version: 20
+          cache: pnpm
 
-      # Setup node
-      - name: Setup node
-        uses: actions/setup-node@v6
-        with:
-          node-version: lts/*
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      # 构建和部署
-      - name: Install deps
-        run: pnpm i --frozen-lockfile
-      - name: Check pnpm-lock.yaml
-        run: git diff --exit-code pnpm-lock.yaml
-      - name: Build w-design-vue
-        run: pnpm build
-      - name: Build docs
+      - name: Build @w-design/icons, w-design-vue, and w-design-mobile
+        run: |
+          pnpm -F @w-design/icons build
+          pnpm -F w-design-vue build
+          pnpm -F w-design-mobile build
+
+      - name: Sync library bundles to docs public lib
+        run: |
+          mkdir -p docs/.vitepress/public/lib/mobile
+          cp -r packages/design-vue/dist/* docs/.vitepress/public/lib/
+          cp -r packages/design-mobile/dist/* docs/.vitepress/public/lib/mobile/
+
+      - name: Build examples/mobile & sync docs iframe simulator
+        run: |
+          pnpm -C examples/mobile build
+          mkdir -p docs/docs/public/mobile-preview
+          cp -r examples/mobile/dist/* docs/docs/public/mobile-preview/
+
+      - name: Build VitePress docs
+        env:
+          VITEPRESS_BASE: /${{ github.event.repository.name }}/
         run: pnpm docs:build
-      # 发布
-      - name: Deploy 🚀
+
+      - name: Build examples/admin
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/admin/
+        run: pnpm -C examples/admin build
+
+      - name: Build examples/web
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/web/
+        run: pnpm -C examples/web build
+
+      - name: Assemble GitHub Pages bundle
+        run: |
+          rm -rf .gh-pages-dist
+          mkdir -p .gh-pages-dist/admin .gh-pages-dist/web .gh-pages-dist/mobile
+          cp -r docs/.vitepress/dist/* .gh-pages-dist/
+          cp -r examples/admin/dist/* .gh-pages-dist/admin/
+          cp -r examples/web/dist/* .gh-pages-dist/web/
+          cp -r examples/mobile/dist/* .gh-pages-dist/mobile/
+          touch .gh-pages-dist/.nojekyll
+
+      - name: Deploy to gh-pages
         uses: JamesIves/github-pages-deploy-action@v4
-        # 环境变量
         with:
-          # 发布到指定分支
           branch: gh-pages
-          # 构建成果所在目录,默认位置都是在根目录
-          folder: .vitepress/dist
+          folder: .gh-pages-dist
           clean: true

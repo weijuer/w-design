@@ -1,7 +1,7 @@
 import { type SetupContext, ref } from 'vue'
 import type { PreviewEmits, PreviewProps } from './interface'
 
-export const usePreview = (props: PreviewProps, emit: SetupContext<PreviewEmits>['emit']) => {
+export const usePreview = (_props: PreviewProps, emit: SetupContext<PreviewEmits>['emit']) => {
   const _ref = ref<HTMLElement>()
   const expanded = ref(false)
 

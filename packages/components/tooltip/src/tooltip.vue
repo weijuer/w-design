@@ -1,11 +1,17 @@
 <template>
-  <span ref="targetWrapperRef" class="w-tooltip__target-wrapper">
+  <span
+    ref="targetWrapperRef"
+    class="w-tooltip__target-wrapper"
+    @mouseenter="trigger === 'hover' ? handleTrigger() : undefined"
+    @mouseleave="trigger === 'hover' ? handleUnTrigger() : undefined"
+    @click="trigger === 'click' ? handleTrigger() : undefined"
+  >
     <slot ref="targetRef"></slot>
   </span>
   <teleport to="body">
     <transition name="fade-out">
       <div
-        v-show="visible"
+        v-if="visible"
         class="w-tooltip"
         ref="popperRef"
         :class="tooltipClass"
@@ -37,7 +43,15 @@ import { useTooltip } from './useTooltip'
 const props = defineProps(tooltipProps)
 const emit = defineEmits(tooltipEmits)
 
-const { targetWrapperRef, popperRef, tooltipClass, tooltipStyle, visible } = useTooltip(props, emit)
+const {
+  targetWrapperRef,
+  popperRef,
+  tooltipClass,
+  tooltipStyle,
+  visible,
+  handleTrigger,
+  handleUnTrigger
+} = useTooltip(props, emit)
 </script>
 
 <style src="./tooltip.scss" lang="scss" />

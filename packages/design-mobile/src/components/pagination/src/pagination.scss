@@ -1,0 +1,30 @@
+.wm-pagination {
+  display: flex;
+  align-items: center;
+  background: var(--w-bg-color, #ffffff);
+  border-top: 1px solid var(--wm-hairline-color, #ebedf0);
+  border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+
+  &__btn {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: var(--color-primary, #4827ec);
+    font-size: var(--w-font-size-base, 0.875rem);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.45;
+      color: var(--w-text-secondary, #64748b);
+      cursor: not-allowed;
+    }
+  }
+
+  &__desc {
+    flex: 1;
+    text-align: center;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+}

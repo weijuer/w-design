@@ -1,0 +1,60 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--w-bg-color, #ffffff);
+
+  &.is-glass {
+    @include liquid-glass();
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    background: var(--w-fill-light, #f8fafc);
+    border-radius: 6px;
+
+    &.is-round {
+      border-radius: 999px;
+    }
+  }
+
+  &__icon,
+  &__clear {
+    color: var(--w-text-secondary, #64748b);
+    font-size: var(--w-font-size-base, 0.875rem);
+  }
+
+  &__clear {
+    border: none;
+    background: transparent;
+    padding: 2px;
+    cursor: pointer;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+  }
+
+  &__action {
+    border: none;
+    background: transparent;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+    padding: 0 4px;
+    cursor: pointer;
+  }
+}

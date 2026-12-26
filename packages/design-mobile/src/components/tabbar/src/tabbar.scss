@@ -1,0 +1,71 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-tabbar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--wm-tabbar-height, 50px);
+  background: var(--w-bg-color, #ffffff);
+
+  &.is-glass {
+    @include liquid-glass();
+  }
+
+  &.is-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  &.is-safe-bottom {
+    padding-bottom: var(--wm-safe-bottom, env(safe-area-inset-bottom, 0px));
+    height: calc(var(--wm-tabbar-height, 50px) + var(--wm-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  }
+
+  &.has-border {
+    border-top: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &__placeholder {
+    height: var(--wm-tabbar-height, 50px);
+  }
+}
+
+.wm-tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: var(--w-text-secondary, #64748b);
+  font-size: 11px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+
+  &.is-active {
+    color: var(--color-primary, #4827ec);
+    font-weight: 600;
+
+    .wm-tabbar-item__icon {
+      transform: scale(1.12);
+    }
+  }
+
+  &__icon {
+    font-size: 20px;
+    transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-tabbar-item,
+  .wm-tabbar-item__icon {
+    transition: none !important;
+  }
+}

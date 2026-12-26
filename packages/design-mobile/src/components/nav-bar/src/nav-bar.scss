@@ -1,0 +1,63 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-nav-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--wm-navbar-height, 46px);
+  padding: 0 12px;
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  user-select: none;
+
+  &.is-glass {
+    @include liquid-glass();
+  }
+
+  &.is-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  &.is-safe-top {
+    padding-top: var(--wm-safe-top, env(safe-area-inset-top, 0px));
+    height: calc(var(--wm-navbar-height, 46px) + var(--wm-safe-top, env(safe-area-inset-top, 0px)));
+  }
+
+  &.has-border {
+    border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &__placeholder {
+    height: var(--wm-navbar-height, 46px);
+  }
+
+  &__left,
+  &__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 60px;
+    height: 100%;
+    font-size: var(--w-font-size-base, 0.875rem);
+    color: var(--color-primary, #4827ec);
+    cursor: pointer;
+  }
+
+  &__right {
+    justify-content: flex-end;
+  }
+
+  &__title {
+    flex: 1;
+    text-align: center;
+    font-size: var(--w-font-size-md, 1rem);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

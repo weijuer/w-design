@@ -109,7 +109,7 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
         </p>
         <div class="hero-banner__actions">
           <WButton type="primary" @click="router.push('/hotspots')">探索今日实时热点</WButton>
-          <WButton @click="router.push('/viral-breakdown')">查看爆款拆解模板</WButton>
+          <WButton glass @click="router.push('/viral-breakdown')">查看爆款拆解模板</WButton>
         </div>
       </div>
       <div class="hero-banner__countdown">
@@ -134,7 +134,7 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
     </WAlert>
 
     <div class="media-kpi-grid">
-      <WCard>
+      <WCard glass hoverable>
         <div class="kpi-top">
           <span class="kpi-badge kpi-badge--primary">矩阵总粉丝</span>
           <WChip type="success" size="small" flat>+12.4%</WChip>
@@ -148,7 +148,7 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
         />
       </WCard>
 
-      <WCard>
+      <WCard glass hoverable>
         <div class="kpi-top">
           <span class="kpi-badge kpi-badge--success">日均全网曝光</span>
           <WChip type="success" size="small" flat>+18.7%</WChip>
@@ -162,7 +162,7 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
         />
       </WCard>
 
-      <WCard>
+      <WCard glass hoverable>
         <div class="kpi-top">
           <span class="kpi-badge kpi-badge--warning">爆款率（近30日）</span>
           <WChip type="primary" size="small" flat>行业前 5%</WChip>
@@ -171,7 +171,7 @@ const getPlatformType = (key: PlatformKey) => platformMap[key]?.chipType || 'inf
         <WSparkline :data="[18, 22, 20, 24, 27, 25, 29]" type="bar" color="warning" :height="36" />
       </WCard>
 
-      <WCard>
+      <WCard glass hoverable>
         <div class="kpi-top">
           <span class="kpi-badge kpi-badge--danger">本月内容变现</span>
           <WChip type="success" size="small" flat>+24.1%</WChip>

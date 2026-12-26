@@ -9,6 +9,7 @@ export interface MessageOptions {
   duration?: number
   closable?: boolean
   offset?: number
+  glass?: boolean
   onClose?: () => void
 }
 
@@ -43,6 +44,10 @@ export const messageProps = {
   offset: {
     type: Number,
     default: 20
+  },
+  glass: {
+    type: Boolean,
+    default: false
   },
   onClose: {
     type: Function as PropType<() => void>,

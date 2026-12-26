@@ -1,0 +1,44 @@
+.wm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  font-size: var(--w-font-size-xs, 0.75rem);
+  line-height: 16px;
+  border-radius: var(--w-radius-tiny, 4px);
+  background: var(--w-fill-light, #f8fafc);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid transparent;
+
+  &--large {
+    padding: 3px 8px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+  }
+
+  &--primary { background: var(--color-primary, #4827ec); color: #fff; }
+  &--success { background: var(--color-success, #52c41a); color: #fff; }
+  &--warning { background: var(--color-warning, #faad14); color: #fff; }
+  &--danger { background: var(--color-danger, #ff4d4f); color: #fff; }
+
+  &.is-plain {
+    background: transparent;
+    border-color: currentColor;
+    &.wm-tag--primary { color: var(--color-primary, #4827ec); }
+    &.wm-tag--success { color: var(--color-success, #52c41a); }
+    &.wm-tag--warning { color: var(--color-warning, #faad14); }
+    &.wm-tag--danger { color: var(--color-danger, #ff4d4f); }
+  }
+
+  &.is-round { border-radius: var(--w-radius-full, 9999px); }
+  &.is-mark { border-radius: 0 999px 999px 0; }
+
+  &__close {
+    border: none;
+    background: transparent;
+    color: inherit;
+    padding: 0 2px;
+    cursor: pointer;
+    font-size: var(--w-font-size-base, 0.875rem);
+    line-height: 1;
+  }
+}

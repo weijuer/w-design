@@ -7,18 +7,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--w-font-size-sm, 0.8125rem);
   line-height: 1.4;
   color: var(--w-text-color, var(--color-contrast-higher, #111827));
 
   &--small {
     --w-status-size: 6px;
-    font-size: 12px;
+    font-size: var(--w-font-size-xs, 0.75rem);
   }
 
   &--large {
     --w-status-size: 10px;
-    font-size: 14px;
+    font-size: var(--w-font-size-base, 0.875rem);
   }
 
   &--default {

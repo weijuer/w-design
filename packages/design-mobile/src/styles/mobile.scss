@@ -1,0 +1,16 @@
+@use '../../../components/_common/root';
+@use '../../../components/_common/glass' as *;
+@use '../../../components/_common/mixin' as *;
+
+:root,
+:host {
+  --wm-safe-top: env(safe-area-inset-top, 0px);
+  --wm-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --wm-touch-min: 44px;
+  --wm-navbar-height: 46px;
+  --wm-tabbar-height: 50px;
+  --wm-cell-padding-v: 12px;
+  --wm-cell-padding-h: 16px;
+  --wm-hairline-color: var(--w-border-color, #ebedf0);
+  --wm-active-bg: var(--w-hover-bg, #f2f3f5);
+}

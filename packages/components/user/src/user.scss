@@ -10,7 +10,7 @@
     transition: background-color 0.15s ease;
 
     &:hover {
-      background: var(--w-fill-light, #f3f4f6);
+      background: var(--w-fill-light, #f8fafc);
     }
 
     &:focus-visible {
@@ -26,15 +26,15 @@
   }
 
   &__name {
-    font-size: 14px;
+    font-size: var(--w-font-size-base, 0.875rem);
     font-weight: 600;
     line-height: 1.3;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
   }
 
   &__description {
-    font-size: 12px;
+    font-size: var(--w-font-size-xs, 0.75rem);
     line-height: 1.4;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
   }
 }

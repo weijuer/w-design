@@ -1,38 +1,83 @@
+// ============================================================================
+// W.Design Vue — 3-Tier Design Token & Theme System
+// Supports Light / Dark / System Auto / Shadow DOM (:host) / Forced Colors
+// ============================================================================
+
 :root,
 :host {
-  --w-grid-column-gap: 15px;
-  --w-grid-row-gap: 15px;
-  --w-grid-gap: 15px;
+  color-scheme: light;
 
-  --border-radius: 4px;
-
-  // themes
-  // --color-default: #d4d4d8;
+  // 1. Primitive & Brand Palette Tokens
   --color-default: #b4b4b4;
   --color-primary: #4827ec;
   --color-success: #52c41a;
   --color-warning: #faad14;
   --color-danger: #ff4d4f;
   --color-info: #1890ff;
+  --focus: #4827ec;
 
-  // color
-  --color-white: white;
-  --color-bg-lighter: hsl(0, 0%, 100%);
-  --color-bg-light: hsl(0, 0%, 100%);
-  --color-bg: hsl(0, 0%, 100%);
-  --color-bg-dark: hsl(240, 4%, 95%);
-  --color-bg-darker: hsl(240, 4%, 90%);
+  // 2. Semantic Dynamic Tints (color-mix in oklab per Modern Web Guidance)
+  --w-primary-soft: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  --w-primary-hover: color-mix(in oklab, var(--color-primary) 88%, white);
+  --w-primary-active: color-mix(in oklab, var(--color-primary) 86%, black);
+  --w-success-soft: color-mix(in oklab, var(--color-success) 14%, transparent);
+  --w-warning-soft: color-mix(in oklab, var(--color-warning) 14%, transparent);
+  --w-danger-soft: color-mix(in oklab, var(--color-danger) 14%, transparent);
+  --w-info-soft: color-mix(in oklab, var(--color-info) 14%, transparent);
 
-  --color-contrast-lower: hsl(240, 4%, 85%);
-  --color-contrast-low: hsl(240, 4%, 65%);
-  --color-contrast-medium: hsl(225, 4%, 47%);
-  --color-contrast-high: hsl(230, 7%, 23%);
-  --color-contrast-higher: hsl(230, 13%, 9%);
+  // 3. Surface, Text & Border Tokens (Light)
+  --color-white: #ffffff;
+  --color-bg-lighter: #ffffff;
+  --color-bg-light: #ffffff;
+  --color-bg: #ffffff;
+  --color-bg-dark: #f4f4f6;
+  --color-bg-darker: #e4e4e7;
 
-  --w-border-color-default: #eee;
+  --color-contrast-lower: #e4e4e7;
+  --color-contrast-low: #a1a1aa;
+  --color-contrast-medium: #64748b;
+  --color-contrast-high: #334155;
+  --color-contrast-higher: #0f172a;
 
-  // appearance
+  --w-bg-color: #ffffff;
+  --w-bg-elevated: #ffffff;
+  --w-text-color: #0f172a;
+  --w-text-secondary: #64748b;
+  --w-text-inverse: #ffffff;
+  --w-border-color: #e2e8f0;
+  --w-border-color-default: #e2e8f0;
+  --w-border-color-hover: #cbd5e1;
+  --w-border-width: 1px;
+  --w-fill-light: #f8fafc;
+  --w-hover-bg: #f1f5f9;
+  --w-active-bg: #e2e8f0;
+  --w-selected-bg: var(--w-primary-soft);
+  --w-selected-color: var(--color-primary);
+  --w-skeleton-bg: #e2e8f0;
   --w-disabled-opacity: 0.5;
+
+  // 4. Liquid Glass Tokens (Light)
+  --w-glass-bg: rgba(255, 255, 255, 0.72);
+  --w-glass-bg-elevated: rgba(255, 255, 255, 0.84);
+  --w-glass-border: rgba(255, 255, 255, 0.62);
+  --w-glass-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.24) 45%,
+    rgba(15, 23, 42, 0.06) 75%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.86),
+    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.04);
+  --w-glass-blur: blur(20px) saturate(190%);
+  --w-glass-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.14),
+    0 4px 12px -2px rgba(15, 23, 42, 0.06), var(--w-glass-highlight);
+
+  // 5. Spacing, Layout & Radius
+  --w-grid-column-gap: 15px;
+  --w-grid-row-gap: 15px;
+  --w-grid-gap: 15px;
+  --border-radius: 4px;
 
   --space-4xs: clamp(0.125rem, calc(0.125rem + 0vw), 0.125rem);
   --space-3xs: clamp(0.25rem, calc(0.25rem + 0vw), 0.25rem);
@@ -46,44 +91,50 @@
   --space-3xl: clamp(9.25rem, calc(4.75rem + 9.375vw), 12.25rem);
   --space-4xl: clamp(15rem, calc(7.5rem + 15.625vw), 20rem);
 
-  // box-shadow
-  --w-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.02), 0px 2px 10px 0px rgba(0, 0, 0, 0.06),
-    0px 0px 1px 0px rgba(0, 0, 0, 0.3);
-
-  // radius
   --w-radius-tiny: 4px;
   --w-radius-small: 8px;
   --w-radius-medium: 12px;
   --w-radius-large: 14px;
   --w-radius-full: 9999px;
 
-  // font-size
+  // 6. Typography
+  --w-font-size-xs: 0.75rem;
+  --w-font-size-sm: 0.8125rem;
+  --w-font-size-base: 0.875rem;
+  --w-font-size-md: 1rem;
+  --w-font-size-lg: 1.125rem;
   --w-font-size-tiny: 0.75rem;
   --w-font-size-small: 0.875rem;
   --w-font-size-medium: 1rem;
   --w-font-size-large: 1.125rem;
-
-  --w-index-header: 3;
-  --w-index-popover: 5;
-  --w-index-fixed-element: 10;
-  --w-index-overlay: 15;
-
-  // line-height
   --w-line-height-tiny: 1rem;
   --w-line-height-small: 1.25rem;
   --w-line-height-medium: 1.5rem;
   --w-line-height-large: 1.75rem;
 
-  // semantic surface & text tokens (light)
-  --w-bg-color: #ffffff;
-  --w-text-color: #1f2937;
-  --w-text-secondary: #6b7280;
-  --w-border-color: #e5e7eb;
-  --w-fill-light: #f9fafb;
-  --w-hover-bg: #f3f4f6;
-  --w-skeleton-bg: #e5e7eb;
+  // 7. Elevation, Focus & Motion
+  --w-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --w-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
+  --w-shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.12);
+  --w-shadow-lg: 0 20px 44px -10px rgba(15, 23, 42, 0.2);
+  --w-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.02), 0px 2px 10px 0px rgba(0, 0, 0, 0.06),
+    0px 0px 1px 0px rgba(0, 0, 0, 0.3);
+
+  --w-focus-ring: 0 0 0 2px var(--w-bg-color), 0 0 0 4px var(--focus);
+  --w-duration-fast: 150ms;
+  --w-duration-base: 220ms;
+  --w-duration-slow: 320ms;
+  --w-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --w-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  // 8. Z-Index Scale
+  --w-index-header: 3;
+  --w-index-popover: 5;
+  --w-index-fixed-element: 10;
+  --w-index-overlay: 15;
 }
 
+// Explicit Dark Theme (Class / Attribute / Shadow DOM Host)
 :root.dark,
 :root[data-theme='dark'],
 :host-context(.dark),
@@ -98,24 +149,55 @@
   --color-info: #40a9ff;
   --focus: #7c65ff;
 
-  --color-bg: #16161a;
-  --color-bg-light: #1e1e24;
-  --color-bg-lighter: #25252d;
-  --color-bg-dark: #1f1f27;
-  --color-bg-darker: #2a2a35;
+  --color-bg: #111217;
+  --color-bg-light: #181920;
+  --color-bg-lighter: #20212b;
+  --color-bg-dark: #181920;
+  --color-bg-darker: #27272a;
 
-  --color-contrast-lower: #2e2e38;
-  --color-contrast-low: #9ca3af;
-  --color-contrast-medium: #d1d5db;
-  --color-contrast-high: #e5e7eb;
-  --color-contrast-higher: #f9fafb;
+  --color-contrast-lower: #27272a;
+  --color-contrast-low: #94a3b8;
+  --color-contrast-medium: #cbd5e1;
+  --color-contrast-high: #e2e8f0;
+  --color-contrast-higher: #f8fafc;
 
-  --w-border-color-default: #2e2e38;
-  --w-bg-color: #16161a;
-  --w-text-color: #f3f4f6;
-  --w-text-secondary: #9ca3af;
-  --w-border-color: #2e2e38;
-  --w-fill-light: #1f1f27;
-  --w-hover-bg: #2a2a35;
-  --w-skeleton-bg: #2a2a35;
+  --w-bg-color: #111217;
+  --w-bg-elevated: #181920;
+  --w-text-color: #f4f4f5;
+  --w-text-secondary: #94a3b8;
+  --w-text-inverse: #ffffff;
+  --w-border-color: rgba(255, 255, 255, 0.1);
+  --w-border-color-default: rgba(255, 255, 255, 0.1);
+  --w-border-color-hover: rgba(255, 255, 255, 0.22);
+  --w-fill-light: #181920;
+  --w-hover-bg: #27272a;
+  --w-active-bg: #32323a;
+  --w-selected-bg: var(--w-primary-soft);
+  --w-selected-color: var(--color-primary);
+  --w-skeleton-bg: #27272a;
+
+  --w-glass-bg: rgba(17, 18, 23, 0.68);
+  --w-glass-bg-elevated: rgba(24, 25, 32, 0.82);
+  --w-glass-border: rgba(255, 255, 255, 0.14);
+  --w-glass-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(0, 0, 0, 0.2) 75%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
+  --w-glass-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5), var(--w-glass-highlight);
+}
+
+// Forced Colors Mode (Windows High Contrast)
+@media (forced-colors: active) {
+  :root,
+  :host {
+    --w-bg-color: Canvas;
+    --w-text-color: CanvasText;
+    --w-border-color: ButtonBorder;
+    --focus: Highlight;
+  }
 }

@@ -4,7 +4,7 @@
       v-show="visible"
       :id="id"
       class="w-message"
-      :class="[`w-message--${type}`]"
+      :class="[`w-message--${type}`, { 'is-glass': glass }]"
       :style="{ top: `${offset}px` }"
       role="status"
       aria-live="polite"

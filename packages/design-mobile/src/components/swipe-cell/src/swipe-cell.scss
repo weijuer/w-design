@@ -1,0 +1,18 @@
+.wm-swipe-cell {
+  position: relative;
+  overflow: hidden;
+
+  &__wrapper {
+    position: relative;
+    transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1);
+  }
+
+  &__right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    transform: translateX(100%);
+    display: flex;
+  }
+}

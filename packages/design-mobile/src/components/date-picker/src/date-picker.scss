@@ -1,0 +1,60 @@
+.wm-date-picker {
+  background: var(--w-bg-color, #ffffff);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &__title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--w-text-color, #0f172a);
+  }
+
+  &__btn {
+    border: none;
+    background: transparent;
+    color: var(--w-text-secondary, #64748b);
+    font-size: var(--w-font-size-base, 0.875rem);
+    cursor: pointer;
+
+    &.is-confirm {
+      color: var(--color-primary, #4827ec);
+      font-weight: 600;
+    }
+  }
+
+  &__columns {
+    display: flex;
+    height: 200px;
+  }
+
+  &__column {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+  }
+
+  &__option {
+    display: block;
+    width: 100%;
+    padding: 9px 8px;
+    border: none;
+    background: transparent;
+    color: var(--w-text-secondary, #64748b);
+    font-size: var(--w-font-size-base, 0.875rem);
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease;
+
+    &.is-active {
+      color: var(--color-primary, #4827ec);
+      background: var(--w-primary-soft, rgba(72, 39, 236, 0.08));
+      font-weight: 600;
+    }
+  }
+}

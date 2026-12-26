@@ -3,25 +3,26 @@
 @use 'sass:meta';
 @use '../../_common/var' as *;
 @use '../../_common/animate' as *;
+@use '../../_common/glass' as *;
 
 :root,
 :host {
-  --w-button-size: 14px;
-  --w-button-border-radius: 6px;
-  --w-button-icon-size: 34px;
-  --w-button-height: 34px;
-  --w-button-font-size: 1em;
-  --w-button-padding-v: 0.5em;
-  --w-button-padding-h: 1em;
-  --w-button-gap: 6px;
+  --w-button-size: 13px;
+  --w-button-border-radius: 8px;
+  --w-button-icon-size: 25px;
+  --w-button-height: 26px;
+  --w-button-font-size: 0.8125rem;
+  --w-button-padding-v: 0.36em;
+  --w-button-padding-h: 0.75em;
+  --w-button-gap: 4px;
 }
 
 $btn-sizes: (
-  tiny: 0.5em,
-  small: 0.8em,
-  default: 1em,
-  medium: 1.2em,
-  large: 1.4em
+  tiny: 11px,
+  small: 12px,
+  default: 13px,
+  medium: 14px,
+  large: 15px
 );
 
 %button-base {
@@ -33,6 +34,11 @@ $btn-sizes: (
 .w-button {
   @extend %button-base;
   margin: 0;
+
+  &.is-glass {
+    @include liquid-glass();
+    color: var(--w-text-color, #0f172a);
+  }
   position: relative;
   gap: var(--w-button-gap);
   white-space: nowrap;
@@ -54,15 +60,21 @@ $btn-sizes: (
     transform 0.2s;
 
   & {
-    background-color: var(--w-bg-color, #fff);
-    border-color: var(--w-border-color, #e0e0e6);
+    background-color: var(--w-glass-bg, var(--w-bg-color, #ffffff));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-color: var(--w-glass-border, var(--w-border-color, #e2e8f0));
     border-style: solid;
-    color: var(--w-text-color, #374151);
+    color: var(--w-text-color, #0f172a);
 
     &:not(:disabled):hover {
       color: var(--color-primary, map.get($themes, 'primary'));
       border-color: var(--color-primary, map.get($themes, 'primary'));
     }
+  }
+
+  .w-icon {
+    font-size: 1.05em;
   }
 
   &.is-dashed {
@@ -73,8 +85,15 @@ $btn-sizes: (
     --w-button-border-radius: 999px;
   }
 
-  &.is-plain {
+  &.is-plain,
+  &.is-light {
     background-color: transparent;
+    border-color: transparent;
+
+    &:not(:disabled):hover {
+      background-color: var(--w-hover-bg, rgba(0, 0, 0, 0.05));
+      border-color: transparent;
+    }
   }
 
   &.is-disabled {
@@ -119,7 +138,13 @@ $btn-sizes: (
     padding: 0;
     width: var(--w-button-icon-size);
     height: var(--w-button-icon-size);
-    font-size: 1.25rem;
+    font-size: 0.875rem;
+
+    &.w-button__small {
+      width: 22px;
+      height: 22px;
+      font-size: 0.78rem;
+    }
   }
 
   &.is-loading {
@@ -143,15 +168,15 @@ $btn-sizes: (
   @each $theme-name, $theme-value in $themes {
     @if $theme-name != 'default' {
       &.w-button__#{$theme-name} {
-        color: if(sass($theme-name == 'light'): var(--w-text-color, #374151); else: #fff);
+        color: if($theme-name == 'light', var(--w-text-color, #0f172a), #fff);
         background-color: var(--color-#{$theme-name}, $theme-value);
         border-color: var(--color-#{$theme-name}, $theme-value);
 
         &:active,
         &:hover {
-          color: if(sass($theme-name == 'light'): var(--w-text-color, #374151); else: #fff);
-          background-color: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
-          border-color: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
+          color: if($theme-name == 'light', var(--w-text-color, #0f172a), #fff);
+          background-color: color-mix(in oklab, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
+          border-color: color-mix(in oklab, var(--color-#{$theme-name}, #{$theme-value}) 85%, #000);
         }
 
         &.is-ringed {
@@ -178,10 +203,10 @@ $btn-sizes: (
         }
 
         &.is-light {
-          color: var(--color-contrast-higher);
+          color: var(--w-text-color, var(--color-contrast-higher));
           border-color: var(--color-#{$theme-name}, #{$theme-value});
           background-color: color-mix(
-            in srgb,
+            in oklab,
             var(--color-#{$theme-name}, #{$theme-value}) 20%,
             transparent
           );

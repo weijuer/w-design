@@ -1,0 +1,52 @@
+.wm-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &.is-horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+.wm-radio {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: var(--w-font-size-base, 0.875rem);
+  color: var(--w-text-color, #0f172a);
+
+  &__native {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    border-radius: 50%;
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-inverse, #ffffff);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  &.is-checked &__icon {
+    background: var(--color-primary, #4827ec);
+    border-color: var(--color-primary, #4827ec);
+  }
+
+  &.is-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

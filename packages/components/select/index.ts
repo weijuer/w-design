@@ -8,3 +8,20 @@ export const WSelectOption = withInstall(SelectOption)
 export const WSelectOptionGroup = withInstall(SelectOptionGroup)
 
 export default WSelect
+
+export {
+  selectProps,
+  selectOptionProps,
+  selectOptionGroupProps,
+  selectEmits,
+  selectOptionEmits,
+  SELECT_KEY,
+  type SelectItem,
+  type SelectProvide,
+  type SelectionMode,
+  type SelectProps,
+  type SelectEmits,
+  type SelectOptionProps,
+  type SelectOptionEmits,
+  type SelectOptionGroupProps
+} from './src/interface'

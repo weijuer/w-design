@@ -1,5 +1,12 @@
 <template>
-  <w-popover v-model="visible" trigger="click" :placement="placement" :disabled="disabled">
+  <w-popover
+    v-model="visible"
+    trigger="click"
+    :placement="placement"
+    :disabled="disabled"
+    :show-arrow="showArrow"
+    :glass="glass"
+  >
     <slot></slot>
     <template #content>
       <div class="w-popconfirm">

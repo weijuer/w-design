@@ -2,8 +2,8 @@
 :host {
   --w-divider-gap: 16px;
   --w-divider-margin: 16px 0;
-  --w-divider-text-color: #969799;
-  --w-divider-border-color: #c5c5c5;
+  --w-divider-text-color: var(--w-text-secondary, #64748b);
+  --w-divider-border-color: var(--w-border-color, #e2e8f0);
   --w-border-width: 1px;
 }
 

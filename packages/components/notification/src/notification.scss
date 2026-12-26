@@ -1,3 +1,5 @@
+@use '../../_common/glass' as *;
+
 .w-notification {
   position: fixed;
   z-index: 2050;
@@ -8,11 +10,19 @@
   max-width: calc(100vw - 32px);
   padding: 14px 16px;
   border-radius: var(--w-radius-medium, 12px);
-  background: var(--w-bg-color, #ffffff);
-  color: var(--w-text-color, #1f2937);
-  border: 1px solid var(--w-border-color, #e5e7eb);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-  transition: top 0.2s ease, bottom 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  box-shadow: var(--w-shadow-lg, 0 12px 32px rgba(0, 0, 0, 0.14));
+  transition:
+    top var(--w-duration-base, 200ms) ease,
+    bottom var(--w-duration-base, 200ms) ease,
+    opacity var(--w-duration-base, 200ms) ease,
+    transform var(--w-duration-base, 200ms) ease;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
 
   &.is-top-right,
   &.is-bottom-right {
@@ -25,14 +35,14 @@
   }
 
   &__icon {
-    font-size: 18px;
+    font-size: var(--w-font-size-lg, 1.125rem);
     margin-top: 2px;
     flex-shrink: 0;
   }
 
   &--primary {
-    border-color: color-mix(in srgb, var(--color-primary, #4827ec) 30%, var(--w-border-color, #e5e7eb));
-    background: color-mix(in srgb, var(--color-primary, #4827ec) 6%, var(--w-bg-color, #ffffff));
+    border-color: color-mix(in oklab, var(--color-primary, #4827ec) 30%, var(--w-border-color, #e2e8f0));
+    background: color-mix(in oklab, var(--color-primary, #4827ec) 6%, var(--w-bg-elevated, #ffffff));
   }
 
   &--primary &__icon {
@@ -65,13 +75,13 @@
     font-weight: 600;
     line-height: 1.4;
     margin-bottom: 4px;
-    color: var(--w-text-color, #111827);
+    color: var(--w-text-color, #0f172a);
   }
 
   &__content {
-    font-size: 13px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
     line-height: 1.5;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     word-break: break-word;
   }
 
@@ -82,12 +92,12 @@
     padding: 2px;
     border: none;
     background: transparent;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     cursor: pointer;
     border-radius: 4px;
 
     &:hover {
-      color: var(--w-text-color, #111827);
+      color: var(--w-text-color, #0f172a);
     }
 
     &:focus-visible {

@@ -6,3 +6,16 @@ export const WCheckbox = withInstall(Checkbox)
 export const WCheckboxGroup = withInstall(CheckboxGroup)
 
 export default WCheckbox
+
+export {
+  checkboxProps,
+  checkboxGroupProps,
+  checkboxEmits,
+  checkboxGroupEmits,
+  CHECKBOXGROUP_KEY,
+  type CheckboxProps,
+  type CheckboxEmits,
+  type CheckboxGroupProps,
+  type CheckboxGroupEmits,
+  type CheckboxGroupProvide
+} from './src/interface'

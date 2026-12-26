@@ -1,3 +1,4 @@
+import { WAffix } from '@w-design/components/affix'
 import { WAlert } from '@w-design/components/alert'
 import { WAnchor } from '@w-design/components/anchor'
 import { WAvatar } from '@w-design/components/avatar'
@@ -15,6 +16,7 @@ import { WCascader } from '@w-design/components/cascader'
 import { WCheckbox, WCheckboxGroup } from '@w-design/components/checkbox'
 import { WChip } from '@w-design/components/chip'
 import { WCollapse } from '@w-design/components/collapse'
+import { WConfigProvider } from '@w-design/components/config-provider'
 import { WColorPicker } from '@w-design/components/color-picker'
 import { WCommand } from '@w-design/components/command'
 import { WCollapseItem } from '@w-design/components/collapse-item'
@@ -46,6 +48,7 @@ import { WLayout } from '@w-design/components/layout'
 import { WLink } from '@w-design/components/link'
 import { WMain } from '@w-design/components/main'
 import { WMarquee } from '@w-design/components/marquee'
+import { WMentions } from '@w-design/components/mentions'
 import { WMenu, WMenuItem, WMenuItemGroup, WSubMenu } from '@w-design/components/menu'
 import { WMessage } from '@w-design/components/message'
 import { WModal } from '@w-design/components/modal'
@@ -74,6 +77,7 @@ import { WStep, WSteps } from '@w-design/components/steps'
 import { WSwitch } from '@w-design/components/switch'
 import { WTable } from '@w-design/components/table'
 import { WTab, WTabs } from '@w-design/components/tabs'
+import { WTextEllipsis } from '@w-design/components/text-ellipsis'
 import { WTagInput } from '@w-design/components/tag-input'
 import { WTextarea } from '@w-design/components/textarea'
 import { WTimePicker } from '@w-design/components/time-picker'
@@ -89,6 +93,7 @@ import { WWatermark } from '@w-design/components/watermark'
 import type { Plugin } from 'vue'
 
 export default [
+  WAffix,
   WAlert,
   WAnchor,
   WAvatar,
@@ -105,6 +110,7 @@ export default [
   WChip,
   WCollapse,
   WCollapseItem,
+  WConfigProvider,
   WContainer,
   WDetails,
   WDivider,
@@ -189,5 +195,7 @@ export default [
   WStatus,
   WPageHeader,
   WHoverCard,
-  WMarquee
+  WMarquee,
+  WMentions,
+  WTextEllipsis
 ] as Plugin[]

@@ -17,7 +17,7 @@
 
   .w-collapse__item {
     &:not(:last-child) {
-      border-bottom: 1px solid var(--w-border-color, #d1d5db);
+      border-bottom: 1px solid var(--w-border-color, #e2e8f0);
     }
 
     .w-collapse__header {
@@ -56,7 +56,7 @@
   }
 
   &.is-bordered {
-    border: 2px solid var(--w-border-color, #d1d5db);
+    border: 2px solid var(--w-border-color, #e2e8f0);
 
     > .w-collapse__item {
       padding-left: var(--w-collapse-padding);
@@ -70,9 +70,7 @@
   }
 
   &.is-shadowed {
-    box-shadow:
-      0 0 1px 0px #a4a4a4,
-      0 0 10px 4px #d1d5db;
+    box-shadow: var(--w-shadow-md, 0 12px 28px -8px rgba(15, 23, 42, 0.14));
 
     > .w-collapse__item {
       padding-left: var(--w-collapse-padding);

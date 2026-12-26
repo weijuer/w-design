@@ -1,4 +1,4 @@
-@mixin bordered($width: 1px, $color: #ccc) {
+@mixin bordered($width: 1px, $color: var(--w-border-color, #e2e8f0)) {
   border: $width solid $color;
 }
 
@@ -6,15 +6,7 @@
   box-shadow: $shadows;
 }
 
-/* 
-@example
-.colors {
-  @include colors {
-    color: $color;
-  }
-} 
-*/
-@mixin colors($color: #aaa) {
+@mixin colors($color: var(--color-default, #b4b4b4)) {
   background-color: $color;
   @content;
   border-color: $color;
@@ -23,4 +15,238 @@
 @mixin border-half-radius($dir: left, $size: 4px) {
   border-top-#{$dir}-radius: $size;
   border-bottom-#{$dir}-radius: $size;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--focus, #4827ec);
+    outline-offset: 2px;
+  }
+}
+
+@mixin surface-card {
+  background-color: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  border-radius: var(--w-radius-medium, 12px);
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@mixin forced-colors-border {
+  @media (forced-colors: active) {
+    border: 1px solid ButtonBorder;
+  }
+}
+
+@mixin floating-arrow(
+  $prefix,
+  $bg: var(--w-bg-elevated, #ffffff),
+  $size: 14px,
+  $edge-offset: 12px,
+  $border: var(--w-border-color, #e2e8f0)
+) {
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: $size;
+    height: $size;
+    pointer-events: none;
+    clip-path: polygon(0 0, 50% 55%, 100% 0);
+    clip-path: shape(
+      from top left,
+      curve to 50% 50% with 50% 10%,
+      curve to 100% 0% with 50% 10%
+    );
+  }
+
+  &::before {
+    z-index: 1;
+    background: var(--w-arrow-border, $border);
+  }
+
+  &::after {
+    z-index: 2;
+    background: var(--w-arrow-bg, $bg);
+  }
+
+  &.#{$prefix}top {
+    &::before {
+      top: calc(100% - 0.5px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    &::after {
+      top: calc(100% - 1.5px);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  &.#{$prefix}top-start {
+    &::before {
+      top: calc(100% - 0.5px);
+      left: $edge-offset;
+      transform: none;
+    }
+
+    &::after {
+      top: calc(100% - 1.5px);
+      left: $edge-offset;
+      transform: none;
+    }
+  }
+
+  &.#{$prefix}top-end {
+    &::before {
+      top: calc(100% - 0.5px);
+      right: $edge-offset;
+      transform: none;
+    }
+
+    &::after {
+      top: calc(100% - 1.5px);
+      right: $edge-offset;
+      transform: none;
+    }
+  }
+
+  &.#{$prefix}bottom {
+    &::before {
+      bottom: calc(100% - 0.5px);
+      left: 50%;
+      transform: translateX(-50%) rotate(180deg);
+    }
+
+    &::after {
+      bottom: calc(100% - 1.5px);
+      left: 50%;
+      transform: translateX(-50%) rotate(180deg);
+    }
+  }
+
+  &.#{$prefix}bottom-start {
+    &::before {
+      bottom: calc(100% - 0.5px);
+      left: $edge-offset;
+      transform: rotate(180deg);
+    }
+
+    &::after {
+      bottom: calc(100% - 1.5px);
+      left: $edge-offset;
+      transform: rotate(180deg);
+    }
+  }
+
+  &.#{$prefix}bottom-end {
+    &::before {
+      bottom: calc(100% - 0.5px);
+      right: $edge-offset;
+      transform: rotate(180deg);
+    }
+
+    &::after {
+      bottom: calc(100% - 1.5px);
+      right: $edge-offset;
+      transform: rotate(180deg);
+    }
+  }
+
+  &.#{$prefix}left {
+    &::before {
+      left: calc(100% - 0.5px);
+      top: 50%;
+      transform: translateY(-50%) rotate(270deg);
+    }
+
+    &::after {
+      left: calc(100% - 1.5px);
+      top: 50%;
+      transform: translateY(-50%) rotate(270deg);
+    }
+  }
+
+  &.#{$prefix}left-start {
+    &::before {
+      left: calc(100% - 0.5px);
+      top: $edge-offset;
+      transform: rotate(270deg);
+    }
+
+    &::after {
+      left: calc(100% - 1.5px);
+      top: $edge-offset;
+      transform: rotate(270deg);
+    }
+  }
+
+  &.#{$prefix}left-end {
+    &::before {
+      left: calc(100% - 0.5px);
+      bottom: $edge-offset;
+      transform: rotate(270deg);
+    }
+
+    &::after {
+      left: calc(100% - 1.5px);
+      bottom: $edge-offset;
+      transform: rotate(270deg);
+    }
+  }
+
+  &.#{$prefix}right {
+    &::before {
+      right: calc(100% - 0.5px);
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    &::after {
+      right: calc(100% - 1.5px);
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  &.#{$prefix}right-start {
+    &::before {
+      right: calc(100% - 0.5px);
+      top: $edge-offset;
+      transform: rotate(90deg);
+    }
+
+    &::after {
+      right: calc(100% - 1.5px);
+      top: $edge-offset;
+      transform: rotate(90deg);
+    }
+  }
+
+  &.#{$prefix}right-end {
+    &::before {
+      right: calc(100% - 0.5px);
+      bottom: $edge-offset;
+      transform: rotate(90deg);
+    }
+
+    &::after {
+      right: calc(100% - 1.5px);
+      bottom: $edge-offset;
+      transform: rotate(90deg);
+    }
+  }
 }

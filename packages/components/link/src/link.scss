@@ -2,14 +2,14 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--w-font-size-base, 0.875rem);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: opacity 0.15s ease, color 0.15s ease;
 
   &--default {
-    color: var(--w-text-color, #1f2937);
+    color: var(--w-text-color, #0f172a);
   }
 
   &--primary {

@@ -1,0 +1,21 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-back-top {
+  position: fixed;
+  z-index: 900;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--color-primary, #4827ec);
+  box-shadow: var(--w-shadow-md, 0 8px 24px rgba(15, 23, 42, 0.14));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+}

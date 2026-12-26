@@ -70,7 +70,11 @@ export const modalProps = {
   centered: Boolean,
   bordered: Boolean,
   destroyOnClose: Boolean,
-  confirmLoading: Boolean
+  confirmLoading: Boolean,
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const modalEmits = ['ok', 'cancel', 'update:modelValue']

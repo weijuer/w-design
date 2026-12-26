@@ -1,0 +1,23 @@
+.wm-image {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  background: var(--w-fill-light, #f8fafc);
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+}

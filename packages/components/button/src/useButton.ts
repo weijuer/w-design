@@ -13,17 +13,19 @@ export const useButton = (props: ButtonProps, emit: SetupContext<ButtonEmits>['e
       disabled,
       loading,
       light,
+      iconOnly,
       round,
       ringed,
       flashed,
       dashed,
-      circle
+      circle,
+      glass
     } = props
 
     return [
       type ? 'w-button__' + type : '',
       size ? 'w-button__' + size : '',
-      icon || (loading && !slots.default) ? 'w-button__icon' : '',
+      icon || iconOnly || (loading && !slots.default) ? 'w-button__icon' : '',
       {
         'is-disabled': disabled || loading,
         'is-outlined': outlined,
@@ -33,7 +35,8 @@ export const useButton = (props: ButtonProps, emit: SetupContext<ButtonEmits>['e
         'is-dashed': dashed,
         'is-ringed': ringed,
         'is-flashed': flashed,
-        'is-circle': circle
+        'is-circle': circle,
+        'is-glass': glass
       }
     ]
   })

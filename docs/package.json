@@ -12,6 +12,7 @@
   "dependencies": {
     "ant-design-vue": "^4.2.6",
     "shiki": "^4.0.2",
+    "w-design-mobile": "workspace:^",
     "w-design-vue": "workspace:^"
   },
   "devDependencies": {

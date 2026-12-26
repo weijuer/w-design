@@ -57,7 +57,15 @@ export const popoverProps = {
   },
   offset: {
     type: Number,
-    default: 8
+    default: 10
+  },
+  showArrow: {
+    type: Boolean,
+    default: true
+  },
+  glass: {
+    type: Boolean,
+    default: true
   }
 } as const
 

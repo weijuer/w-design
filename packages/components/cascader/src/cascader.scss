@@ -1,3 +1,5 @@
+@use '../../_common/glass' as *;
+
 .w-cascader {
   display: inline-block;
   width: 100%;
@@ -6,7 +8,7 @@
     position: relative;
     display: flex;
     align-items: center;
-    border: 1px solid var(--w-border-color, #d1d5db);
+    border: 1px solid var(--w-border-color, #e2e8f0);
     border-radius: var(--w-radius-small, 8px);
     background: var(--w-bg-color, #ffffff);
     cursor: pointer;
@@ -18,7 +20,7 @@
     }
 
     &.is-open {
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary, #4827ec) 16%, transparent);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary, #4827ec) 16%, transparent);
     }
   }
 
@@ -28,13 +30,13 @@
     padding: 6px 52px 6px 12px;
     border: none;
     background: transparent;
-    color: var(--w-text-color, #111827);
-    font-size: 14px;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
     outline: none;
     cursor: pointer;
 
     &::placeholder {
-      color: var(--w-text-secondary, #9ca3af);
+      color: var(--w-text-secondary, #64748b);
     }
   }
 
@@ -45,18 +47,18 @@
     padding: 4px;
     border: none;
     background: transparent;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     cursor: pointer;
 
     &:hover {
-      color: var(--w-text-color, #111827);
+      color: var(--w-text-color, #0f172a);
     }
   }
 
   &__arrow {
     position: absolute;
     right: 10px;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     pointer-events: none;
     transition: transform 0.2s ease;
 
@@ -68,7 +70,7 @@
   &.is-disabled &__control {
     opacity: 0.6;
     cursor: not-allowed;
-    background: var(--w-fill-light, #f9fafb);
+    background: var(--w-fill-light, #f8fafc);
 
     .w-cascader__input {
       cursor: not-allowed;
@@ -80,12 +82,16 @@
   position: fixed;
   z-index: 1500;
   display: inline-flex;
-  background: var(--w-bg-color, #ffffff);
-  color: var(--w-text-color, #1f2937);
-  border: 1px solid var(--w-border-color, #e5e7eb);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid var(--w-border-color, #e2e8f0);
   border-radius: var(--w-radius-medium, 12px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  box-shadow: var(--w-shadow-md, 0 12px 32px rgba(0, 0, 0, 0.14));
   overflow: hidden;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
 }
 
 .w-cascader__menu {
@@ -97,7 +103,7 @@
   list-style: none;
 
   &:not(:last-child) {
-    border-right: 1px solid var(--w-border-color, #e5e7eb);
+    border-right: 1px solid var(--w-border-color, #e2e8f0);
   }
 }
 
@@ -108,18 +114,18 @@
   gap: 8px;
   padding: 7px 10px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: var(--w-font-size-sm, 0.8125rem);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 
   &:hover:not(.is-disabled) {
-    background: var(--w-fill-light, #f3f4f6);
+    background: var(--w-fill-light, #f8fafc);
   }
 
   &.is-active,
   &.is-selected {
     color: var(--color-primary, #4827ec);
-    background: color-mix(in srgb, var(--color-primary, #4827ec) 10%, transparent);
+    background: var(--w-primary-soft, color-mix(in oklab, var(--color-primary, #4827ec) 10%, transparent));
     font-weight: 500;
   }
 

@@ -2,6 +2,7 @@
   <div class="w-avatar" :class="avatarClass" :style="avatarStyle" @click="onClick">
     <figure class="w-avatar__figure" role="img" :aria-label="alt">
       <svg
+        v-if="!slots.icon && !props.src && !slots.default"
         class="w-avatar__placeholder"
         aria-hidden="true"
         viewBox="0 0 20 20"

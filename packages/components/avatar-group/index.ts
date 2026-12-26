@@ -3,4 +3,4 @@ import { withInstall } from '@w-design/utils'
 
 export const WAvatarGroup = withInstall(AvatarGroup)
 
-export default AvatarGroup
+export default WAvatarGroup

@@ -1,6 +1,6 @@
 :root,
 :host {
-  --w-banner-radius: 10px;
+  --w-banner-radius: var(--w-radius-medium, 10px);
 }
 
 .w-banner {
@@ -10,10 +10,24 @@
   gap: 14px;
   padding: 10px 16px;
   border-radius: var(--w-banner-radius);
-  font-size: 13px;
+  font-size: var(--w-font-size-sm, 0.8125rem);
   line-height: 1.5;
+  color: var(--w-text-color, #0f172a);
   border: 1px solid transparent;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  backdrop-filter: var(--w-glass-blur, blur(14px) saturate(170%));
+  -webkit-backdrop-filter: var(--w-glass-blur, blur(14px) saturate(170%));
+  box-shadow: var(--w-glass-highlight, inset 0 1px 0 0 rgba(255, 255, 255, 0.5));
+  transition: opacity var(--w-duration-base, 200ms) ease, transform var(--w-duration-base, 200ms) ease;
+
+  &.is-solid {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 
   &.is-sticky {
     position: sticky;
@@ -24,7 +38,7 @@
   &--primary {
     background: rgba(72, 39, 236, 0.08);
     border-color: rgba(72, 39, 236, 0.22);
-    color: var(--w-text-color, #1e1b4b);
+    color: var(--w-text-color, #0f172a);
     .w-banner__icon {
       color: var(--color-primary, #4827ec);
     }
@@ -70,7 +84,7 @@
   }
 
   &__icon {
-    font-size: 16px;
+    font-size: var(--w-font-size-md, 1rem);
     flex-shrink: 0;
   }
 

@@ -1,8 +1,12 @@
-export { default as Button } from './button'
-export { default as Tooltip } from './tooltip'
-export { default as Popover } from './popover'
-export { default as Icon } from './icon'
-export { default as Drawer } from './drawer'
-export { default as Card } from './card'
-export { default as Chip } from './chip'
-export { default as Avatar } from './avatar'
+export {
+  WAlert as Alert,
+  WAvatar as Avatar,
+  WButton as Button,
+  WCard as Card,
+  WCarousel as Carousel,
+  WChip as Chip,
+  WDrawer as Drawer,
+  WIcon as Icon,
+  WPopover as Popover,
+  WTooltip as Tooltip
+} from '@w-design/components'

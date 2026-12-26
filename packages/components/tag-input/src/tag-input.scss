@@ -6,7 +6,7 @@
   min-height: 38px;
   padding: 5px 30px 5px 10px;
   position: relative;
-  border: 1px solid var(--w-border-color, #d1d5db);
+  border: 1px solid var(--w-border-color, #e2e8f0);
   border-radius: var(--w-radius-small, 8px);
   background: var(--w-bg-color, #ffffff);
   cursor: text;
@@ -18,7 +18,7 @@
   }
 
   &.is-focused {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary, #4827ec) 16%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary, #4827ec) 16%, transparent);
   }
 
   &__input {
@@ -27,12 +27,12 @@
     border: none;
     outline: none;
     background: transparent;
-    color: var(--w-text-color, #111827);
-    font-size: 13px;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-sm, 0.8125rem);
     line-height: 24px;
 
     &::placeholder {
-      color: var(--w-text-secondary, #9ca3af);
+      color: var(--w-text-secondary, #64748b);
     }
   }
 
@@ -45,19 +45,19 @@
     padding: 4px;
     border: none;
     background: transparent;
-    color: var(--w-text-secondary, #6b7280);
+    color: var(--w-text-secondary, #64748b);
     cursor: pointer;
     border-radius: 4px;
 
     &:hover {
-      color: var(--w-text-color, #111827);
+      color: var(--w-text-color, #0f172a);
     }
   }
 
   &.is-disabled {
     opacity: 0.6;
     cursor: not-allowed;
-    background: var(--w-fill-light, #f9fafb);
+    background: var(--w-fill-light, #f8fafc);
 
     .w-tag-input__input {
       cursor: not-allowed;

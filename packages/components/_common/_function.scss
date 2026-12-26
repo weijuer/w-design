@@ -1,0 +1,5 @@
+// Calculate a spacing value for consistent margins and padding
+// @param {number} $multiplier - Multiplier applied to the 8px base grid
+@function space($multiplier: 1) {
+  @return $multiplier * 8px;
+}

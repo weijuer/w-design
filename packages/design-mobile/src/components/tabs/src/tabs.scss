@@ -1,0 +1,90 @@
+.wm-tabs {
+  &__nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    background: var(--w-bg-color, #ffffff);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &.has-border {
+      border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+    }
+
+    &.is-shrink .wm-tabs__tab {
+      flex: 0 0 auto;
+      padding: 0 16px;
+    }
+  }
+
+  &__line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 24px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--color-primary, #4827ec);
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__tab {
+    position: relative;
+    flex: 1;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    background: transparent;
+    color: var(--w-text-secondary, #64748b);
+    font-size: var(--w-font-size-base, 0.875rem);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &.is-active {
+      color: var(--w-text-color, #0f172a);
+      font-weight: 600;
+    }
+
+    &.is-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  }
+
+  &__pane {
+    padding: 12px 16px;
+  }
+
+  &.is-animated .wm-tab__pane {
+    animation: wm-tab-fade-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes wm-tab-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-tabs__line,
+  .wm-tabs__tab {
+    transition: none !important;
+  }
+
+  .wm-tabs.is-animated .wm-tab__pane {
+    animation: none !important;
+  }
+}

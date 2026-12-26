@@ -1,0 +1,21 @@
+.wm-list {
+  &__loading,
+  &__finished,
+  &__error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__error {
+    cursor: pointer;
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &__placeholder {
+    height: 1px;
+  }
+}

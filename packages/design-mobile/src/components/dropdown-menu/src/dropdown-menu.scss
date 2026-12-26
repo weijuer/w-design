@@ -1,0 +1,116 @@
+.wm-dropdown-menu {
+  position: relative;
+
+  &__bar {
+    position: relative;
+    z-index: 2012;
+    display: flex;
+    height: 46px;
+    background: var(--w-bg-color, #ffffff);
+    border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &__item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: none;
+    background: transparent;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &.is-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    &.is-active .wm-dropdown-menu__arrow {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__arrow {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &__overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2010;
+    background: rgba(15, 23, 42, 0.45);
+  }
+
+  &__panels {
+    position: relative;
+    z-index: 2012;
+  }
+}
+
+.wm-dropdown-item {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: var(--w-bg-elevated, #ffffff);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-bottom: 1px solid var(--wm-hairline-color, #ebedf0);
+    background: transparent;
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+    text-align: left;
+    cursor: pointer;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &.is-active {
+      font-weight: 600;
+    }
+  }
+}
+
+.wm-dropdown-slide-enter-active,
+.wm-dropdown-slide-leave-active {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.wm-dropdown-slide-enter-from,
+.wm-dropdown-slide-leave-to {
+  transform: translateY(-10px);
+  opacity: 0;
+}
+
+.wm-dropdown-fade-enter-active,
+.wm-dropdown-fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.wm-dropdown-fade-enter-from,
+.wm-dropdown-fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-dropdown-menu__arrow,
+  .wm-dropdown-slide-enter-active,
+  .wm-dropdown-slide-leave-active,
+  .wm-dropdown-fade-enter-active,
+  .wm-dropdown-fade-leave-active {
+    transition: none !important;
+  }
+}

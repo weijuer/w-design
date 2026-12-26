@@ -65,6 +65,10 @@ export const drawerProps = {
   confirmLoading: {
     type: Boolean,
     default: false
+  },
+  glass: {
+    type: Boolean,
+    default: true
   }
 } as const
 

@@ -1,0 +1,16 @@
+.wm-slider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 0;
+
+  &.is-disabled {
+    opacity: 0.5;
+  }
+
+  &__input {
+    width: 100%;
+    accent-color: var(--color-primary, #4827ec);
+    cursor: pointer;
+  }
+}

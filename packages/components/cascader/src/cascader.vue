@@ -37,6 +37,7 @@
         v-if="isOpen"
         ref="panelRef"
         class="w-cascader__panel"
+        :class="{ 'is-glass': glass }"
         :style="panelStyle"
         role="listbox"
       >

@@ -16,6 +16,10 @@ export const colorPickerProps = {
   presets: {
     type: Array as PropType<string[]>,
     default: () => []
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

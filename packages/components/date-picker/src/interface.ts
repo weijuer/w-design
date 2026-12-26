@@ -66,6 +66,10 @@ export const datePickerProps = {
   errorMessage: {
     type: String,
     default: ''
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

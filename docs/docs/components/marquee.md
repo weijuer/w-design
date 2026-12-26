@@ -5,6 +5,10 @@
 ## 基础用法
 
 ```vue preview
+<script setup lang="ts">
+import { ref } from 'vue'
+import { WCard, WChip, WButton, WMarquee } from 'w-design-vue'
+</script>
 <template>
   <div style="display: flex; flex-direction: column; gap: 16px;">
     <w-marquee :duration="22" pause-on-hover>

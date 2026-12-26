@@ -17,7 +17,7 @@ $avatar-sizes: (
 .w-avatar {
   position: relative;
   display: block;
-  font-size: 16px;
+  font-size: var(--w-font-size-md, 1rem);
   width: var(--w-avatar-width, 1em);
   height: var(--w-avatar-height, 1em);
   line-height: var(--w-avatar-height, 1em);

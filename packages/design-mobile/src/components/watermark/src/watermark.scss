@@ -1,0 +1,28 @@
+.wm-watermark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+
+  &.is-full {
+    position: fixed;
+    z-index: 3000;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 20px;
+    padding: 24px;
+    transform: rotate(-22deg);
+  }
+
+  &__item {
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    font-weight: 500;
+    color: var(--w-text-secondary, #64748b);
+    white-space: nowrap;
+    text-align: center;
+  }
+}

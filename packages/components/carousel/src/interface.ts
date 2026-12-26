@@ -36,7 +36,7 @@ export const carouselProps = {
     type: [String, Number],
     default: '220px'
   }
-} as const
+}
 
 export const carouselEmits = {
   'update:modelValue': (index: number) => typeof index === 'number',

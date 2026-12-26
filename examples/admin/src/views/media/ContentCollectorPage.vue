@@ -245,19 +245,23 @@ const confirmSchedule = () => {
           <span
             class="platform-pill"
             :style="{
-              background: platformMap[row.platform].bg,
-              color: platformMap[row.platform].color
+              background: platformMap[row.platform as PlatformKey].bg,
+              color: platformMap[row.platform as PlatformKey].color
             }"
           >
-            {{ platformMap[row.platform].shortName }}
+            {{ platformMap[row.platform as PlatformKey].shortName }}
           </span>
         </template>
         <template #score="{ row }">
           <WRate v-model="row.score" allow-half size="small" />
         </template>
         <template #status="{ row }">
-          <WChip :type="statusLabelMap[row.status].type" size="small" flat>
-            {{ statusLabelMap[row.status].label }}
+          <WChip
+            :type="statusLabelMap[row.status as CollectedItem['status']].type"
+            size="small"
+            flat
+          >
+            {{ statusLabelMap[row.status as CollectedItem['status']].label }}
           </WChip>
         </template>
         <template #actions="{ row }">

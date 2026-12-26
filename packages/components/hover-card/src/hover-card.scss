@@ -1,3 +1,6 @@
+@use '../../_common/glass' as *;
+@use '../../_common/mixin' as *;
+
 :root,
 :host {
   --w-hover-card-z: 1500;
@@ -18,39 +21,67 @@
     z-index: var(--w-hover-card-z);
     padding: 14px 16px;
     border-radius: var(--w-radius-medium, 12px);
-    background: var(--w-bg-color, #ffffff);
-    color: var(--w-text-color, #111827);
-    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.08));
-    box-shadow:
-      0 16px 36px -8px rgba(15, 23, 42, 0.2),
-      0 0 0 1px rgba(15, 23, 42, 0.04);
+    --w-arrow-bg: var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84));
+    --w-arrow-border: var(--w-glass-border, rgba(255, 255, 255, 0.56));
+    @include liquid-glass(true);
+    color: var(--w-text-color, #0f172a);
     transform-origin: top center;
 
+    &.is-solid {
+      --w-arrow-bg: var(--w-bg-elevated, #ffffff);
+      --w-arrow-border: var(--w-border-color, #e2e8f0);
+      background: var(--w-bg-elevated, #ffffff);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid var(--w-border-color, #e2e8f0);
+      box-shadow: var(--w-shadow-md, 0 12px 28px -8px rgba(15, 23, 42, 0.14));
+    }
+
+    &.is-arrowed {
+      @include floating-arrow('is-', var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84)), 14px, 12px);
+    }
+
     &.is-bottom {
-      top: calc(100% + 8px);
+      top: calc(100% + 6px);
       left: 50%;
       transform: translateX(-50%);
+
+      &.is-arrowed {
+        top: calc(100% + 10px);
+      }
     }
 
     &.is-top {
-      bottom: calc(100% + 8px);
+      bottom: calc(100% + 6px);
       left: 50%;
       transform: translateX(-50%);
       transform-origin: bottom center;
+
+      &.is-arrowed {
+        bottom: calc(100% + 10px);
+      }
     }
 
     &.is-right {
-      left: calc(100% + 8px);
+      left: calc(100% + 6px);
       top: 50%;
       transform: translateY(-50%);
       transform-origin: left center;
+
+      &.is-arrowed {
+        left: calc(100% + 10px);
+      }
     }
 
     &.is-left {
-      right: calc(100% + 8px);
+      right: calc(100% + 6px);
       top: 50%;
       transform: translateY(-50%);
       transform-origin: right center;
+
+      &.is-arrowed {
+        right: calc(100% + 10px);
+      }
     }
   }
 }
@@ -58,8 +89,8 @@
 .w-hover-card-fade-enter-active,
 .w-hover-card-fade-leave-active {
   transition:
-    opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity var(--w-duration-fast, 180ms) var(--w-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    transform var(--w-duration-fast, 180ms) var(--w-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .w-hover-card-fade-enter-from,

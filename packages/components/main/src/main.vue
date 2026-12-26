@@ -13,6 +13,7 @@ export default {
 <style lang="scss">
 .w-main {
   flex: auto;
+  min-width: 0;
   min-height: 0;
 }
 </style>

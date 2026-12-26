@@ -1,0 +1,13 @@
+.wm-row {
+  display: flex;
+  flex-wrap: wrap;
+
+  &.is-nowrap {
+    flex-wrap: nowrap;
+  }
+}
+
+.wm-col {
+  box-sizing: border-box;
+  min-height: 1px;
+}

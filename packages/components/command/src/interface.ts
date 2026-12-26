@@ -21,4 +21,6 @@ export interface CommandProps {
   emptyText?: string
   /** Dialog width */
   width?: string | number
+  /** Enable Liquid Glass surface */
+  glass?: boolean
 }

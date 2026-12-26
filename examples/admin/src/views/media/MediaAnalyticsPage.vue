@@ -12,7 +12,7 @@ import {
   WStatistic,
   WTable
 } from 'w-design-vue'
-import { platformMap, platforms } from '@/mock/media'
+import { platformMap, platforms, type PlatformKey } from '@/mock/media'
 
 defineOptions({ name: 'MediaAnalyticsPage' })
 
@@ -154,7 +154,10 @@ const roiValueMap: Record<string, string> = {
         <template #platform="{ row }">
           <span
             class="platform-pill"
-            :style="{ background: platformMap[row.key].bg, color: platformMap[row.key].color }"
+            :style="{
+              background: platformMap[row.key as PlatformKey].bg,
+              color: platformMap[row.key as PlatformKey].color
+            }"
           >
             {{ row.name }}
           </span>
@@ -165,7 +168,7 @@ const roiValueMap: Record<string, string> = {
         <template #trend="{ row }">
           <WSparkline
             :data="sparklineMap[row.key]"
-            :color="platformMap[row.key].color"
+            :color="platformMap[row.key as PlatformKey].color"
             :height="32"
           />
         </template>

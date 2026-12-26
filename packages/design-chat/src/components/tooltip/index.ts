@@ -1,6 +1,0 @@
-import Tooltip from './Tooltip.vue'
-import { withInstall } from '../../utils/withInstall'
-import './style'
-
-export const WTooltip = withInstall(Tooltip)
-export default WTooltip

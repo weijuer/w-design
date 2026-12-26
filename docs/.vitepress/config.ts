@@ -1,3 +1,4 @@
+import path from 'node:path'
 import type { UserConfig } from 'vite'
 import { createVuePreviewPlugin } from './plugins/vuePreview'
 
@@ -6,17 +7,25 @@ const vuePreview = createVuePreviewPlugin({
     'w-design-vue': {
       from: 'w-design-vue',
       styles: ['w-design-vue/style.css']
+    },
+    'w-design-mobile': {
+      from: 'w-design-mobile',
+      styles: ['w-design-mobile/style.css']
     }
   }
 })
 
 export default {
+  base: process.env.VITEPRESS_BASE || '/',
   title: 'W.Design Vue',
   description: 'A Vue 3 component library with simple, elegant design',
   themeConfig: {
     nav: [
       { text: '快速开始', link: '/' },
-      { text: '组件', link: '/components/' }
+      { text: 'PC 组件', link: '/components/' },
+      { text: '移动端组件', link: '/mobile/' },
+      { text: 'Admin 运营中台', link: '/admin/', target: '_blank' },
+      { text: 'Web 门户示例', link: '/web/', target: '_blank' }
     ],
     sidebar: {
       '/components/': [
@@ -129,6 +138,52 @@ export default {
             { text: 'Guide 引导', link: '/components/guide' }
           ]
         }
+      ],
+      '/mobile/': [
+        {
+          title: '开发指南',
+          items: [
+            { text: '介绍与快速开始', link: '/mobile/' },
+            { text: 'ConfigProvider 全局定制', link: '/mobile/config-provider' }
+          ]
+        },
+        {
+          title: '基础组件',
+          items: [
+            { text: 'Button 按钮', link: '/mobile/button' },
+            { text: 'Cell 单元格', link: '/mobile/cell' },
+            { text: 'Tag & Badge 标签徽标', link: '/mobile/tag' }
+          ]
+        },
+        {
+          title: '表单组件',
+          items: [
+            { text: 'Field 输入框', link: '/mobile/field' },
+            { text: 'Search 搜索', link: '/mobile/search' },
+            { text: 'Switch / Stepper / Rate', link: '/mobile/form-controls' },
+            { text: 'Picker 选择器', link: '/mobile/picker' }
+          ]
+        },
+        {
+          title: '反馈与手势',
+          items: [
+            { text: 'Popup 弹出层', link: '/mobile/popup' },
+            { text: 'Toast & Dialog 提示弹窗', link: '/mobile/toast' },
+            { text: 'ActionSheet 动作面板', link: '/mobile/action-sheet' },
+            { text: 'PullRefresh & List 下拉加载', link: '/mobile/pull-refresh' },
+            { text: 'Swipe & SwipeCell 轮播滑动', link: '/mobile/swipe' }
+          ]
+        },
+        {
+          title: '导航与展示',
+          items: [
+            { text: 'NavBar & Tabbar 导航', link: '/mobile/nav-bar' },
+            { text: 'Tabs & Collapse 标签折叠', link: '/mobile/tabs' },
+            { text: 'Progress & CountDown 进度倒计时', link: '/mobile/progress' },
+            { text: '电商与高级组件', link: '/mobile/commerce' },
+            { text: 'Vant 对标扩展组件', link: '/mobile/vant-plus' }
+          ]
+        }
       ]
     }
   },
@@ -140,7 +195,16 @@ export default {
   vite: {
     plugins: [vuePreview.vite()],
     resolve: {
-      alias: {}
+      alias: [
+        {
+          find: /^w-design-mobile\/style\.css/,
+          replacement: path.resolve(__dirname, '../../packages/design-mobile/dist/index.css')
+        },
+        {
+          find: /^w-design-mobile$/,
+          replacement: path.resolve(__dirname, '../../packages/design-mobile/es/index.js')
+        }
+      ]
     },
     optimizeDeps: {
       exclude: ['@vue/repl']

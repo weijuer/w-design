@@ -1,0 +1,38 @@
+.wm-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+
+  &.is-disabled {
+    opacity: 0.5;
+  }
+
+  &__minus,
+  &__plus {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: var(--w-fill-light, #f8fafc);
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-md, 1rem);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+  }
+
+  &__input {
+    width: 40px;
+    height: 28px;
+    border: none;
+    border-radius: 4px;
+    background: var(--w-fill-light, #f8fafc);
+    color: var(--w-text-color, #0f172a);
+    text-align: center;
+    font-size: var(--w-font-size-base, 0.875rem);
+    outline: none;
+  }
+}

@@ -4,3 +4,5 @@ import { withInstall } from '@w-design/utils'
 export const WScrollShadow = withInstall(ScrollShadow)
 
 export default WScrollShadow
+
+export * from './src/interface'

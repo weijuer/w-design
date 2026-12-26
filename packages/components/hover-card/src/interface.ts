@@ -9,4 +9,8 @@ export interface HoverCardProps {
   closeDelay?: number
   /** Card width */
   width?: string | number
+  /** Show curved arrow */
+  showArrow?: boolean
+  /** Enable Liquid Glass surface */
+  glass?: boolean
 }

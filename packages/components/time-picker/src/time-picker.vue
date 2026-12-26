@@ -46,6 +46,7 @@
         v-if="isOpen"
         ref="panelRef"
         class="w-time-picker__panel"
+        :class="{ 'is-glass': glass }"
         :style="panelStyle"
         role="dialog"
         aria-label="选择时间"

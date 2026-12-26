@@ -14,10 +14,10 @@
   <Teleport to="body">
     <Transition name="w-popover-fade">
       <div
-        v-show="isOpen"
+        v-if="isOpen"
         ref="panelRef"
         class="w-popover"
-        :class="[`w-popover--${actualPlacement}`]"
+        :class="[`w-popover--${actualPlacement}`, { 'is-glass': glass, 'is-arrowed': showArrow }]"
         :style="panelStyle"
         role="dialog"
         @mouseenter="onMouseEnter"
@@ -72,7 +72,11 @@ const setOpen = (val: boolean) => {
     innerVisible.value = val
   }
   emit('update:modelValue', val)
-  emit(val ? 'open' : 'close')
+  if (val) {
+    emit('open')
+  } else {
+    emit('close')
+  }
 }
 
 const updatePosition = () => {

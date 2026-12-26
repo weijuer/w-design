@@ -28,6 +28,10 @@ export const segmentedProps = {
   disabled: {
     type: Boolean,
     default: false
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

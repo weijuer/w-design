@@ -33,6 +33,14 @@ export const popconfirmProps = {
   disabled: {
     type: Boolean,
     default: false
+  },
+  showArrow: {
+    type: Boolean,
+    default: true
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 } as const
 

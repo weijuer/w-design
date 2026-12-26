@@ -18,8 +18,8 @@
   }
 
   &__description {
-    font-size: 14px;
-    color: var(--w-text-secondary, #6b7280);
+    font-size: var(--w-font-size-base, 0.875rem);
+    color: var(--w-text-secondary, #64748b);
     line-height: 1.5;
   }
 

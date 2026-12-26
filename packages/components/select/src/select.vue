@@ -19,18 +19,27 @@
     </w-button>
     <Teleport :to="teleportTarget">
       <div
-        v-show="isExpanded"
+        v-if="isExpanded"
         ref="dropdownRef"
         class="w-select__dropdown"
+        :class="{ 'is-glass': glass }"
         :style="dropdownStyle"
         role="listbox"
         :aria-expanded="isExpanded"
         :aria-multiselectable="isMultiple"
       >
+        <div v-if="filterable" class="w-select__search-wrap" @click.stop>
+          <input
+            v-model="searchQuery"
+            type="text"
+            class="w-select__search"
+            :placeholder="searchPlaceholder"
+          />
+        </div>
         <slot>
           <template v-if="isOptGroup">
             <w-select-option-group
-              v-for="group of optionGroupList"
+              v-for="group of filteredOptionGroupList"
               :key="group.label"
               :label="group.label"
             >
@@ -48,20 +57,25 @@
               </w-select-option>
             </w-select-option-group>
           </template>
-          <transition-group v-else name="dropdown" tag="ul" class="w-select__list">
-            <w-select-option
-              v-for="option in optionList"
-              :name="name"
-              :key="option.value"
-              :value="option.value"
-              :label="String(option.label)"
-              :selected="isSelected(option.value)"
-              :disabled="option.disabled"
-              @select="updateValue(option.value)"
-            >
-              {{ option.label }}
-            </w-select-option>
-          </transition-group>
+          <template v-else>
+            <transition-group name="dropdown" tag="ul" class="w-select__list">
+              <w-select-option
+                v-for="option in filteredOptionList"
+                :name="name"
+                :key="option.value"
+                :value="option.value"
+                :label="String(option.label)"
+                :selected="isSelected(option.value)"
+                :disabled="option.disabled"
+                @select="updateValue(option.value)"
+              >
+                {{ option.label }}
+              </w-select-option>
+            </transition-group>
+            <div v-if="filterable && !filteredOptionList.length" class="w-select__empty">
+              无匹配项
+            </div>
+          </template>
         </slot>
       </div>
     </Teleport>
@@ -103,6 +117,34 @@ const {
 
 const dropdownRef = ref<HTMLElement | null>(null)
 const dropdownPos = ref({ top: 0, left: 0, width: 200 })
+const searchQuery = ref('')
+
+const filteredOptionList = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  if (!props.filterable || !q) return optionList.value
+  return optionList.value.filter(
+    opt =>
+      String(opt.label).toLowerCase().includes(q) || String(opt.value).toLowerCase().includes(q)
+  )
+})
+
+const filteredOptionGroupList = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase()
+  if (!props.filterable || !q) return optionGroupList.value
+  return optionGroupList.value
+    .map(g => ({
+      ...g,
+      options: g.options.filter(
+        opt =>
+          String(opt.label).toLowerCase().includes(q) || String(opt.value).toLowerCase().includes(q)
+      )
+    }))
+    .filter(g => g.options.length > 0)
+})
+
+watch(isExpanded, val => {
+  if (!val) searchQuery.value = ''
+})
 
 const teleportTarget = computed<string | ShadowRoot>(() => {
   if (typeof document === 'undefined') return 'body'

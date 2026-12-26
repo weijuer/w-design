@@ -9,7 +9,8 @@ defineOptions({ name: 'WCommand' })
 const props = withDefaults(defineProps<CommandProps>(), {
   placeholder: '输入命令、页面或关键词...',
   emptyText: '未找到匹配命令',
-  width: '560px'
+  width: '560px',
+  glass: true
 })
 
 const emit = defineEmits<{
@@ -78,6 +79,7 @@ const handleKeydown = (e: KeyboardEvent) => {
     :model-value="modelValue"
     :width="width"
     :closable="false"
+    :glass="glass"
     placement="top"
     @update:model-value="emit('update:modelValue', $event)"
   >

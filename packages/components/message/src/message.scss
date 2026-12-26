@@ -1,3 +1,5 @@
+@use '../../_common/glass' as *;
+
 .w-message {
   position: fixed;
   left: 50%;
@@ -9,18 +11,25 @@
   min-width: 240px;
   max-width: min(90vw, 480px);
   padding: 10px 16px;
-  border-radius: 8px;
-  background: var(--w-bg-color, #ffffff);
-  color: var(--w-text-color, #1f2937);
-  border: 1px solid var(--w-border-color, #e5e7eb);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  font-size: 14px;
+  border-radius: var(--w-radius-small, 8px);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  box-shadow: var(--w-shadow-md, 0 8px 24px rgba(0, 0, 0, 0.12));
+  font-size: var(--w-font-size-base, 0.875rem);
   line-height: 1.5;
-  transition: top 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    top var(--w-duration-base, 200ms) ease,
+    opacity var(--w-duration-base, 200ms) ease,
+    transform var(--w-duration-base, 200ms) ease;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
 
   &--primary {
-    border-color: color-mix(in srgb, var(--color-primary, #4827ec) 30%, var(--w-border-color, #e5e7eb));
-    background: color-mix(in srgb, var(--color-primary, #4827ec) 8%, var(--w-bg-color, #ffffff));
+    border-color: color-mix(in oklab, var(--color-primary, #4827ec) 30%, var(--w-border-color, #e2e8f0));
+    background: color-mix(in oklab, var(--color-primary, #4827ec) 8%, var(--w-bg-elevated, #ffffff));
   }
 
   &--primary &__icon {

@@ -1,0 +1,43 @@
+.wm-grid {
+  display: grid;
+  width: 100%;
+
+  &.has-border .wm-grid-item__content {
+    border: 1px solid var(--wm-hairline-color, #ebedf0);
+  }
+
+  &.is-square .wm-grid-item__content {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+.wm-grid-item {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px 8px;
+    background: var(--w-bg-color, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    height: 100%;
+    box-sizing: border-box;
+
+    &:active {
+      background: var(--wm-active-bg, #f2f3f5);
+    }
+  }
+
+  &__icon {
+    font-size: 24px;
+  }
+
+  &__text {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+}

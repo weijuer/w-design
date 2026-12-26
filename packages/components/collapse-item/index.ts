@@ -3,4 +3,6 @@ import { withInstall } from '@w-design/utils'
 
 export const WCollapseItem = withInstall(CollapseItem)
 
-export default CollapseItem
+export default WCollapseItem
+
+export { collapseItemProps, type CollapseItemProps } from './src/interface'

@@ -318,7 +318,10 @@ provide('wTree', {
 
     &.w-tree-node-selected > .w-tree-node__content .w-tree-title {
       color: var(--color-primary, #4827ec);
-      background-color: color-mix(in srgb, var(--color-primary, #4827ec) 10%, transparent);
+      background-color: var(
+        --w-primary-soft,
+        color-mix(in oklab, var(--color-primary, #4827ec) 10%, transparent)
+      );
     }
   }
 }

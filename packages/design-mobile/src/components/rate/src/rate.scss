@@ -1,0 +1,27 @@
+.wm-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &.is-disabled {
+    opacity: 0.5;
+  }
+
+  &__item {
+    border: none;
+    background: transparent;
+    padding: 0;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--w-border-color, #e2e8f0);
+    cursor: pointer;
+
+    &.is-active {
+      color: var(--color-warning, #faad14);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+}

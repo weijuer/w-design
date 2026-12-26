@@ -1,0 +1,39 @@
+{
+  "extends": "../../tsconfig.web.json",
+  "compilerOptions": {
+    "composite": false,
+    "allowJs": true,
+    "rootDir": "..",
+    "baseUrl": ".",
+    "paths": {
+      "@w-design/components": ["../components"],
+      "@w-design/components/*": ["../components/*"],
+      "@w-design/utils": ["../utils"],
+      "@w-design/utils/*": ["../utils/*"],
+      "@w-design/hooks": ["../hooks"],
+      "@w-design/constants": ["../constants"],
+      "@w-design/icons": ["../icons/src"]
+    }
+  },
+  "include": [
+    "./*.ts",
+    "../components/**/*.ts",
+    "../components/**/*.tsx",
+    "../components/**/*.vue",
+    "../hooks/**/*.ts",
+    "../utils/**/*.ts",
+    "../constants/**/*.ts",
+    "../icons/src/**/*.ts",
+    "../../typings/env.d.ts",
+    "../../typings/style.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "es",
+    "lib",
+    "__tests__",
+    "vite.config*.ts",
+    "../components/**/demo/**"
+  ]
+}

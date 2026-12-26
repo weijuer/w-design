@@ -1,4 +1,5 @@
 @use '../../_common/var' as *;
+@use '../../_common/glass' as *;
 
 :root,
 :host {
@@ -56,16 +57,20 @@ $placements: (
     width: 100%;
     max-width: min(var(--w-modal-max-width, 34rem), calc(100vw - 32px));
     max-height: calc(100vh - 64px);
-    background-color: var(--w-bg-color, var(--color-bg, #ffffff));
+    @include liquid-glass(true);
     color: var(--w-text-color, var(--color-contrast-higher, #111827));
-    border: 1px solid var(--w-border-color, var(--w-border-color-default, rgba(15, 23, 42, 0.08)));
     border-radius: var(--w-radius-large, 14px);
-    box-shadow:
-      0 24px 48px -12px rgba(15, 23, 42, 0.24),
-      0 0 0 1px rgba(15, 23, 42, 0.04);
     transition:
-      transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.22s ease;
+      transform var(--w-duration-base, 220ms) var(--w-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+      opacity var(--w-duration-base, 220ms) ease;
+
+    .w-modal.is-solid & {
+      background: var(--w-bg-elevated, #ffffff);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border: 1px solid var(--w-border-color, #e2e8f0);
+      box-shadow: var(--w-shadow-lg, 0 20px 44px -12px rgba(15, 23, 42, 0.16));
+    }
 
     .w-modal__header {
       padding: 18px 48px 14px 24px;
@@ -81,7 +86,7 @@ $placements: (
 
     .w-modal__body {
       padding: 8px 24px 18px;
-      font-size: 14px;
+      font-size: var(--w-font-size-base, 0.875rem);
       line-height: 1.6;
       word-wrap: break-word;
       overflow-y: auto;
@@ -112,7 +117,7 @@ $placements: (
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: var(--w-font-size-base, 0.875rem);
       color: var(--w-text-secondary, var(--color-contrast-medium, #64748b));
       background: transparent;
       cursor: pointer;

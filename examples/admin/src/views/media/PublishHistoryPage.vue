@@ -167,7 +167,7 @@ const handleCreatePublish = () => {
               <template #platforms="{ row }">
                 <div class="platform-tags">
                   <WChip
-                    v-for="pk in row.platforms"
+                    v-for="pk in row.platforms as PlatformKey[]"
                     :key="pk"
                     :type="platformMap[pk].chipType"
                     size="small"
@@ -179,8 +179,12 @@ const handleCreatePublish = () => {
               </template>
 
               <template #status="{ row }">
-                <WChip :type="statusMeta[row.status].type" size="small" flat>
-                  {{ statusMeta[row.status].label }}
+                <WChip
+                  :type="statusMeta[row.status as PublishRecord['status']].type"
+                  size="small"
+                  flat
+                >
+                  {{ statusMeta[row.status as PublishRecord['status']].label }}
                 </WChip>
               </template>
 

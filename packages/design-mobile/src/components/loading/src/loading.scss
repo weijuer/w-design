@@ -1,0 +1,25 @@
+.wm-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--w-text-secondary, #64748b);
+  font-size: var(--w-font-size-sm, 0.8125rem);
+
+  &.is-vertical {
+    flex-direction: column;
+  }
+
+  &__spinner {
+    display: inline-block;
+    border-radius: 50%;
+    border: 2px solid color-mix(in oklab, currentColor 25%, transparent);
+    border-top-color: currentColor;
+    animation: wm-loading-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes wm-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

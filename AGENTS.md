@@ -11,13 +11,18 @@
 | 包路径 | 包名 | 职责 |
 |---|---|---|
 | `packages/components` | `@w-design/components` | 核心组件源码实现（每个组件独立目录、类型、样式与入口） |
-| `packages/design-vue` | `w-design-vue` | 组件库统一聚合发布包（全量注册 `components.ts`、ES/CJS/UMD/CSS 产物） |
+| `packages/design-vue` | `w-design-vue` | PC 端组件库统一聚合发布包（全量注册 `components.ts`、ES/CJS/UMD/d.ts/CSS 产物） |
+| `packages/design-mobile` | `w-design-mobile` | 企业级移动端组件库（`Wm` 前缀、`wm-` 样式前缀、安全区/触控手势/Liquid Glass 适配） |
+| `packages/design-chat` | `w-design-chat` | AI 对话与 Web Components 扩展组件库 |
+| `packages/icons` | `@w-design/icons` | 统一 SVG 图标组件包（ES/CJS/d.ts） |
 | `packages/hooks` | `@w-design/hooks` | 通用 Vue 3 组合式 Hooks（`useEventListener`、`useDraggable`、`useRelation` 等） |
 | `packages/utils` | `@w-design/utils` | 通用工具函数、`withInstall` 安装器、`WDesignVueResolver` 按需解析器 |
 | `packages/constants` | `@w-design/constants` | 全局常量与 InjectionKey 约定 |
 | `packages/eslint-config` | `@w-design/eslint-config` | 统一 ESLint Flat Config 规则 |
 | `docs` | `w-design-docs` | VitePress 文档站点（含 `vue preview` 沙箱实时预览） |
 | `play` | `@w-design/play` | 本地组件开发调试 Playground |
+| `examples/admin` | `@w-design/example-admin` | 超级自媒体运营管理平台示例应用 |
+| `examples/web` | `@w-design/example-web` | 企业官网 / 品牌展示示例应用 |
 
 ---
 
@@ -45,30 +50,33 @@
 
 ---
 
-## 3. 设计令牌与主题色系统（Design Tokens）
+## 3. 设计令牌、公共样式与主题系统（Design Tokens & `_common`）
 
-所有组件样式**禁止硬编码品牌色或语义色**，必须优先引用 `packages/components/_common/_root.scss` 中定义的 CSS Custom Properties，并提供回退值：
+`packages/components/_common/` 为全库共享的底层设计系统，所有组件样式**禁止硬编码品牌色或语义色**，必须优先引用 `_root.scss` 中定义的三层 CSS Custom Properties，并提供回退值：
 
-### 3.1 核心主题色与语义色
-| Token | 默认值 | 用途 |
-|---|---|---|
-| `--color-primary` | `#4827ec` | 品牌主色（主按钮、激活态、焦点、进度高亮） |
-| `--color-success` | `#52c41a` | 成功态 |
-| `--color-warning` | `#faad14` | 警告态 |
-| `--color-danger` | `#ff4d4f` | 危险 / 错误态 |
-| `--color-info` | `#1890ff` | 信息提示态 |
-| `--color-default` | `#b4b4b4` | 默认中性态 |
+### 3.1 `_common` 公共模块职责
+- `_root.scss`：三层设计令牌（基础调色板、语义动态派生色、表面/文字/边框/圆角/阴影/动效/Glass/Z-Index）及明暗主题、高对比度模式覆盖。
+- `_glass.scss`：Liquid Glass 液态玻璃质感 Mixin（`@include liquid-glass`），包含高光描边、背景模糊与降透明度兼容。
+- `_mixin.scss`：通用交互与布局 Mixin（`@include focus-ring`、`@include surface-card`、`@include truncate`、`@include reduced-motion`、`@include forced-colors-border`）。
+- `_utils.scss`：全局原子工具类（`.sr-only`、`.sr-only-focusable`、`.w-glass`、`.w-surface`、`.w-surface-elevated`、`.w-tabular-nums`、`.w-truncate`、`.w-focus-ring`）。
+- `_function.scss` / `_layout.scss` / `_animate.scss` / `_static.scss`：间距函数（`space($multiplier)`）、栅格/断点辅助、动画关键帧与静态基础规则。
 
-### 3.2 中性色、圆角、阴影与层级
-- **背景与文字**：`--color-bg`、`--color-bg-dark`、`--color-contrast-higher` / `high` / `medium` / `low`、`--w-border-color-default`
-- **圆角**：`--w-radius-tiny` (`4px`)、`--w-radius-small` (`8px`)、`--w-radius-medium` (`12px`)、`--w-radius-large` (`14px`)、`--w-radius-full` (`9999px`)
-- **阴影**：`--w-shadow`
-- **Z-Index 层级**：`--w-index-header` (`3`)、`--w-index-popover` (`5`)、`--w-index-fixed-element` (`10`)、`--w-index-overlay` (`15`)（全局浮层如 `Drawer`/`Modal`/`Popover`/`Message` 使用约定区间：`900` BackTop -> `1000` Drawer/Modal -> `1500` Popover/Dropdown -> `2000` Message）
+### 3.2 三层 Design Tokens 体系
+1. **Tier 1 — 基础调色板（Primitives & Brand）**：
+   - `--color-primary` (`#4827ec`)、`--color-success` (`#52c41a`)、`--color-warning` (`#faad14`)、`--color-danger` (`#ff4d4f`)、`--color-info` (`#1890ff`)、`--color-default` (`#b4b4b4`)、`--focus`
+2. **Tier 2 — 语义动态派生色（Semantic Dynamic Tints）**：
+   - 使用 `color-mix(in oklab, ...)`（禁止在包含中性灰/黑白的混合中使用 `in oklch`，避免色相偏移）动态生成柔和背景与交互态：
+   - `--w-primary-soft`、`--w-primary-hover`、`--w-primary-active`、`--w-success-soft`、`--w-warning-soft`、`--w-danger-soft`、`--w-info-soft`
+3. **Tier 3 — 表面、文字、边框、动效与 Glass Tokens**：
+   - **表面与文字**：`--w-bg-color`、`--w-bg-elevated`、`--w-text-color`、`--w-text-secondary`、`--w-border-color`、`--w-fill-light`、`--w-hover-bg`、`--w-skeleton-bg`（兼容 `--color-bg`、`--color-contrast-*`、`--w-border-color-default`）
+   - **Liquid Glass**：`--w-glass-bg`、`--w-glass-bg-elevated`、`--w-glass-border`、`--w-glass-highlight`、`--w-glass-blur`、`--w-glass-shadow`；组件通过 `glass` Prop 或 `.w-glass` / `@include liquid-glass` 启用，并在 `@media (prefers-reduced-transparency: reduce)` 下自动降级为不透明表面。
+   - **圆角、阴影、焦点与动效**：`--w-radius-tiny` (`4px`) / `small` (`8px`) / `medium` (`12px`) / `large` (`14px`) / `full` (`9999px`)；`--w-shadow-xs/sm/md/lg`；`--w-focus-ring`；`--w-duration-fast/base/slow`、`--w-ease-out`、`--w-ease-standard`。
+   - **Z-Index 层级**：`--w-index-header` (`3`)、`--w-index-popover` (`5`)、`--w-index-fixed-element` (`10`)、`--w-index-overlay` (`15`)（全局浮层约定区间：`900` BackTop -> `1000` Drawer/Modal -> `1500` Popover/Dropdown -> `2000` Message）。
 
-### 3.3 Shadow DOM 兼容性红线（关键）
-文档站点 `VuePreview` 使用 **Shadow DOM** 隔离预览样式。因此：
-- 声明全局或组件级 CSS 变量时，**必须使用 `:root, :host { ... }`**，禁止仅写 `:root { ... }`，否则 Shadow DOM 内部组件无法命中变量。
-- 所有组件样式**必须在组件 `.vue` 文件内通过 `<style lang="scss" src="./<name>.scss" />` 引入**，确保统一打包进 `w-design-vue/dist/index.css`。
+### 3.3 主题、色彩空间与无障碍适配（强制）
+- **明暗主题与 `color-scheme`**：根选择器声明 `color-scheme: light`，暗黑选择器（`:root.dark, :root[data-theme='dark'], :host-context(.dark), :host-context([data-theme='dark'])`）声明 `color-scheme: dark` 并覆盖语义 Token；应用 HTML 模板 `<head>` 必须包含 `<meta name="color-scheme" content="light dark" />`。
+- **强制高对比度（Forced Colors）**：`_root.scss` 与交互组件在 `@media (forced-colors: active)` 下回退至系统颜色关键字（`Canvas`、`CanvasText`、`ButtonBorder`、`Highlight`），确保 Windows 高对比度模式可用。
+- **Shadow DOM 兼容性红线（关键）**：文档站点 `VuePreview` 使用 **Shadow DOM** 隔离预览样式。声明全局或组件级 CSS 变量时，**必须使用 `:root, :host { ... }`**，禁止仅写 `:root { ... }`；所有组件样式**必须在组件 `.vue` 文件内通过 `<style lang="scss" src="./<name>.scss" />` 引入**，确保统一打包进 `w-design-vue/dist/index.css` 与各组件独立样式目录。
 
 ---
 
@@ -126,7 +134,7 @@ packages/components/<component-name>/
 ## 6. 文档与构建同步规范
 
 - **`vue preview` 单块约束**：每个 ```` ```vue preview ```` 代码块是一个独立 SFC，**只能包含一个 `<script setup lang="ts">` 标签**，禁止拆分多个 `<script setup>`。
-- **产物同步**：每次修改或新增组件后，必须重新构建 `packages/design-vue` 并同步静态资源到文档站点：
+- **产物同步**：每次修改或新增组件后，必须重新构建 `packages/design-vue`（标准产出 `es/components/<name>/index.js`、扁平化 `es/components/<name>/index.d.ts` 及 `es/components/<name>/style/index.css`）并同步静态资源到文档站点：
   1. 构建组件库：`cd packages/design-vue && vite build -c vite.config.ts && vite build -c vite.config.esm-browser.ts`
   2. 同步文档静态库：`cp -r packages/design-vue/dist/* docs/.vitepress/public/lib/`
   3. 校验文档构建：`cd docs && vitepress build`

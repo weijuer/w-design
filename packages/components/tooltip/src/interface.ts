@@ -47,7 +47,12 @@ export const tooltipProps = {
   defaultOpen: Boolean,
   className: String,
   color: String,
-  arrowed: Boolean
+  arrowed: Boolean,
+  showArrow: Boolean,
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const tooltipEmits = ['update:modelValue', 'change', 'close']

@@ -13,6 +13,10 @@ export const alertProps = {
   showIcon: {
     type: Boolean,
     default: true
+  },
+  glass: {
+    type: Boolean,
+    default: false
   }
 }
 

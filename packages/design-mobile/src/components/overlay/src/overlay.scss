@@ -1,0 +1,22 @@
+.wm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.56);
+  overflow: hidden;
+  overscroll-behavior: contain;
+
+  &.is-blur {
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+}
+
+.wm-overlay-fade-enter-active,
+.wm-overlay-fade-leave-active {
+  transition: opacity 0.22s ease;
+}
+
+.wm-overlay-fade-enter-from,
+.wm-overlay-fade-leave-to {
+  opacity: 0;
+}

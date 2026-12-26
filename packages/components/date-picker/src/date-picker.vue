@@ -50,7 +50,7 @@
         v-if="isOpen"
         ref="panelRef"
         class="w-date-picker__panel"
-        :class="{ 'is-range': isRange }"
+        :class="{ 'is-range': isRange, 'is-glass': glass }"
         :style="panelStyle"
         role="dialog"
         aria-label="选择日期"

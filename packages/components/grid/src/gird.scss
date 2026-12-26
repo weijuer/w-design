@@ -21,9 +21,7 @@ $breakpoints: (
 ) !default;
 
 @mixin create-selectors($breakpoint: null) {
-  $infix: if(
-    sass($breakpoint ==null): '' ; else: '__#{$breakpoint}'
-  );
+  $infix: if($breakpoint == null, '', '__#{$breakpoint}');
 
   @for $i from 1 through $columns {
     .w-col#{$infix}-#{$i} {

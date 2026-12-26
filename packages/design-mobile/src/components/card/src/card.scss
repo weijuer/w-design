@@ -1,0 +1,109 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-card {
+  padding: 10px 14px;
+  background: var(--w-bg-color, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  font-size: var(--w-font-size-sm, 0.8125rem);
+
+  &.is-glass {
+    @include liquid-glass();
+    border-radius: 12px;
+  }
+
+  &__header {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__thumb {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--w-fill-light, #f8fafc);
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__tag {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--color-danger, #ee0a24);
+    color: var(--w-text-inverse, #ffffff);
+    font-size: 10px;
+    font-weight: 600;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__title {
+    font-size: var(--w-font-size-base, 0.875rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__desc {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+    margin-top: 2px;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+
+  &__price {
+    font-size: var(--w-font-size-md, 1rem);
+    font-weight: 700;
+    color: var(--color-danger, #ee0a24);
+  }
+
+  &__currency {
+    font-size: var(--w-font-size-xs, 0.75rem);
+  }
+
+  &__origin-price {
+    margin-left: 6px;
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+    text-decoration: line-through;
+  }
+
+  &__num {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__footer {
+    margin-top: 8px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

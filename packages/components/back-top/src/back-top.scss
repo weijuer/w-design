@@ -1,22 +1,30 @@
+@use '../../_common/glass' as *;
+
 .w-back-top {
   position: fixed;
   z-index: 900;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  border: 1px solid var(--w-border-color, #e5e7eb);
-  background: var(--w-bg-color, #ffffff);
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  background: var(--w-bg-elevated, #ffffff);
   color: var(--color-primary, #4827ec);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  box-shadow: var(--w-shadow-md, 0 4px 12px rgba(0, 0, 0, 0.12));
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform var(--w-duration-base, 200ms) var(--w-ease-standard, ease),
+    box-shadow var(--w-duration-base, 200ms) var(--w-ease-standard, ease);
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    box-shadow: var(--w-shadow-lg, 0 6px 16px rgba(0, 0, 0, 0.16));
   }
 
   &:focus-visible {

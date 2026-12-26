@@ -4,6 +4,8 @@
     :trigger="trigger"
     :placement="placement"
     :disabled="disabled"
+    :show-arrow="showArrow"
+    :glass="glass"
     @open="emit('visible-change', true)"
     @close="emit('visible-change', false)"
   >

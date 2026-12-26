@@ -16,7 +16,7 @@ interface ComponentResolverObject {
   resolve: ComponentResolverFunction
 }
 
-type ComponentResolver = ComponentResolverFunction | ComponentResolverObject
+export type ComponentResolver = ComponentResolverFunction | ComponentResolverObject
 
 export interface WDesignVueResolverOptions {
   /**
@@ -30,6 +30,11 @@ export interface WDesignVueResolverOptions {
    * exclude component name, if match do not resolve the name
    */
   exclude?: RegExp
+
+  /**
+   * custom component prefix (default: 'W' for Vue, 'Wm' for Mobile)
+   */
+  prefix?: string
 }
 
 function kebabCase(key: string) {
@@ -48,7 +53,7 @@ function getSideEffects(
   if (importStyle === 'sass') {
     return [`w-design-vue/es/components/${partialName}/src/${partialName}.scss`]
   } else {
-    return [`w-design-vue/es/components/${partialName}/src/${partialName}.css`]
+    return [`w-design-vue/es/components/${partialName}/style/index.css`]
   }
 }
 
@@ -60,20 +65,51 @@ function getSideEffects(
  */
 export default function WDesignVueResolver(
   options: WDesignVueResolverOptions = {}
-): ComponentResolver {
+): ComponentResolverObject {
+  const prefix = options.prefix || 'W'
+  const pattern = new RegExp(`^${prefix}[A-Z]`)
+
   return {
     type: 'component',
     resolve: (name: string) => {
       if (options.exclude && name.match(options.exclude)) return
-      if (/^W[A-Z]/.test(name)) {
-        const compName = name.slice(1)
+      if (pattern.test(name)) {
+        const compName = name.slice(prefix.length)
         const partialName = kebabCase(compName)
 
         return {
-          name,
+          name: `W${compName}`,
+          as: name,
           from: 'w-design-vue',
-          // from: `w-design-vue/es/components/${partialName}`,
           sideEffects: getSideEffects(partialName, options)
+        }
+      }
+    }
+  }
+}
+
+export function WDesignMobileResolver(
+  options: WDesignVueResolverOptions = {}
+): ComponentResolverObject {
+  const prefix = options.prefix || 'Wm'
+  const pattern = new RegExp(`^${prefix}[A-Z]`)
+
+  return {
+    type: 'component',
+    resolve: (name: string) => {
+      if (options.exclude && name.match(options.exclude)) return
+      if (pattern.test(name)) {
+        const compName = name.slice(prefix.length)
+        const partialName = kebabCase(compName)
+        const { importStyle = 'css' } = options
+
+        return {
+          name: `Wm${compName}`,
+          as: name,
+          from: 'w-design-mobile',
+          sideEffects: importStyle
+            ? [`w-design-mobile/es/components/${partialName}/style/index.css`]
+            : undefined
         }
       }
     }

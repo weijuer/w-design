@@ -10,3 +10,5 @@ export const WMenuItemGroup = withInstall(MenuItemGroup)
 export const WSubMenu = withInstall(SubMenu)
 
 export default WMenu
+
+export * from './src/interface'
