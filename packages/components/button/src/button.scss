@@ -35,7 +35,7 @@ $btn-sizes: (
   @extend %button-base;
   margin: 0;
 
-  &.is-glass {
+  &.is-glass.w-button__default:not(.is-light):not(.is-plain) {
     @include liquid-glass();
     color: var(--w-text-color, #0f172a);
   }
@@ -189,6 +189,15 @@ $btn-sizes: (
           &::after {
             outline: 8px solid var(--color-#{$theme-name}, #{$theme-value});
           }
+        }
+
+        &.is-glass:not(.is-light):not(.is-plain):not(.is-outlined) {
+          background: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 90%, transparent);
+          border-color: color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 65%, rgba(255, 255, 255, 0.35));
+          backdrop-filter: var(--w-glass-blur, blur(14px) saturate(160%));
+          -webkit-backdrop-filter: var(--w-glass-blur, blur(14px) saturate(160%));
+          box-shadow: 0 6px 16px -4px color-mix(in srgb, var(--color-#{$theme-name}, #{$theme-value}) 35%, transparent);
+          color: if($theme-name == 'light', var(--w-text-color, #0f172a), #fff);
         }
 
         &.is-plain {

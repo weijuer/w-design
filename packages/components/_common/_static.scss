@@ -1,24 +1,25 @@
 .form-control {
-  color: var(--color-contrast-higher);
-  background: var(--color-bg-dark);
-  padding: var(--space-2xs);
-  font-size: 1em;
-  line-height: 1.2;
-  border: 2px solid var(--color-contrast-lower);
-  border-radius: var(--w-radius-small);
+  color: var(--w-text-color, var(--color-contrast-higher, #0f172a));
+  background: var(--w-glass-bg-elevated, var(--color-bg-dark, #ffffff));
+  padding: var(--space-2xs, 0.5rem 0.65rem);
+  font-size: var(--w-font-size-base, 0.8125rem);
+  line-height: 1.4;
+  border: 1px solid var(--w-border-color, var(--color-contrast-lower, #e2e8f0));
+  border-radius: var(--w-radius-small, 8px);
   box-sizing: border-box;
-  transition: 0.2s;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 
   &[readonly],
   &:disabled {
-    opacity: var(--w-disabled-opacity);
+    opacity: var(--w-disabled-opacity, 0.5);
     cursor: not-allowed;
   }
 
   &:focus,
   &:focus-within {
-    background: var(--color-bg);
-    border: 2px solid var(--color-primary);
+    background: var(--w-bg-elevated, var(--color-bg, #ffffff));
+    border-color: var(--color-primary, #d97706);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary, #d97706) 16%, transparent);
     outline: none;
   }
 }

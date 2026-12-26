@@ -16,7 +16,10 @@ export const previewProps = {
   hoverable: Boolean,
   loading: Boolean,
   bordered: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const previewEmits = ['click', 'action-click']

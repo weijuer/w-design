@@ -103,6 +103,13 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     } else if (sub === 'end') {
       state.left = left + window.scrollX + width - popperWidth
     }
+
+    const minLeft = window.scrollX + 8
+    const maxLeft = Math.max(minLeft, window.scrollX + window.innerWidth - popperWidth - 8)
+    const minTop = window.scrollY + 8
+    const maxTop = Math.max(minTop, window.scrollY + window.innerHeight - popperHeight - 8)
+    state.left = Math.min(Math.max(minLeft, state.left), maxLeft)
+    state.top = Math.min(Math.max(minTop, state.top), maxTop)
   }
 
   const updateHorizontal = (dir: string, sub: string | undefined) => {
@@ -129,6 +136,13 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     } else if (sub === 'end') {
       state.top = top + window.scrollY + height - popperHeight
     }
+
+    const minLeft = window.scrollX + 8
+    const maxLeft = Math.max(minLeft, window.scrollX + window.innerWidth - popperWidth - 8)
+    const minTop = window.scrollY + 8
+    const maxTop = Math.max(minTop, window.scrollY + window.innerHeight - popperHeight - 8)
+    state.left = Math.min(Math.max(minLeft, state.left), maxLeft)
+    state.top = Math.min(Math.max(minTop, state.top), maxTop)
   }
 
   const updateTarget = () => {

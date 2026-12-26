@@ -116,7 +116,7 @@ const {
 } = useSelect(props, emit)
 
 const dropdownRef = ref<HTMLElement | null>(null)
-const dropdownPos = ref({ top: 0, left: 0, width: 200 })
+const dropdownPos = ref({ top: 0, left: 0, width: 160, maxHeight: 288 })
 const searchQuery = ref('')
 
 const filteredOptionList = computed(() => {
@@ -158,24 +158,38 @@ const teleportTarget = computed<string | ShadowRoot>(() => {
 const dropdownStyle = computed(() => ({
   top: `${dropdownPos.value.top}px`,
   left: `${dropdownPos.value.left}px`,
-  minWidth: `${dropdownPos.value.width}px`
+  minWidth: `${dropdownPos.value.width}px`,
+  maxHeight: `${dropdownPos.value.maxHeight}px`
 }))
 
 const updatePosition = () => {
   if (!_ref.value || typeof window === 'undefined') return
   const rect = _ref.value.getBoundingClientRect()
-  const dropdownHeight = dropdownRef.value?.getBoundingClientRect().height ?? 288
-  const dropdownWidth = Math.max(rect.width, 160)
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  const margin = 8
   const gap = 4
-  const below = window.innerHeight - rect.bottom
-  const top =
-    below < dropdownHeight + gap && rect.top > below
-      ? Math.max(8, rect.top - dropdownHeight - gap)
-      : Math.min(rect.bottom + gap, window.innerHeight - dropdownHeight - 8)
+
+  const measuredRect = dropdownRef.value?.getBoundingClientRect()
+  const dropdownWidth = Math.min(Math.max(rect.width, 120), vw - margin * 2)
+  const actualWidth = Math.min(measuredRect?.width || dropdownWidth, vw - margin * 2)
+  const availBelow = Math.max(80, vh - rect.bottom - margin)
+  const availAbove = Math.max(80, rect.top - margin)
+  const rawHeight = measuredRect?.height ?? 260
+  const openUp = availBelow < Math.min(rawHeight, 180) && availAbove > availBelow
+  const maxHeight = Math.max(110, Math.min(288, openUp ? availAbove : availBelow))
+  const effectiveHeight = Math.min(rawHeight, maxHeight)
+
+  const top = openUp
+    ? Math.max(margin, rect.top - effectiveHeight - gap)
+    : Math.min(rect.bottom + gap, Math.max(margin, vh - effectiveHeight - margin))
+  const left = Math.max(margin, Math.min(rect.left, vw - actualWidth - margin))
+
   dropdownPos.value = {
     top,
-    left: Math.max(8, Math.min(rect.left, window.innerWidth - dropdownWidth - 8)),
-    width: dropdownWidth
+    left,
+    width: dropdownWidth,
+    maxHeight
   }
 }
 

@@ -29,7 +29,10 @@ export const buttonProps = {
   dashed: Boolean,
   round: Boolean,
   circle: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const buttonEmits = {

@@ -58,7 +58,8 @@ const isOpen = computed(() => (isControlled.value ? Boolean(props.modelValue) : 
 const panelStyle = computed(() => {
   const style: Record<string, string> = {
     top: `${coords.value.top}px`,
-    left: `${coords.value.left}px`
+    left: `${coords.value.left}px`,
+    maxWidth: 'calc(100vw - 16px)'
   }
   if (props.width !== undefined) {
     style.width = typeof props.width === 'number' ? `${props.width}px` : props.width
