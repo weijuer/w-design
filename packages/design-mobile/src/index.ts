@@ -73,7 +73,7 @@ export * from './components/tree-select'
 export * from './components/floating-panel'
 export { WDesignMobileResolver } from './resolver'
 
-export const version = '1.0.0'
+export const version = '5.0.0'
 
 export interface MobileInstallOptions {
   /** Custom global component registration prefix (defaults to 'Wm') */
