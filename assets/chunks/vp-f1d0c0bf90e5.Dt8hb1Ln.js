@@ -1,0 +1,1 @@
+import{WInputNumber as t}from"./index.Bb7tjyiW.js";import{d as l,b as n,o as r,p as u,k as p}from"./framework.BDrYH0xc.js";const c=l({__name:"vp-f1d0c0bf90e5",setup(s){const e=u(0);return(m,o)=>(r(),n(p(t),{modelValue:e.value,"onUpdate:modelValue":o[0]||(o[0]=a=>e.value=a),step:2},null,8,["modelValue"]))}});export{c as default};

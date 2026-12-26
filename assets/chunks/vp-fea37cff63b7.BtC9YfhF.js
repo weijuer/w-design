@@ -1,0 +1,1 @@
+import{WButton as o,WPopconfirm as r}from"./index.Bb7tjyiW.js";import{d as s,b as f,o as n,w as t,G as d,a as p,k as a}from"./framework.BDrYH0xc.js";const u=s({__name:"vp-fea37cff63b7",setup(i){return(c,e)=>(n(),f(a(r),{title:"此提示不会弹出",disabled:""},{default:t(()=>[d(a(o),{disabled:""},{default:t(()=>[...e[0]||(e[0]=[p("已禁用确认",-1)])]),_:1})]),_:1}))}});export{u as default};

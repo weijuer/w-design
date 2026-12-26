@@ -1,0 +1,1 @@
+import{WButton as o,WSpace as r}from"./index.Bb7tjyiW.js";import{d as n,b as s,o as u,w as t,G as f,a as l,k as a}from"./framework.BDrYH0xc.js";const m=n({__name:"vp-4fc6c6e1de67",setup(p){return(c,e)=>(u(),s(a(r),null,{default:t(()=>[f(a(o),null,{default:t(()=>[...e[0]||(e[0]=[l("Default",-1)])]),_:1})]),_:1}))}});export{m as default};

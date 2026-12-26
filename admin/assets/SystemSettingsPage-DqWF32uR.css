@@ -1,0 +1,1 @@
+.color-swatches[data-v-b326670b]{display:flex;gap:10px}.color-swatch[data-v-b326670b]{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .2s}.color-swatch[data-v-b326670b]:hover{transform:scale(1.1)}.color-swatch.is-active[data-v-b326670b]{border-color:var(--w-text-color, #111827);box-shadow:0 0 0 2px #fff inset}

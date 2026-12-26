@@ -1,0 +1,1 @@
+import{WCard as t}from"./index.Bb7tjyiW.js";import{d as a,b as o,o as r,w as s,j as n,k as p}from"./framework.BDrYH0xc.js";const m=a({__name:"vp-0924c4a9a3e3",setup(c){return(f,e)=>(r(),o(p(t),{title:"卡片标题",actions:["编辑","删除"]},{default:s(()=>[...e[0]||(e[0]=[n("p",null,"卡片内容",-1)])]),_:1}))}});export{m as default};

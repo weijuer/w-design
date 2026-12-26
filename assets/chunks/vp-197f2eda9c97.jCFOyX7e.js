@@ -1,0 +1,1 @@
+import{WSkeleton as e}from"./index.Bb7tjyiW.js";import{d as a,b as o,o as t,k as r}from"./framework.BDrYH0xc.js";const m=a({__name:"vp-197f2eda9c97",setup(n){return(s,c)=>(t(),o(r(e),{animated:!1,title:!1,rows:4}))}});export{m as default};

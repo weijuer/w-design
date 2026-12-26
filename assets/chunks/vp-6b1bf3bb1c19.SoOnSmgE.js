@@ -1,0 +1,1 @@
+import{WCard as t}from"./index.Bb7tjyiW.js";import{d as a,b as o,o as r,w as s,j as n,k as p}from"./framework.BDrYH0xc.js";const _=a({__name:"vp-6b1bf3bb1c19",setup(f){return(l,e)=>(r(),o(p(t),{title:"卡片标题"},{default:s(()=>[...e[0]||(e[0]=[n("p",null,"卡片内容",-1)])]),_:1}))}});export{_ as default};

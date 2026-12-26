@@ -1,0 +1,1 @@
+import{WDetails as a}from"./index.Bb7tjyiW.js";import{d as o,b as t,o as r,w as s,j as n,k as p}from"./framework.BDrYH0xc.js";const _=o({__name:"vp-3d2a1910096f",setup(m){return(f,e)=>(r(),t(p(a),{summary:"默认展开",open:""},{default:s(()=>[...e[0]||(e[0]=[n("p",null,"设置了 open 属性后，初始化时即处于展开状态。",-1)])]),_:1}))}});export{_ as default};
