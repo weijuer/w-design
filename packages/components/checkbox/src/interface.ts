@@ -38,7 +38,7 @@ export const checkboxProps = {
   },
   type: {
     type: String as PropType<Type>,
-    default: 'default'
+    default: 'primary'
   },
   trueValue: {
     type: [Boolean, String, Number],
@@ -62,6 +62,11 @@ export const checkboxGroupProps = {
   modelValue: {
     type: unknownProp
   },
+  type: {
+    type: String as PropType<Type>,
+    default: 'primary'
+  },
+  size: String as PropType<Size>,
   orientation: {
     type: String as PropType<Orientation>,
     default: 'vertical'

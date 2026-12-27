@@ -42,50 +42,56 @@
     </div>
 
     <Teleport :to="teleportTarget">
-      <div
-        v-if="isOpen"
-        ref="panelRef"
-        class="w-time-picker__panel"
-        :class="{ 'is-glass': glass }"
-        :style="panelStyle"
-        role="dialog"
-        aria-label="选择时间"
-      >
-        <div class="w-time-picker__columns">
-          <div class="w-time-picker__col" role="listbox" aria-label="小时">
-            <button
-              v-for="h in hours"
-              :key="h"
-              type="button"
-              class="w-time-picker__item"
-              :class="{ 'is-selected': h === selectedHour }"
-              @click="pickHour(h)"
-            >
-              {{ h }}
-            </button>
+      <Transition name="w-time-picker-fade">
+        <div
+          v-if="isOpen"
+          ref="panelRef"
+          class="w-time-picker__panel"
+          :class="{ 'is-glass': glass }"
+          :style="panelStyle"
+          role="dialog"
+          aria-label="选择时间"
+        >
+          <div class="w-time-picker__col-headers" aria-hidden="true">
+            <span>时</span>
+            <span>分</span>
           </div>
-          <div class="w-time-picker__col" role="listbox" aria-label="分钟">
-            <button
-              v-for="m in minutes"
-              :key="m"
-              type="button"
-              class="w-time-picker__item"
-              :class="{
-                'is-selected': m === selectedMinute,
-                'is-disabled': isTimeDisabled(selectedHour, m)
-              }"
-              :disabled="isTimeDisabled(selectedHour, m)"
-              @click="pickMinute(m)"
-            >
-              {{ m }}
-            </button>
+          <div class="w-time-picker__columns">
+            <div class="w-time-picker__col" role="listbox" aria-label="小时">
+              <button
+                v-for="h in hours"
+                :key="h"
+                type="button"
+                class="w-time-picker__item"
+                :class="{ 'is-selected': h === selectedHour }"
+                @click="pickHour(h)"
+              >
+                {{ h }}
+              </button>
+            </div>
+            <div class="w-time-picker__col" role="listbox" aria-label="分钟">
+              <button
+                v-for="m in minutes"
+                :key="m"
+                type="button"
+                class="w-time-picker__item"
+                :class="{
+                  'is-selected': m === selectedMinute,
+                  'is-disabled': isTimeDisabled(selectedHour, m)
+                }"
+                :disabled="isTimeDisabled(selectedHour, m)"
+                @click="pickMinute(m)"
+              >
+                {{ m }}
+              </button>
+            </div>
+          </div>
+          <div class="w-time-picker__footer">
+            <button type="button" class="w-time-picker__now-btn" @click="selectNow">此刻</button>
+            <button type="button" class="w-time-picker__ok-btn" @click="confirmTime">确定</button>
           </div>
         </div>
-        <div class="w-time-picker__footer">
-          <button type="button" class="w-time-picker__now-btn" @click="selectNow">此刻</button>
-          <button type="button" class="w-time-picker__ok-btn" @click="confirmTime">确定</button>
-        </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

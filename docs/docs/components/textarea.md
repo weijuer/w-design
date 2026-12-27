@@ -46,7 +46,7 @@ import { WTextarea } from 'w-design-vue'
     <WTextarea disabled placeholder="禁用状态的多行输入框" rows="3" />
     <WTextarea
       label="备注信息"
-      validity-state="invalid"
+      invalid
       error-message="备注内容不能为空"
       placeholder="请输入备注"
       rows="3"
@@ -79,7 +79,8 @@ import { WTextarea } from 'w-design-vue'
 | theme | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info' \| ''` | `''` | 主题色 |
 | disabled | `boolean` | `false` | 是否禁用 |
 | readonly | `boolean` | `false` | 是否只读 |
-| error-message | `string` | `undefined` | 校验错误提示 |
+| invalid | `boolean` | `false` | 是否处于校验失败状态 |
+| error-message | `string` | `''` | 校验错误提示 |
 
 ## Events
 

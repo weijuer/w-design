@@ -2,18 +2,44 @@
 
 具有数据收集、校验和提交功能的表单，支持多种布局方式、字段级校验规则与整体禁用态。
 
-## 基础校验与提交
+## 基础校验与完整输入组件
+
+集成 `WInput`、`WSelect`、`WInputNumber`、`WCheckboxGroup`、`WSwitch` 与 `WTextarea` 等完整表单控件，支持统一校验与重置。
 
 ```vue preview
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { WForm, WFormItem, WInput, WButton, message } from 'w-design-vue'
+import {
+  WForm,
+  WFormItem,
+  WInput,
+  WSelect,
+  WInputNumber,
+  WCheckboxGroup,
+  WCheckbox,
+  WSwitch,
+  WTextarea,
+  WButton,
+  message
+} from 'w-design-vue'
 
 const formRef = ref()
 const form = reactive({
   username: '',
-  email: ''
+  email: '',
+  state: '',
+  age: 18,
+  skills: [] as string[],
+  subscribe: true,
+  bio: ''
 })
+
+const stateOptions = [
+  { label: 'California', value: 'ca' },
+  { label: 'New York', value: 'ny' },
+  { label: 'Texas', value: 'tx' },
+  { label: 'Washington', value: 'wa' }
+]
 
 const rules = {
   username: [
@@ -23,6 +49,16 @@ const rules = {
   email: [
     { required: true, message: '请输入邮箱地址', trigger: 'blur' as const },
     { type: 'email' as const, message: '请输入正确的邮箱格式', trigger: 'blur' as const }
+  ],
+  state: [
+    { required: true, message: '请在列表中选择一项。', trigger: 'change' as const }
+  ],
+  skills: [
+    { required: true, message: '请至少选择一项技术栈', trigger: 'change' as const }
+  ],
+  bio: [
+    { required: true, message: '请填写个人简介', trigger: 'blur' as const },
+    { min: 6, message: '个人简介不少于 6 个字符', trigger: 'blur' as const }
   ]
 }
 
@@ -41,12 +77,31 @@ const onReset = () => {
 </script>
 
 <template>
-  <WForm ref="formRef" :model="form" :rules="rules" label-width="88px">
+  <WForm ref="formRef" :model="form" :rules="rules" label-width="96px">
     <WFormItem label="用户名" prop="username">
       <WInput v-model="form.username" placeholder="3-12 位字符" autocomplete="username" />
     </WFormItem>
     <WFormItem label="邮箱" prop="email">
       <WInput v-model="form.email" placeholder="you@example.com" autocomplete="email" />
+    </WFormItem>
+    <WFormItem label="所在地区" prop="state">
+      <WSelect v-model="form.state" placeholder="请选择地区" :options="stateOptions" />
+    </WFormItem>
+    <WFormItem label="年龄" prop="age">
+      <WInputNumber v-model="form.age" :min="1" :max="120" />
+    </WFormItem>
+    <WFormItem label="技术栈" prop="skills">
+      <WCheckboxGroup v-model="form.skills" orientation="horizontal" type="primary">
+        <WCheckbox value="vue">Vue 3</WCheckbox>
+        <WCheckbox value="ts">TypeScript</WCheckbox>
+        <WCheckbox value="vite">Vite</WCheckbox>
+      </WCheckboxGroup>
+    </WFormItem>
+    <WFormItem label="接收通知" prop="subscribe">
+      <WSwitch v-model="form.subscribe" type="primary" />
+    </WFormItem>
+    <WFormItem label="个人简介" prop="bio">
+      <WTextarea v-model="form.bio" placeholder="请输入不少于 6 字的简介..." rows="3" show-count :maxlength="120" />
     </WFormItem>
     <WFormItem>
       <div class="demo-actions">
@@ -58,6 +113,77 @@ const onReset = () => {
 </template>
 
 <style scoped>
+.demo-actions {
+  display: flex;
+  gap: 8px;
+}
+</style>
+```
+
+## 动态增减表单项与嵌套路径校验
+
+支持 `v-for` 动态增减字段以及 `contacts.0.value` 形式的嵌套路径校验。
+
+```vue preview
+<script setup lang="ts">
+import { reactive, ref } from 'vue'
+import { WForm, WFormItem, WInput, WButton, message } from 'w-design-vue'
+
+const dynamicFormRef = ref()
+const dynamicForm = reactive({
+  contacts: [{ key: 1, value: '' }]
+})
+
+let seed = 2
+const addContact = () => {
+  dynamicForm.contacts.push({ key: seed++, value: '' })
+}
+
+const removeContact = (index: number) => {
+  if (dynamicForm.contacts.length > 1) {
+    dynamicForm.contacts.splice(index, 1)
+  }
+}
+
+const validateDynamic = async () => {
+  const valid = await dynamicFormRef.value?.validate()
+  if (valid) {
+    message.success('动态表单校验通过')
+  } else {
+    message.warning('请完善所有必填联系方式')
+  }
+}
+</script>
+
+<template>
+  <WForm ref="dynamicFormRef" :model="dynamicForm" label-width="96px">
+    <WFormItem
+      v-for="(item, index) in dynamicForm.contacts"
+      :key="item.key"
+      :label="`联系方式 ${index + 1}`"
+      :prop="`contacts.${index}.value`"
+      :rules="[{ required: true, message: '请输入联系方式', trigger: 'blur' }]"
+    >
+      <div class="dynamic-row">
+        <WInput v-model="item.value" placeholder="手机号或邮箱" />
+        <WButton v-if="dynamicForm.contacts.length > 1" size="small" @click="removeContact(index)">删除</WButton>
+      </div>
+    </WFormItem>
+    <WFormItem>
+      <div class="demo-actions">
+        <WButton @click="addContact">新增联系方式</WButton>
+        <WButton type="primary" @click="validateDynamic">校验提交</WButton>
+      </div>
+    </WFormItem>
+  </WForm>
+</template>
+
+<style scoped>
+.dynamic-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 .demo-actions {
   display: flex;
   gap: 8px;

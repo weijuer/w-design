@@ -11,6 +11,8 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
   gap: var(--w-input-number-btn-gap);
 
   input[type='number'] {
@@ -27,7 +29,9 @@
   &__input {
     min-width: var(--w-input-number-width);
     width: var(--w-input-number-width);
-    padding-right: calc(var(--w-input-number-btn-width) + var(--w-input-number-btn-gap));
+    height: 2.5rem;
+    box-sizing: border-box;
+    padding-right: calc(var(--w-input-number-btn-width) + var(--w-input-number-btn-gap) * 2);
     @extend .form-control;
   }
 

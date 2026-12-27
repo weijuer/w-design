@@ -14,20 +14,67 @@ $sizes: (
 );
 
 .w-select {
+  --w-select-radius: var(--w-radius-large, 14px);
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
   max-width: 100%;
   vertical-align: middle;
 
+  &--radius-sm { --w-select-radius: var(--w-radius-small, 8px); }
+  &--radius-md { --w-select-radius: var(--w-radius-medium, 12px); }
+  &--radius-lg { --w-select-radius: var(--w-radius-large, 14px); }
+  &--radius-full { --w-select-radius: var(--w-radius-full, 9999px); }
+
   &.is-disabled { cursor: not-allowed; }
+
+  &__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    font-weight: 500;
+    color: var(--w-text-color, #0f172a);
+  }
+
+  &__required {
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &__error {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    line-height: 1.4;
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &.is-invalid {
+    .w-select__label {
+      color: var(--color-danger, #ff4d4f);
+    }
+
+    .w-select__trigger {
+      border-color: var(--color-danger, #ff4d4f) !important;
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-danger, #ff4d4f) 14%, transparent);
+    }
+  }
 
   .w-select__trigger {
     width: 100%;
     min-height: var(--w-select-size);
     justify-content: space-between;
     gap: 0.75rem;
+    padding: 0 14px;
+    border-radius: var(--w-select-radius);
+    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.14));
+    background: var(--w-bg-elevated, #ffffff);
     text-align: left;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+
+    &:hover:not(:disabled) {
+      border-color: var(--color-primary, #4827ec);
+    }
   }
 
   .w-select__value {
@@ -61,14 +108,14 @@ $sizes: (
   min-width: 10rem;
   max-width: min(24rem, calc(100vw - 16px));
   max-height: min(18rem, calc(100vh - 16px));
-  padding: 4px;
+  padding: 6px;
   overflow: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--w-border-color, #e2e8f0);
-  border-radius: var(--w-radius-medium, 12px);
+  border-radius: var(--w-radius-large, 14px);
   background: var(--w-bg-elevated, #ffffff);
   color: var(--w-text-color, #0f172a);
-  box-shadow: var(--w-shadow-md, 0 12px 32px rgba(15, 23, 42, 0.16));
+  box-shadow: var(--w-shadow-lg, 0 16px 36px rgba(15, 23, 42, 0.18));
   z-index: 1500;
   font-size: var(--w-font-size-base, 0.875rem);
 
@@ -123,8 +170,8 @@ $sizes: (
   gap: 12px;
   width: 100%;
   min-height: 36px;
-  padding: 6px 10px;
-  border-radius: var(--w-radius-tiny, 4px);
+  padding: 8px 12px;
+  border-radius: var(--w-radius-small, 8px);
   color: var(--w-text-color, #1f2937);
   text-align: left;
   white-space: nowrap;

@@ -34,6 +34,10 @@ export const popconfirmProps = {
     type: Boolean,
     default: false
   },
+  offset: {
+    type: Number,
+    default: 8
+  },
   showArrow: {
     type: Boolean,
     default: true

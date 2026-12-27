@@ -30,10 +30,13 @@ export const useCheckbox = (props: CheckboxProps, emit: SetupContext<CheckboxEmi
 
   const checkboxClass = computed(() => {
     const { type, size, animate } = props
+    const resolvedType =
+      type && type !== 'default' ? type : (checkboxGroupContext?.props.type ?? 'primary')
+    const resolvedSize = size || checkboxGroupContext?.props.size
 
     return [
-      type ? 'w-checkbox__' + type : '',
-      size ? 'w-checkbox__' + size : '',
+      resolvedType ? 'w-checkbox__' + resolvedType : '',
+      resolvedSize ? 'w-checkbox__' + resolvedSize : '',
       slots.icon ? 'w-checkbox__icon' : '',
       {
         'is-disabled': isDisabled.value,

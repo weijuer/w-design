@@ -15,7 +15,11 @@ jobs:
           node-version: 20
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: ./node_modules/.bin/vitest run
+      - name: Lint, typecheck, and test
+        run: |
+          ./node_modules/.bin/eslint packages/components packages/design-vue packages/design-mobile packages/hooks packages/utils packages/constants packages/eslint-config vitest.config.ts
+          ./node_modules/.bin/vue-tsc --noEmit -p packages/design-vue/tsconfig.json
+          ./node_modules/.bin/vitest run
       - run: |
           pnpm -F @w-design/icons build
           pnpm -F w-design-vue build

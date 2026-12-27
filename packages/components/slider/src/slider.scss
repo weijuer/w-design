@@ -12,6 +12,10 @@
   width: 100%;
   user-select: none;
 
+  &.has-marks {
+    padding-bottom: 22px;
+  }
+
   &--size-small {
     --w-slider-track-size: 4px;
     --w-slider-thumb-size: 14px;
@@ -55,6 +59,8 @@
     align-items: center;
     width: 100%;
     height: 24px;
+    padding-inline: calc(var(--w-slider-thumb-size) / 2);
+    box-sizing: border-box;
     cursor: pointer;
     touch-action: none;
   }
@@ -96,6 +102,7 @@
     top: 50%;
     width: var(--w-slider-thumb-size);
     height: var(--w-slider-thumb-size);
+    box-sizing: border-box;
     border-radius: 50%;
     background: var(--w-bg-elevated, #ffffff);
     border: 2px solid var(--w-slider-color);
@@ -126,11 +133,14 @@
     bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%) scale(0.92);
-    padding: 2px 8px;
-    border-radius: var(--w-radius-tiny, 4px);
-    background: var(--w-text-color, #0f172a);
-    color: var(--w-bg-elevated, #ffffff);
+    padding: 3px 8px;
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-bg-elevated, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    box-shadow: var(--w-shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.08));
     font-size: 11px;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     opacity: 0;
@@ -153,13 +163,14 @@
 
   &__mark {
     position: absolute;
-    top: 100%;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
     display: inline-flex;
-    flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding: 2px 4px;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    padding: 0;
     border: none;
     background: transparent;
     color: var(--w-text-secondary, #64748b);
@@ -178,9 +189,31 @@
     height: 6px;
     border-radius: 50%;
     background: var(--w-border-color, #cbd5e1);
+    box-shadow: 0 0 0 2px var(--w-bg-elevated, #ffffff);
 
     .is-active & {
       background: var(--w-slider-color);
+    }
+  }
+
+  &__mark-label {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    width: max-content;
+    line-height: 1.2;
+
+    &.is-start {
+      left: 0;
+      transform: translateX(0);
+    }
+
+    &.is-end {
+      left: auto;
+      right: 0;
+      transform: translateX(0);
     }
   }
 
@@ -190,6 +223,8 @@
 
     .w-slider__track-wrap {
       width: 28px;
+      padding-inline: 0;
+      padding-block: calc(var(--w-slider-thumb-size) / 2);
       justify-content: center;
     }
 

@@ -57,11 +57,27 @@ export const popoverProps = {
   },
   offset: {
     type: Number,
-    default: 10
+    default: 8
   },
   showArrow: {
     type: Boolean,
     default: true
+  },
+  color: {
+    type: String as PropType<'default' | 'primary' | 'success' | 'warning' | 'danger'>,
+    default: 'default'
+  },
+  radius: {
+    type: String as PropType<'none' | 'sm' | 'md' | 'lg' | 'full'>,
+    default: 'md'
+  },
+  shadow: {
+    type: String as PropType<'none' | 'sm' | 'md' | 'lg'>,
+    default: 'md'
+  },
+  backdrop: {
+    type: String as PropType<'transparent' | 'opaque' | 'blur'>,
+    default: 'transparent'
   },
   glass: {
     type: Boolean,

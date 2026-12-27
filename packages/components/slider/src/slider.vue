@@ -5,7 +5,7 @@
       `w-slider--${orientation}`,
       `w-slider--size-${size}`,
       `w-slider--${color}`,
-      { 'is-disabled': disabled, 'is-glass': glass }
+      { 'is-disabled': disabled, 'is-glass': glass, 'has-marks': normalizedMarks.length > 0 }
     ]"
   >
     <div v-if="label || $slots.label || showValue || $slots.output" class="w-slider__header">
@@ -33,50 +33,59 @@
           :class="{ 'is-active': tick.active }"
           :style="posStyle(tick.percent)"
         />
-      </div>
 
-      <div
-        v-for="(val, idx) in thumbs"
-        :key="`thumb-${idx}`"
-        role="slider"
-        class="w-slider__thumb"
-        :class="{ 'is-dragging': activeThumb === idx }"
-        :tabindex="disabled ? -1 : 0"
-        :aria-label="label || (isRange ? (idx === 0 ? '最小值' : '最大值') : '滑块')"
-        :aria-valuemin="min"
-        :aria-valuemax="max"
-        :aria-valuenow="val"
-        :aria-valuetext="formatSingle(val)"
-        :aria-orientation="orientation"
-        :aria-disabled="disabled"
-        :style="posStyle(valueToPercent(val))"
-        @pointerdown.stop="onThumbPointerDown($event, idx)"
-        @keydown="onThumbKeydown($event, idx)"
-      >
-        <span
-          v-if="showTooltip"
-          class="w-slider__tooltip"
-          :class="{ 'is-visible': activeThumb === idx }"
+        <div
+          v-for="(val, idx) in thumbs"
+          :key="`thumb-${idx}`"
+          role="slider"
+          class="w-slider__thumb"
+          :class="{ 'is-dragging': activeThumb === idx }"
+          :tabindex="disabled ? -1 : 0"
+          :aria-label="label || (isRange ? (idx === 0 ? '最小值' : '最大值') : '滑块')"
+          :aria-valuemin="min"
+          :aria-valuemax="max"
+          :aria-valuenow="val"
+          :aria-valuetext="formatSingle(val)"
+          :aria-orientation="orientation"
+          :aria-disabled="disabled"
+          :style="posStyle(valueToPercent(val))"
+          @pointerdown.stop="onThumbPointerDown($event, idx)"
+          @keydown="onThumbKeydown($event, idx)"
         >
-          {{ formatSingle(val) }}
-        </span>
-      </div>
+          <span
+            v-if="showTooltip"
+            class="w-slider__tooltip"
+            :class="{ 'is-visible': activeThumb === idx }"
+          >
+            {{ formatSingle(val) }}
+          </span>
+        </div>
 
-      <div v-if="normalizedMarks.length" class="w-slider__marks">
-        <button
-          v-for="mark in normalizedMarks"
-          :key="`mark-${mark.value}`"
-          type="button"
-          class="w-slider__mark"
-          :class="{ 'is-active': isMarkActive(mark.value) }"
-          :style="posStyle(valueToPercent(mark.value))"
-          :disabled="disabled"
-          @pointerdown.stop
-          @click="onMarkClick(mark.value)"
-        >
-          <span class="w-slider__mark-dot" />
-          <span v-if="mark.label !== undefined" class="w-slider__mark-label">{{ mark.label }}</span>
-        </button>
+        <div v-if="normalizedMarks.length" class="w-slider__marks">
+          <button
+            v-for="mark in normalizedMarks"
+            :key="`mark-${mark.value}`"
+            type="button"
+            class="w-slider__mark"
+            :class="{ 'is-active': isMarkActive(mark.value) }"
+            :style="posStyle(valueToPercent(mark.value))"
+            :disabled="disabled"
+            @pointerdown.stop
+            @click="onMarkClick(mark.value)"
+          >
+            <span class="w-slider__mark-dot" />
+            <span
+              v-if="mark.label !== undefined"
+              class="w-slider__mark-label"
+              :class="{
+                'is-start': valueToPercent(mark.value) <= 2,
+                'is-end': valueToPercent(mark.value) >= 98
+              }"
+            >
+              {{ mark.label }}
+            </span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

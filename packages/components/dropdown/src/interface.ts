@@ -18,13 +18,17 @@ export const dropdownProps = {
     type: Boolean,
     default: true
   },
-  showArrow: {
-    type: Boolean,
-    default: false
+  radius: {
+    type: String as PropType<'none' | 'sm' | 'md' | 'lg' | 'full'>,
+    default: 'md'
+  },
+  backdrop: {
+    type: String as PropType<'transparent' | 'opaque' | 'blur'>,
+    default: 'transparent'
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 
@@ -49,6 +53,18 @@ export const dropdownItemProps = {
   icon: {
     type: String,
     default: ''
+  },
+  description: {
+    type: String,
+    default: ''
+  },
+  shortcut: {
+    type: String,
+    default: ''
+  },
+  color: {
+    type: String as PropType<'default' | 'primary' | 'success' | 'warning' | 'danger'>,
+    default: 'default'
   }
 } as const
 

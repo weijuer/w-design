@@ -1,6 +1,6 @@
 {
   "name": "@w-design/components",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "type": "module",
   "description": "Reusable UI components library",
   "main": "index.ts",

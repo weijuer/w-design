@@ -54,6 +54,22 @@
   &__error {
     font-size: var(--w-font-size-xs, 0.75rem);
     line-height: 1.4;
-    color: var(--w-danger-color, #ef4444);
+    color: var(--color-danger, #ff4d4f);
+  }
+
+  &.is-error {
+    > .w-form-item__label {
+      color: var(--color-danger, #ff4d4f);
+    }
+
+    .w-input,
+    .w-textarea__textarea,
+    .w-select__trigger,
+    .w-input-number__input,
+    .w-date-picker__control,
+    .w-time-picker__control {
+      border-color: var(--color-danger, #ff4d4f) !important;
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-danger, #ff4d4f) 14%, transparent);
+    }
   }
 }

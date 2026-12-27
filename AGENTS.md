@@ -78,6 +78,22 @@
 - **强制高对比度（Forced Colors）**：`_root.scss` 与交互组件在 `@media (forced-colors: active)` 下回退至系统颜色关键字（`Canvas`、`CanvasText`、`ButtonBorder`、`Highlight`），确保 Windows 高对比度模式可用。
 - **Shadow DOM 兼容性红线（关键）**：文档站点 `VuePreview` 使用 **Shadow DOM** 隔离预览样式。声明全局或组件级 CSS 变量时，**必须使用 `:root, :host { ... }`**，禁止仅写 `:root { ... }`；所有组件样式**必须在组件 `.vue` 文件内通过 `<style lang="scss" src="./<name>.scss" />` 引入**，确保统一打包进 `w-design-vue/dist/index.css` 与各组件独立样式目录。
 
+### 3.4 圆角规范、边界溢出、小屏幕适配与明暗主题核验红线（强制）
+所有新增或重构组件在交付前必须完成以下四项核验：
+1. **浅色 / 暗黑主题双态核验**：
+   - 严禁硬编码背景、边框或文字色（如 `#ffffff`、`#0f172a`、`#e2e8f0`、`#c8c8c8`）；必须使用 `--w-bg-color`、`--w-bg-elevated`、`--w-text-color`、`--w-text-secondary`、`--w-border-color`、`--w-border-color-hover`、`--w-fill-light`、`--w-hover-bg` 等语义令牌。
+   - 实心激活态（如默认色标签、按钮）若使用高对比文字，必须通过独立反色变量（如 `--w-tabs-active-text: var(--w-bg-color, #ffffff)`）保证暗黑模式下文字清晰可读，避免出现“白字白底”。
+2. **统一圆角尺寸体系**：
+   - 表单录入与触发器（`WInput`、`WTextarea`、`WSelect`、`WDatePicker`、`WTimePicker`、`WInputNumber`）默认采用 `--w-radius-large` (`14px`)，并按需提供 `radius`（`none | sm | md | lg | full`）变体。
+   - 浮层面板、卡片与下拉菜单（`WPopover`、`WDropdown`、`WCard`、`WTabs`）采用 `--w-radius-medium` (`12px`) 或 `--w-radius-large` (`14px`)；内部选项、微按钮与快捷键标签采用 `--w-radius-small` (`8px`) 或 `--w-radius-tiny` (`4px`)；胶囊控件与日期格采用 `--w-radius-full` (`9999px`)。
+3. **边界定位、裁切与溢出处理**：
+   - 浮层类组件（`WPopover`、`WTooltip`、`WPopconfirm`、`WDatePicker`、`WTimePicker`）统一采用视口坐标定位（`position: fixed`）并基于 `offsetWidth`/`offsetHeight` 测量尺寸，避免 `Teleport to="body"` 后拉长文档触发异常滚动条；当目标方向空间不足时自动翻转至剩余空间更大的一侧，并在贴边钳制后同步计算 `--w-arrow-x` / `--w-arrow-y`（及 `--w-arrow-start` / `--w-arrow-end`），确保角标始终指向触发元素中心。
+   - 滑块、步进器等复合组件（`WSlider`、`WInputNumber`）的滑块圆点、刻度线、标记点与步进按钮必须与轨道处于同一坐标系，或在弹性列布局中使用 `width: fit-content` 与对称内边距（如 `padding-inline: calc(var(--w-slider-thumb-size) / 2)`），严禁在 `min`/`max` 边界发生半圆裁切或按钮溢出；首尾标记标签须设置 `white-space: nowrap` 与 `is-start` / `is-end` 贴边对齐。
+   - 下拉菜单内部禁止使用负外边距抵消父容器内边距，避免在 `overflow-y: auto` 滚动容器中诱发横纵双滚动条。
+4. **小屏幕与响应式适配**：
+   - 所有弹层、选择器面板、抽屉与对话框必须声明 `max-width: calc(100vw - 16px)` 与合理的视口安全 `max-height`，确保在 `320px~640px` 窄屏下不横向溢出视口。
+   - 窄屏下标签栏、操作栏与表单布局须支持平滑横向滚动（`scrollbar-width: none`）或自动折行，并预留足够的垂直空间防止标记标签与相邻元素重叠。
+
 ---
 
 ## 4. 标准组件目录结构与注册流程

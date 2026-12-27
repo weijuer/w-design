@@ -86,6 +86,13 @@ export const selectProps = {
   name: String,
   label: String,
   placeholder: String,
+  required: Boolean,
+  invalid: Boolean,
+  errorMessage: String,
+  radius: {
+    type: String as PropType<'sm' | 'md' | 'lg' | 'full'>,
+    default: 'lg'
+  },
   className: String,
   multiple: Boolean,
   borderd: Boolean,

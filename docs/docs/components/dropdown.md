@@ -45,6 +45,34 @@ const handleCommand = (cmd: string | number) => {
 </style>
 ```
 
+## 描述文本、快捷键与危险操作
+
+支持为菜单项配置 `description` 辅助说明、`shortcut` 快捷键标签以及 `color="danger"` 等语义色。
+
+```vue preview
+<script setup lang="ts">
+import { WDropdown, WDropdownItem, WButton, message } from 'w-design-vue'
+
+const handleCommand = (cmd: string | number) => {
+  message.info(`执行操作：${cmd}`)
+}
+</script>
+
+<template>
+  <WDropdown trigger="click" radius="lg" @command="handleCommand">
+    <WButton type="primary">文件操作</WButton>
+    <template #dropdown>
+      <WDropdownItem command="new" description="创建一个空白文档" shortcut="⌘N">新建文件</WDropdownItem>
+      <WDropdownItem command="copy" description="复制当前文件链接" shortcut="⌘C">复制链接</WDropdownItem>
+      <WDropdownItem command="edit" description="修改属性与权限" shortcut="⌘E">编辑属性</WDropdownItem>
+      <WDropdownItem command="delete" color="danger" divided description="永久删除此文件且不可恢复" shortcut="⌘⌫">
+        删除文件
+      </WDropdownItem>
+    </template>
+  </WDropdown>
+</template>
+```
+
 ## Props
 
 ### WDropdown Props
@@ -54,6 +82,9 @@ const handleCommand = (cmd: string | number) => {
 | trigger | `'hover' \| 'click' \| 'focus'` | `'hover'` | 触发方式 |
 | placement | `'top' \| 'bottom' \| 'left' \| 'right'` | `'bottom'` | 弹出位置 |
 | hide-on-click | `boolean` | `true` | 点击菜单项后是否隐藏 |
+| radius | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'lg'` | 下拉面板圆角 |
+| backdrop | `'transparent' \| 'opaque' \| 'blur'` | `'transparent'` | 背景遮罩模式 |
+| glass | `boolean` | `true` | 是否启用液态玻璃质感 |
 | disabled | `boolean` | `false` | 是否禁用 |
 
 ### WDropdownItem Props
@@ -62,6 +93,9 @@ const handleCommand = (cmd: string | number) => {
 |------|------|--------|------|
 | command | `string \| number` | `''` | 指令标识 |
 | icon | `string` | `''` | 图标名称 |
+| description | `string` | `''` | 菜单项辅助描述文本 |
+| shortcut | `string` | `''` | 右侧快捷键展示文本 |
+| color | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 菜单项语义色 |
 | divided | `boolean` | `false` | 是否显示上分割线 |
 | disabled | `boolean` | `false` | 是否禁用 |
 

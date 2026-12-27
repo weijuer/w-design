@@ -4,6 +4,7 @@
     trigger="click"
     :placement="placement"
     :disabled="disabled"
+    :offset="offset"
     :show-arrow="showArrow"
     :glass="glass"
   >

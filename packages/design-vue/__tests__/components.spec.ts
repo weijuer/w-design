@@ -18,6 +18,7 @@ import WDesignVue, {
   WCascader,
   WChatBubble,
   WChatMessage,
+  WCheckbox,
   WCheckboxGroup,
   WChecklistCard,
   WCircularProgress,
@@ -84,6 +85,7 @@ import WDesignVue, {
   WTableColumn,
   WTabs,
   WTagInput,
+  WTextarea,
   WTimePicker,
   WTimeline,
   WTimelineItem,
@@ -1180,5 +1182,98 @@ describe('w-design-vue SSR rendering', () => {
     )
     expect(toastHtml).toContain('w-toast--success')
     expect(toastHtml).toContain('已保存')
+
+    const selectInvalidHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WSelect, {
+            label: 'State',
+            required: true,
+            invalid: true,
+            errorMessage: '请在列表中选择一项。',
+            radius: 'full',
+            placeholder: 'Select one',
+            options: [{ label: 'California', value: 'ca' }]
+          })
+      })
+    )
+    expect(selectInvalidHtml).toContain('is-invalid')
+    expect(selectInvalidHtml).toContain('w-select--radius-full')
+    expect(selectInvalidHtml).toContain('请在列表中选择一项。')
+
+    const tabsModernHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WTabs,
+            {
+              variant: 'bordered',
+              color: 'success',
+              size: 'lg',
+              radius: 'full'
+            },
+            {
+              default: () => [
+                h(WTab, { title: 'Photos', name: 'photos' }, () => 'Photos'),
+                h(WTab, { title: 'Music', name: 'music' }, () => 'Music')
+              ]
+            }
+          )
+      })
+    )
+    expect(tabsModernHtml).toContain('w-tabs--color-success')
+    expect(tabsModernHtml).toContain('w-tabs--size-lg')
+    expect(tabsModernHtml).toContain('w-tabs--radius-full')
+
+    const dropdownModernHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WDropdown,
+            { trigger: 'click', radius: 'lg' },
+            {
+              default: () => h(WButton, null, () => '操作'),
+              dropdown: () =>
+                h(
+                  WDropdownItem,
+                  {
+                    command: 'delete',
+                    description: '永久移除该资源',
+                    shortcut: '⌘⌫',
+                    color: 'danger'
+                  },
+                  () => '删除文件'
+                )
+            }
+          )
+      })
+    )
+    expect(dropdownModernHtml).toContain('w-popover__trigger')
+    expect(dropdownModernHtml).toContain('操作')
+
+    const checkboxGroupPrimaryHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WCheckboxGroup,
+            { modelValue: ['vue'], type: 'primary' },
+            { default: () => h(WCheckbox, { value: 'vue' }, () => 'Vue 3') }
+          )
+      })
+    )
+    expect(checkboxGroupPrimaryHtml).toContain('w-checkbox__primary')
+
+    const textareaInvalidHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WTextarea, {
+            invalid: true,
+            errorMessage: '备注内容不能为空',
+            placeholder: '请输入备注'
+          })
+      })
+    )
+    expect(textareaInvalidHtml).toContain('is-invalid')
+    expect(textareaInvalidHtml).toContain('备注内容不能为空')
   })
 })

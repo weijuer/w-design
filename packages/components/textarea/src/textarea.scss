@@ -44,10 +44,35 @@
     clip-path: none;
   }
 
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: var(--space-3xs);
+  }
+
+  &__error {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    line-height: 1.4;
+    color: var(--color-danger, #ff4d4f);
+  }
+
   &__helper {
+    margin-left: auto;
     text-align: right;
     font-size: small;
-    margin-top: var(--space-3xs);
+  }
+
+  &.is-invalid {
+    .w-textarea__textarea {
+      border-color: var(--color-danger, #ff4d4f) !important;
+      box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-danger, #ff4d4f) 14%, transparent);
+    }
+
+    .float-label {
+      color: var(--color-danger, #ff4d4f);
+    }
   }
 
   &__btn {

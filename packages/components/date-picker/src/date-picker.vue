@@ -46,106 +46,186 @@
     </div>
 
     <Teleport :to="teleportTarget">
-      <div
-        v-if="isOpen"
-        ref="panelRef"
-        class="w-date-picker__panel"
-        :class="{ 'is-range': isRange, 'is-glass': glass }"
-        :style="panelStyle"
-        role="dialog"
-        aria-label="选择日期"
-      >
-        <div class="w-date-picker__header">
-          <div class="w-date-picker__nav-group">
-            <button
-              type="button"
-              class="w-date-picker__nav-btn"
-              aria-label="上一年"
-              @click="shiftYear(-1)"
-            >
-              «
-            </button>
-            <button
-              type="button"
-              class="w-date-picker__nav-btn"
-              aria-label="上一月"
-              @click="shiftMonth(-1)"
-            >
-              ‹
-            </button>
+      <Transition name="w-date-picker-fade">
+        <div
+          v-if="isOpen"
+          ref="panelRef"
+          class="w-date-picker__panel"
+          :class="{ 'is-range': isRange, 'is-glass': glass }"
+          :style="panelStyle"
+          role="dialog"
+          aria-label="选择日期"
+        >
+          <div class="w-date-picker__header">
+            <div class="w-date-picker__nav-group">
+              <button
+                type="button"
+                class="w-date-picker__nav-btn"
+                :aria-label="pickerView === 'year' ? '上十二年' : '上一年'"
+                @click="pickerView === 'year' ? shiftYearRange(-12) : shiftYear(-1)"
+              >
+                «
+              </button>
+              <button
+                v-if="pickerView === 'date'"
+                type="button"
+                class="w-date-picker__nav-btn"
+                aria-label="上一月"
+                @click="shiftMonth(-1)"
+              >
+                ‹
+              </button>
+            </div>
+            <div class="w-date-picker__current-wrap">
+              <template v-if="pickerView === 'date'">
+                <button
+                  type="button"
+                  class="w-date-picker__current-btn"
+                  aria-label="选择年份"
+                  @click="openYearView"
+                >
+                  {{ viewYear }} 年
+                </button>
+                <button
+                  type="button"
+                  class="w-date-picker__current-btn"
+                  aria-label="选择月份"
+                  @click="openMonthView"
+                >
+                  {{ viewMonth + 1 }} 月
+                </button>
+              </template>
+              <button
+                v-else-if="pickerView === 'month'"
+                type="button"
+                class="w-date-picker__current-btn"
+                aria-label="选择年份"
+                @click="openYearView"
+              >
+                {{ viewYear }} 年
+              </button>
+              <span v-else class="w-date-picker__current">
+                {{ yearRangeStart }} - {{ yearRangeStart + 11 }}
+              </span>
+            </div>
+            <div class="w-date-picker__nav-group">
+              <button
+                v-if="pickerView === 'date'"
+                type="button"
+                class="w-date-picker__nav-btn"
+                aria-label="下一月"
+                @click="shiftMonth(1)"
+              >
+                ›
+              </button>
+              <button
+                type="button"
+                class="w-date-picker__nav-btn"
+                :aria-label="pickerView === 'year' ? '下十二年' : '下一年'"
+                @click="pickerView === 'year' ? shiftYearRange(12) : shiftYear(1)"
+              >
+                »
+              </button>
+            </div>
           </div>
-          <span class="w-date-picker__current">{{ viewYear }} 年 {{ viewMonth + 1 }} 月</span>
-          <div class="w-date-picker__nav-group">
-            <button
-              type="button"
-              class="w-date-picker__nav-btn"
-              aria-label="下一月"
-              @click="shiftMonth(1)"
-            >
-              ›
-            </button>
-            <button
-              type="button"
-              class="w-date-picker__nav-btn"
-              aria-label="下一年"
-              @click="shiftYear(1)"
-            >
-              »
-            </button>
-          </div>
-        </div>
-        <div class="w-date-picker__weekdays">
-          <span v-for="d in weekdays" :key="d">{{ d }}</span>
-        </div>
-        <div class="w-date-picker__days">
-          <button
-            v-for="cell in calendarCells"
-            :key="cell.dateStr"
-            type="button"
-            class="w-date-picker__day"
-            :class="{
-              'is-other-month': !cell.inMonth,
-              'is-today': cell.isToday,
-              'is-selected': isCellSelected(cell.dateStr),
-              'is-in-range': isCellInRange(cell.dateStr),
-              'is-disabled': cell.disabled
-            }"
-            :disabled="cell.disabled"
-            @mouseenter="hoverDate = cell.dateStr"
-            @mouseleave="hoverDate = ''"
-            @click="selectDate(cell.dateStr)"
-          >
-            {{ cell.day }}
-          </button>
-        </div>
 
-        <div v-if="hasTime" class="w-date-picker__time-bar">
-          <span class="w-date-picker__time-label">时间</span>
-          <div class="w-date-picker__time-inputs">
-            <select v-model="draftHour" class="w-date-picker__time-select" aria-label="小时">
-              <option v-for="h in hours" :key="h" :value="h">{{ h }}</option>
-            </select>
-            <span>:</span>
-            <select v-model="draftMinute" class="w-date-picker__time-select" aria-label="分钟">
-              <option v-for="m in minutes" :key="m" :value="m">{{ m }}</option>
-            </select>
+          <div
+            v-if="pickerView === 'year'"
+            class="w-date-picker__grid"
+            role="grid"
+            aria-label="年份选择"
+          >
+            <button
+              v-for="yr in yearCells"
+              :key="yr"
+              type="button"
+              class="w-date-picker__grid-cell"
+              :class="{
+                'is-current': yr === now.getFullYear(),
+                'is-selected': yr === viewYear
+              }"
+              @click="selectYear(yr)"
+            >
+              {{ yr }}
+            </button>
+          </div>
+
+          <div
+            v-else-if="pickerView === 'month'"
+            class="w-date-picker__grid"
+            role="grid"
+            aria-label="月份选择"
+          >
+            <button
+              v-for="(labelText, idx) in monthLabels"
+              :key="labelText"
+              type="button"
+              class="w-date-picker__grid-cell"
+              :class="{
+                'is-current': idx === now.getMonth() && viewYear === now.getFullYear(),
+                'is-selected': idx === viewMonth
+              }"
+              @click="selectMonth(idx)"
+            >
+              {{ labelText }}
+            </button>
+          </div>
+
+          <template v-else>
+            <div class="w-date-picker__weekdays">
+              <span v-for="d in weekdays" :key="d">{{ d }}</span>
+            </div>
+            <div class="w-date-picker__days">
+              <button
+                v-for="cell in calendarCells"
+                :key="cell.dateStr"
+                type="button"
+                class="w-date-picker__day"
+                :class="{
+                  'is-other-month': !cell.inMonth,
+                  'is-today': cell.isToday,
+                  'is-selected': isCellSelected(cell.dateStr),
+                  'is-in-range': isCellInRange(cell.dateStr),
+                  'is-disabled': cell.disabled
+                }"
+                :disabled="cell.disabled"
+                @mouseenter="hoverDate = cell.dateStr"
+                @mouseleave="hoverDate = ''"
+                @click="selectDate(cell.dateStr)"
+              >
+                {{ cell.day }}
+              </button>
+            </div>
+          </template>
+
+          <div v-if="hasTime" class="w-date-picker__time-bar">
+            <span class="w-date-picker__time-label">时间</span>
+            <div class="w-date-picker__time-inputs">
+              <select v-model="draftHour" class="w-date-picker__time-select" aria-label="小时">
+                <option v-for="h in hours" :key="h" :value="h">{{ h }}</option>
+              </select>
+              <span>:</span>
+              <select v-model="draftMinute" class="w-date-picker__time-select" aria-label="分钟">
+                <option v-for="m in minutes" :key="m" :value="m">{{ m }}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="w-date-picker__footer">
+            <button type="button" class="w-date-picker__today-btn" @click="selectToday">
+              {{ isRange ? '今日区间' : '今天' }}
+            </button>
+            <button
+              v-if="hasTime || isRange"
+              type="button"
+              class="w-date-picker__ok-btn"
+              @click="confirmSelection"
+            >
+              确定
+            </button>
           </div>
         </div>
-
-        <div class="w-date-picker__footer">
-          <button type="button" class="w-date-picker__today-btn" @click="selectToday">
-            {{ isRange ? '今日区间' : '今天' }}
-          </button>
-          <button
-            v-if="hasTime || isRange"
-            type="button"
-            class="w-date-picker__ok-btn"
-            @click="confirmSelection"
-          >
-            确定
-          </button>
-        </div>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>
@@ -225,6 +305,25 @@ syncDraftFromModel()
 const initialParsed = parseDate(draftStart.value)
 const viewYear = ref(initialParsed?.year ?? now.getFullYear())
 const viewMonth = ref(initialParsed?.month ?? now.getMonth())
+const pickerView = ref<'date' | 'month' | 'year'>('date')
+const yearRangeStart = ref(Math.floor(viewYear.value / 12) * 12)
+
+const monthLabels = [
+  '1月',
+  '2月',
+  '3月',
+  '4月',
+  '5月',
+  '6月',
+  '7月',
+  '8月',
+  '9月',
+  '10月',
+  '11月',
+  '12月'
+]
+
+const yearCells = computed(() => Array.from({ length: 12 }, (_, i) => yearRangeStart.value + i))
 
 watch(
   () => props.modelValue,
@@ -364,8 +463,35 @@ const commitValue = () => {
 
 const toggleOpen = () => {
   if (props.disabled || props.readonly) return
-  if (!isOpen.value) syncDraftFromModel()
+  if (!isOpen.value) {
+    syncDraftFromModel()
+    pickerView.value = 'date'
+    yearRangeStart.value = Math.floor(viewYear.value / 12) * 12
+  }
   isOpen.value = !isOpen.value
+}
+
+const openYearView = () => {
+  yearRangeStart.value = Math.floor(viewYear.value / 12) * 12
+  pickerView.value = pickerView.value === 'year' ? 'date' : 'year'
+}
+
+const openMonthView = () => {
+  pickerView.value = pickerView.value === 'month' ? 'date' : 'month'
+}
+
+const shiftYearRange = (delta: number) => {
+  yearRangeStart.value += delta
+}
+
+const selectYear = (yr: number) => {
+  viewYear.value = yr
+  pickerView.value = 'month'
+}
+
+const selectMonth = (m: number) => {
+  viewMonth.value = m
+  pickerView.value = 'date'
 }
 
 const shiftMonth = (delta: number) => {

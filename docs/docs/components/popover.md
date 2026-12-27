@@ -78,6 +78,38 @@ const visible = ref(false)
 </style>
 ```
 
+## 语义色、圆角与背景遮罩
+
+支持 `color`、`radius`、`shadow` 与 `backdrop`（`transparent` / `opaque` / `blur`）配置。
+
+```vue preview
+<script setup lang="ts">
+import { WPopover, WButton } from 'w-design-vue'
+</script>
+
+<template>
+  <div class="demo-row">
+    <WPopover color="primary" radius="lg" title="主题色气泡" content="使用 primary 语义强调色展示重点提示。">
+      <WButton type="primary">Primary 气泡</WButton>
+    </WPopover>
+    <WPopover color="success" radius="full" content="配置已同步至云端节点">
+      <WButton type="success">Success 胶囊</WButton>
+    </WPopover>
+    <WPopover backdrop="blur" shadow="lg" title="毛玻璃遮罩" content="打开时在背景叠加 blur 模糊遮罩，突出当前操作。">
+      <WButton>Blur 背景遮罩</WButton>
+    </WPopover>
+  </div>
+</template>
+
+<style scoped>
+.demo-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+</style>
+```
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -89,6 +121,10 @@ const visible = ref(false)
 | placement | `'top' \| 'bottom' \| 'left' \| 'right' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'top'` | 弹出方向；`start` / `end` 可对齐触发器边缘 |
 | width | `string \| number` | `undefined` | 气泡宽度 |
 | offset | `number` | `8` | 偏移距离（px） |
+| color | `'default' \| 'primary' \| 'secondary' \| 'success' \| 'warning' \| 'danger'` | `'default'` | 气泡配色风格 |
+| radius | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'lg'` | 气泡圆角 |
+| shadow | `'none' \| 'sm' \| 'md' \| 'lg'` | `'lg'` | 阴影等级 |
+| backdrop | `'transparent' \| 'opaque' \| 'blur'` | `'transparent'` | 背景遮罩模式 |
 | disabled | `boolean` | `false` | 是否禁用 |
 
 ## Events

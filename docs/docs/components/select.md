@@ -102,6 +102,68 @@ const platforms = ref<string[]>(['xhs'])
 </style>
 ```
 
+## 校验状态与圆角风格
+
+支持 `required` 必填星号、`invalid` 错误态与 `error-message` 提示，并提供 `sm` / `md` / `lg` / `full` 四档圆角。
+
+```vue preview
+<script setup lang="ts">
+import { ref } from 'vue'
+import { WSelect } from 'w-design-vue'
+
+const state = ref('')
+const country = ref('')
+const states = [
+  { label: 'Florida', value: 'fl' },
+  { label: 'Delaware', value: 'de' },
+  { label: 'California', value: 'ca' },
+  { label: 'Texas', value: 'tx' },
+  { label: 'New York', value: 'ny' },
+  { label: 'Washington', value: 'wa' }
+]
+const countries = [
+  { label: 'United States', value: 'us' },
+  { label: 'China', value: 'cn' },
+  { label: 'Japan', value: 'jp' },
+  { label: 'Germany', value: 'de' }
+]
+</script>
+
+<template>
+  <div class="demo-col">
+    <WSelect
+      v-model="state"
+      label="State"
+      placeholder="Select one"
+      required
+      :invalid="!state"
+      :error-message="!state ? '请在列表中选择一项。' : ''"
+      radius="full"
+      :options="states"
+    />
+    <WSelect
+      v-model="country"
+      label="Country"
+      placeholder="Select a country"
+      required
+      :invalid="!country"
+      :error-message="!country ? '请在列表中选择一项。' : ''"
+      radius="lg"
+      :options="countries"
+    />
+  </div>
+</template>
+
+<style scoped>
+.demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 340px;
+}
+</style>
+```
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -112,8 +174,12 @@ const platforms = ref<string[]>(['xhs'])
 | multiple | `boolean` | `false` | 多选兼容属性；与 `mode="multiple"` 等效 |
 | type | `'default' \| 'primary' \| 'success' \| 'warning' \| 'info' \| 'danger'` | `undefined` | 主题色 |
 | size | `'small' \| 'medium' \| 'large'` | `undefined` | 尺寸 |
-| label | `string` | `undefined` | 选择器的可访问名称 |
+| label | `string` | `undefined` | 标签文本（同时作为可访问名称） |
 | placeholder | `string` | `undefined` | 占位提示 |
+| required | `boolean` | `false` | 是否必填（显示红色星号） |
+| invalid | `boolean` | `false` | 是否处于校验失败状态 |
+| error-message | `string` | `''` | 校验错误提示文本 |
+| radius | `'sm' \| 'md' \| 'lg' \| 'full'` | `'lg'` | 圆角尺寸 |
 | disabled | `boolean` | `false` | 是否禁用 |
 | loading | `boolean` | `false` | 加载状态 |
 

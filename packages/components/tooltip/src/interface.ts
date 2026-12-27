@@ -49,6 +49,10 @@ export const tooltipProps = {
   color: String,
   arrowed: Boolean,
   showArrow: Boolean,
+  offset: {
+    type: Number,
+    default: 8
+  },
   glass: {
     type: Boolean,
     default: true

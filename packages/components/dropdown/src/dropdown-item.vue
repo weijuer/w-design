@@ -2,7 +2,7 @@
   <li v-if="divided" class="w-dropdown__divider" role="separator"></li>
   <li
     class="w-dropdown__item"
-    :class="{ 'is-disabled': disabled }"
+    :class="[`w-dropdown__item--${color}`, { 'is-disabled': disabled }]"
     role="menuitem"
     :aria-disabled="disabled"
     :tabindex="disabled ? -1 : 0"
@@ -10,7 +10,13 @@
     @keydown.enter.prevent="onClick"
   >
     <w-icon v-if="icon" class="w-dropdown__icon" :name="icon" />
-    <slot></slot>
+    <div class="w-dropdown__item-main">
+      <div class="w-dropdown__item-title">
+        <slot></slot>
+      </div>
+      <div v-if="description" class="w-dropdown__item-desc">{{ description }}</div>
+    </div>
+    <kbd v-if="shortcut" class="w-dropdown__shortcut">{{ shortcut }}</kbd>
   </li>
 </template>
 

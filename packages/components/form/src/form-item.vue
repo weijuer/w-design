@@ -28,7 +28,13 @@
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { isEmail, isURL } from '@w-design/utils'
 import { useId } from '../../_utils'
-import { FORM_KEY, type FormRule, type FormValidateTrigger, formItemProps } from './interface'
+import {
+  FORM_KEY,
+  type FormItemContext,
+  type FormRule,
+  type FormValidateTrigger,
+  formItemProps
+} from './interface'
 
 defineOptions({
   name: 'WFormItem'
@@ -87,9 +93,36 @@ const labelStyle = computed(() => {
   }
 })
 
+const parsePath = (path: string): string[] =>
+  path
+    .replace(/\[(\d+)\]/g, '.$1')
+    .split('.')
+    .filter(Boolean)
+
+const getByPath = (obj: Record<string, any> | undefined, path: string): any => {
+  if (!obj || !path) return undefined
+  if (path in obj) return obj[path]
+  return parsePath(path).reduce<any>((acc, key) => (acc != null ? acc[key] : undefined), obj)
+}
+
+const setByPath = (obj: Record<string, any> | undefined, path: string, value: any) => {
+  if (!obj || !path) return
+  if (path in obj || !path.includes('.')) {
+    obj[path] = value
+    return
+  }
+  const keys = parsePath(path)
+  let current: any = obj
+  for (let i = 0; i < keys.length - 1; i++) {
+    if (current[keys[i]] == null || typeof current[keys[i]] !== 'object') return
+    current = current[keys[i]]
+  }
+  current[keys[keys.length - 1]] = value
+}
+
 const getFieldValue = () => {
   if (!props.prop || !formContext?.model) return undefined
-  return formContext.model[props.prop]
+  return getByPath(formContext.model, props.prop)
 }
 
 const isEmptyValue = (val: any) =>
@@ -178,13 +211,19 @@ const clearValidate = () => {
 
 const resetField = () => {
   if (props.prop && formContext?.model) {
-    formContext.model[props.prop] = Array.isArray(initialValue) ? [...initialValue] : initialValue
+    setByPath(
+      formContext.model,
+      props.prop,
+      Array.isArray(initialValue) ? [...initialValue] : initialValue
+    )
   }
   clearValidate()
 }
 
-const context = {
-  prop: props.prop,
+const context: FormItemContext = {
+  get prop() {
+    return props.prop
+  },
   validate,
   resetField,
   clearValidate
@@ -197,6 +236,19 @@ onMounted(() => {
     formContext?.addField(context)
   }
 })
+
+watch(
+  () => props.prop,
+  (newProp, oldProp) => {
+    if (newProp && !oldProp) {
+      const val = getFieldValue()
+      initialValue = Array.isArray(val) ? [...val] : val
+      formContext?.addField(context)
+    } else if (!newProp && oldProp) {
+      formContext?.removeField(context)
+    }
+  }
+)
 
 onBeforeUnmount(() => {
   formContext?.removeField(context)

@@ -1,10 +1,23 @@
 <template>
-  <div ref="_ref" class="w-select" :class="selectClass">
+  <div
+    ref="_ref"
+    class="w-select"
+    :class="[
+      selectClass,
+      `w-select--radius-${radius}`,
+      { 'is-invalid': invalid || Boolean(errorMessage) }
+    ]"
+  >
+    <label v-if="label" class="w-select__label">
+      <span>{{ label }}</span>
+      <span v-if="required" class="w-select__required" aria-hidden="true">*</span>
+    </label>
     <w-button
       class="w-select__trigger"
       :disabled="isDisabled"
       role="combobox"
       :aria-label="label || placeholder || 'Select option'"
+      :aria-invalid="invalid || Boolean(errorMessage) || undefined"
       aria-haspopup="listbox"
       :aria-expanded="isExpanded"
       @click="onToggle"
@@ -81,6 +94,9 @@
         </div>
       </Transition>
     </Teleport>
+    <div v-if="errorMessage" class="w-select__error" role="alert">
+      {{ errorMessage }}
+    </div>
   </div>
 </template>
 

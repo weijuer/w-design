@@ -15,6 +15,8 @@
           :model-value="isChecked(option.value)"
           :value="option.value"
           :name="name"
+          :type="type"
+          :size="size"
           @change="updateValue(option.value)"
           :disabled="disabled"
         >
@@ -40,7 +42,10 @@ import { useCheckboxGroup } from './useCheckboxGroup'
 const props = defineProps(checkboxGroupProps)
 const emit = defineEmits(checkboxGroupEmits)
 
-const { _ref, checkboxGroupClass, computedOptions, isChecked, updateValue } = useCheckboxGroup(props, emit)
+const { _ref, checkboxGroupClass, computedOptions, isChecked, updateValue } = useCheckboxGroup(
+  props,
+  emit
+)
 
 defineExpose({ _ref })
 </script>

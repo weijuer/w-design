@@ -16,7 +16,12 @@ export const textareaProps = Object.assign({}, inputProps, {
   },
   defaultValue: String,
   clearable: Boolean,
-  showCount: Boolean
+  showCount: Boolean,
+  invalid: Boolean,
+  errorMessage: {
+    type: String,
+    default: ''
+  }
 })
 
 export const textareaEmits = [...inputEmits, 'press-enter']

@@ -13,7 +13,9 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
 
   const state = reactive({
     top: 0,
-    left: 0
+    left: 0,
+    arrowX: '',
+    arrowY: ''
   })
 
   const tooltipClass = computed(() => {
@@ -36,42 +38,55 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     return {
       top: state.top + 'px',
       left: state.left + 'px',
+      '--w-arrow-x': state.arrowX || undefined,
+      '--w-arrow-y': state.arrowY || undefined,
       transitionDelay: visible.value ? addUnit(openDelay, 'ms') : addUnit(closeDelay, 'ms')
     }
   })
 
   const checkOverflow = (dir: string, sub: string) => {
-    const triangleSize = 6
+    const gap = props.offset ?? (props.arrowed || props.showArrow ? 8 : 6)
     const { offsetWidth: popperWidth, offsetHeight: popperHeight } = popperRef.value!
-    const { top, left, width, height } = targetWrapperRef.value!.getBoundingClientRect()
+    const { top, left, right, bottom } = targetWrapperRef.value!.getBoundingClientRect()
 
-    // overflow
-    const minBoundary = 0
-    const maxRightBoundary = window.innerWidth
-    const maxBottomBoundary = window.innerHeight
-    const targetTop = top
-    const popperOffsetTop = -(popperHeight + triangleSize * 2)
-    const popperOffsetBottom = popperHeight + height + triangleSize * 2
-    const targetLeft = left
-    const popperOffsetLeft = -(popperWidth + triangleSize * 2)
-    const popperOffsetRight = popperWidth + width + triangleSize * 2
+    const spaceAbove = top - gap - 8
+    const spaceBelow = window.innerHeight - bottom - gap - 8
+    const spaceLeft = left - gap - 8
+    const spaceRight = window.innerWidth - right - gap - 8
 
     // horizontal
     if (['left', 'right'].includes(dir)) {
-      if (targetLeft + popperOffsetLeft < minBoundary) {
-        dir = 'right'
-      } else if (targetLeft + popperOffsetRight > maxRightBoundary) {
-        dir = 'left'
+      if (dir === 'left' && spaceLeft < popperWidth) {
+        if (spaceRight > spaceLeft && spaceRight >= popperWidth) {
+          dir = 'right'
+        } else if (Math.max(spaceBelow, spaceAbove) > Math.max(spaceLeft, spaceRight)) {
+          dir = spaceBelow >= spaceAbove ? 'bottom' : 'top'
+        } else if (spaceRight > spaceLeft) {
+          dir = 'right'
+        }
+      } else if (dir === 'right' && spaceRight < popperWidth) {
+        if (spaceLeft > spaceRight && spaceLeft >= popperWidth) {
+          dir = 'left'
+        } else if (Math.max(spaceBelow, spaceAbove) > Math.max(spaceLeft, spaceRight)) {
+          dir = spaceBelow >= spaceAbove ? 'bottom' : 'top'
+        } else if (spaceLeft > spaceRight) {
+          dir = 'left'
+        }
       }
       placementInner.value = sub ? dir + '-' + sub : dir
-      updateHorizontal(dir, sub)
+      if (['left', 'right'].includes(dir)) {
+        updateHorizontal(dir, sub)
+      } else {
+        updateVertical(dir, sub)
+      }
+      return
     }
 
     // vertical
     if (['top', 'bottom'].includes(dir)) {
-      if (targetTop + popperOffsetTop < minBoundary) {
+      if (dir === 'top' && spaceAbove < popperHeight && spaceBelow > spaceAbove) {
         dir = 'bottom'
-      } else if (targetTop + popperOffsetBottom > maxBottomBoundary) {
+      } else if (dir === 'bottom' && spaceBelow < popperHeight && spaceAbove > spaceBelow) {
         dir = 'top'
       }
       placementInner.value = sub ? dir + '-' + sub : dir
@@ -80,7 +95,7 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
   }
 
   const updateVertical = (dir: string, sub: string | undefined) => {
-    const gap = props.arrowed || props.showArrow ? 10 : 8
+    const gap = props.offset ?? (props.arrowed || props.showArrow ? 8 : 6)
     const { offsetWidth: popperWidth, offsetHeight: popperHeight } = popperRef.value!
     const { top, left, width, height } = targetWrapperRef.value!.getBoundingClientRect()
 
@@ -110,10 +125,17 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     const maxTop = Math.max(minTop, window.scrollY + window.innerHeight - popperHeight - 8)
     state.left = Math.min(Math.max(minLeft, state.left), maxLeft)
     state.top = Math.min(Math.max(minTop, state.top), maxTop)
+    const triggerCenterX = left + window.scrollX + width / 2
+    const arrowX = Math.min(
+      Math.max(12, triggerCenterX - state.left),
+      Math.max(12, popperWidth - 12)
+    )
+    state.arrowX = `${arrowX}px`
+    state.arrowY = ''
   }
 
   const updateHorizontal = (dir: string, sub: string | undefined) => {
-    const gap = props.arrowed || props.showArrow ? 10 : 8
+    const gap = props.offset ?? (props.arrowed || props.showArrow ? 8 : 6)
     const { offsetWidth: popperWidth, offsetHeight: popperHeight } = popperRef.value!
     const { top, left, width, height } = targetWrapperRef.value!.getBoundingClientRect()
 
@@ -143,6 +165,13 @@ export const useTooltip = (props: TooltipProps, emit: SetupContext<TooltipEmits>
     const maxTop = Math.max(minTop, window.scrollY + window.innerHeight - popperHeight - 8)
     state.left = Math.min(Math.max(minLeft, state.left), maxLeft)
     state.top = Math.min(Math.max(minTop, state.top), maxTop)
+    const triggerCenterY = top + window.scrollY + height / 2
+    const arrowY = Math.min(
+      Math.max(12, triggerCenterY - state.top),
+      Math.max(12, popperHeight - 12)
+    )
+    state.arrowY = `${arrowY}px`
+    state.arrowX = ''
   }
 
   const updateTarget = () => {

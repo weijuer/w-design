@@ -39,22 +39,44 @@ $checkbox-sizes: (
 
     &:checked ~ .w-checkbox__marker {
       color: var(--w-checkbox-checked-color);
-      background-color: currentColor;
+      border-color: var(--w-checkbox-checked-color);
+      background-color: var(--w-checkbox-checked-color);
 
-      &::after {
+      .w-checkbox__marker-icon {
+        color: #ffffff;
+      }
+
+      .w-checkbox__marker-check {
+        stroke-dashoffset: 0;
         opacity: 1;
+      }
+
+      .w-checkbox__marker-dash {
+        stroke-dashoffset: 10;
+        opacity: 0;
+        transform: scaleX(0.4);
+        transition: none;
       }
     }
 
     &:indeterminate ~ .w-checkbox__marker {
-      --w-checkbox-checked-color: #cbcbcb;
       color: var(--w-checkbox-checked-color);
-      background-color: currentColor;
+      border-color: var(--w-checkbox-checked-color);
+      background-color: var(--w-checkbox-checked-color);
 
-      &::after {
+      .w-checkbox__marker-icon {
+        color: #ffffff;
+      }
+
+      .w-checkbox__marker-dash {
+        stroke-dashoffset: 0;
         opacity: 1;
-        border-width: 0 2px 0 0;
-        transform: rotate(90deg);
+        transform: scaleX(1);
+      }
+
+      .w-checkbox__marker-check {
+        stroke-dashoffset: 18;
+        opacity: 0;
       }
     }
 
@@ -76,7 +98,7 @@ $checkbox-sizes: (
     height: var(--w-checkbox-size);
     width: var(--w-checkbox-size);
     font-size: 1rem;
-    color: #c8c8c8;
+    color: var(--w-border-color-hover, #cbd5e1);
     background-color: var(--w-bg-color, #ffffff);
     border-radius: var(--w-checkbox-radius);
     // box-shadow: inset 0 0 0 1px currentColor;
@@ -99,36 +121,32 @@ $checkbox-sizes: (
       line-height: 1;
       flex-shrink: 0;
       max-width: initial;
-
-      &-dash {
-        stroke-dasharray: 10;
-        stroke-dashoffset: 10;
-        opacity: 0;
-        transform: scaleX(0.4);
-        transform-origin: center;
-        transition:
-          stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.16s ease,
-          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      &-check {
-        stroke-dasharray: 18;
-        stroke-dashoffset: 18;
-        opacity: 0;
-        transition:
-          stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-          opacity 0.16s ease;
-      }
     }
 
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
+    &-dash {
+      stroke-dasharray: 10;
+      stroke-dashoffset: 10;
+      opacity: 0;
+      transform: scaleX(0.4);
+      transform-origin: center;
+      transition:
+        stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &-check {
+      stroke-dasharray: 18;
+      stroke-dashoffset: 18;
+      opacity: 0;
+      transition:
+        stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease;
     }
 
     &::before {
+      content: '';
+      position: absolute;
       width: 100%;
       height: 100%;
       top: 50%;
@@ -140,28 +158,16 @@ $checkbox-sizes: (
       will-change: transform;
       transition: transform 0.3s;
     }
-
-    &::after {
-      opacity: 0;
-      left: 5px;
-      top: 0;
-      width: 6px;
-      height: 12px;
-      border: solid white;
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
-      transition: transform 0.3s;
-    }
   }
 
   &.is-indeterminate:not(.is-checked) {
     .w-checkbox__marker {
       color: var(--w-checkbox-checked-color);
       border-color: var(--w-checkbox-checked-color);
+      background-color: var(--w-checkbox-checked-color);
 
-      &::before {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
+      .w-checkbox__marker-icon {
+        color: #ffffff;
       }
 
       .w-checkbox__marker-dash {
