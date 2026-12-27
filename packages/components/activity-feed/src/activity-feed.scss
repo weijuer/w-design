@@ -1,0 +1,112 @@
+@use '../../_common/glass' as *;
+
+.w-activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--w-radius-large, 14px);
+  background: var(--w-bg-elevated, #ffffff);
+  border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+  color: var(--w-text-color, #0f172a);
+
+  &.is-glass {
+    @include liquid-glass;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    position: relative;
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--w-radius-full, 9999px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--w-primary-soft, rgba(72, 39, 236, 0.12));
+    color: var(--color-primary, #4827ec);
+
+    &.is-success {
+      background: var(--w-success-soft, rgba(82, 196, 26, 0.14));
+      color: var(--color-success, #52c41a);
+    }
+
+    &.is-warning {
+      background: var(--w-warning-soft, rgba(250, 173, 20, 0.16));
+      color: var(--color-warning, #faad14);
+    }
+
+    &.is-danger {
+      background: var(--w-danger-soft, rgba(255, 77, 79, 0.14));
+      color: var(--color-danger, #ff4d4f);
+    }
+
+    &.is-info {
+      background: var(--w-info-soft, rgba(24, 144, 255, 0.14));
+      color: var(--color-info, #1890ff);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__text {
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  &__target {
+    font-weight: 500;
+    color: var(--color-primary, #4827ec);
+  }
+
+  &__time {
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__empty {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--w-text-secondary, #64748b);
+  }
+}

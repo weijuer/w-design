@@ -21,7 +21,7 @@
   min-width: 1rem;
   height: 1rem;
   line-height: 1.2;
-  border-radius: 999px;
+  border-radius: var(--w-radius-full, 9999px);
   font-size: 0.8rem;
   color: var(--w-badge-color);
   background-color: #ff4d4f;

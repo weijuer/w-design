@@ -1,0 +1,112 @@
+@use '../../_common/glass' as *;
+
+.w-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px;
+  border-radius: var(--w-radius-large, 14px);
+  border: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__title {
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    font-weight: 500;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-primary-soft);
+    color: var(--color-primary, #4827ec);
+  }
+
+  &__main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  &__value-wrap {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+
+  &__value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  &__affix {
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    border-radius: var(--w-radius-full, 9999px);
+    font-size: var(--w-font-size-xs, 0.75rem);
+    font-weight: 600;
+
+    &.is-up {
+      background: var(--w-success-soft);
+      color: var(--color-success, #52c41a);
+    }
+
+    &.is-down {
+      background: var(--w-danger-soft);
+      color: var(--color-danger, #ff4d4f);
+    }
+
+    &.is-neutral {
+      background: var(--w-fill-light, #f8fafc);
+      color: var(--w-text-secondary, #64748b);
+    }
+  }
+
+  &__chart {
+    padding-top: 2px;
+  }
+
+  &__footer {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-kpi-card {
+    transition: none !important;
+  }
+}

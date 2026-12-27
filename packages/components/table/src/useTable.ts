@@ -1,17 +1,22 @@
 import { type SetupContext, computed, ref, watch } from 'vue'
+import { useVirtualList } from '@w-design/hooks'
 import type { TableEmits, TableProps } from './interface'
 import type { Numeric, RecordType } from '../../_utils'
 import { useSort } from './useSort'
 
 export const useTable = (props: TableProps, emit: SetupContext<TableEmits>['emit']) => {
   const tableRef = ref<HTMLTableElement>()
-  const { defaultSelectedKeys, selectedKeys = [], hoverable, selectionMode } = props
-  const selectedRowKeys = ref<Numeric[]>(defaultSelectedKeys ? defaultSelectedKeys : selectedKeys)
-  const selectedRows = ref<any>([])
-  const isHoverable = ref(hoverable ? hoverable : selectionMode)
+  const selectedRowKeys = ref<Numeric[]>(
+    props.defaultSelectedKeys ? [...props.defaultSelectedKeys] : [...(props.selectedKeys ?? [])]
+  )
+  const selectedRows = ref<any[]>([])
+  const isHoverable = ref(props.hoverable ? props.hoverable : props.selectionMode)
 
   // sort
   const { sortDescriptor, onSorterClick, compareFn } = useSort()
+
+  const selectedKeySet = computed(() => new Set<Numeric>(selectedRowKeys.value))
+  const disabledKeySet = computed(() => new Set<Numeric>(props.disabledKeys ?? []))
 
   const tableClass = computed(() => {
     const { className, type, selectionMode, striped, bordered } = props
@@ -34,38 +39,78 @@ export const useTable = (props: TableProps, emit: SetupContext<TableEmits>['emit
 
     if (field && order !== 'none') {
       return copiedRows.sort(compareFn)
-    } else {
-      return copiedRows
     }
+    return copiedRows
+  })
+
+  const numericHeight = computed(() => {
+    if (typeof props.height === 'number') return props.height
+    const parsed = Number.parseFloat(String(props.height))
+    return Number.isFinite(parsed) ? parsed : 400
+  })
+
+  const resolvedHeight = computed(() =>
+    typeof props.height === 'number' ? `${props.height}px` : String(props.height)
+  )
+
+  const {
+    containerRef: virtualContainerRef,
+    visibleItems: rawVisibleItems,
+    offsetTop: rawOffsetTop,
+    paddingBottom: rawPaddingBottom,
+    onScroll,
+    scrollToIndex
+  } = useVirtualList(() => dataSource.value, {
+    itemHeight: () => props.itemHeight,
+    containerHeight: () => numericHeight.value,
+    overscan: props.overscan
+  })
+
+  const offsetTop = computed(() => rawOffsetTop.value)
+  const paddingBottom = computed(() => rawPaddingBottom.value)
+
+  const renderedRows = computed(() => {
+    if (props.virtual) {
+      return rawVisibleItems.value
+    }
+    return dataSource.value.map((data, index) => ({ data, index }))
   })
 
   // 是否支持选择
   const isRowSelection = computed(() => {
     const { selectionMode, rowSelection, pagination } = props
-    return selectionMode === 'multiple' || (rowSelection && pagination.totalCount > 0)
+    return selectionMode === 'multiple' || Boolean(rowSelection && pagination?.totalCount > 0)
   })
 
   // colspan值
   const colspan = computed(() => {
     const { columns = [] } = props
-
     return isRowSelection.value ? columns.length + 1 : columns.length
   })
 
-  // 全选不确定状态
+  const checkableRows = computed(() => {
+    const { rows = [], rowKey } = props
+    const disabledSet = disabledKeySet.value
+    if (disabledSet.size === 0) return rows
+    return rows.filter((row: RecordType) => !disabledSet.has(row[rowKey]))
+  })
+
+  // 全选不确定状态 (O(N))
   const getIndeterminate = computed(() => {
-    if (selectedRowKeys.value.length === 0) {
-      return false
+    const selected = selectedKeySet.value
+    if (selected.size === 0) return false
+    const checkable = checkableRows.value
+    if (checkable.length === 0) return false
+    let checkedCount = 0
+    for (const row of checkable) {
+      if (selected.has(row[props.rowKey])) {
+        checkedCount++
+      }
     }
-    const checkbleDataSource = getCheckbleDataSource()
-    return checkbleDataSource.length != selectedRowKeys.value.length
+    return checkedCount > 0 && checkedCount < checkable.length
   })
 
-  const isloading = computed(() => {
-    const { loadingState } = props
-
-    return loadingState === 'loading'
-  })
+  const isloading = computed(() => props.loadingState === 'loading')
 
   const getColumnClass = (column: RecordType) => {
     const { key, sticky, sorter } = column
@@ -82,31 +127,20 @@ export const useTable = (props: TableProps, emit: SetupContext<TableEmits>['emit
   }
 
   const getTableDataSource = () => {
-    const { rowKey, rows = [], disabledKeys = [] } = props
-    const copiedRows = [...rows]
-
-    return copiedRows.map(row => {
-      const disabled = disabledKeys.includes(row[rowKey])
-      return { ...row, disabled }
-    })
+    const { rowKey, rows = [] } = props
+    const disabledSet = disabledKeySet.value
+    if (disabledSet.size === 0) return [...rows]
+    return rows.map(row => ({
+      ...row,
+      disabled: disabledSet.has(row[rowKey])
+    }))
   }
 
-  const getCheckbleDataSource = () => {
-    const { rows = [], rowKey, disabledKeys = [] } = props
-
-    if (disabledKeys.length > 0) {
-      return rows.filter((row: RecordType) => {
-        return !disabledKeys.includes(row[rowKey])
-      })
-    } else {
-      return rows
-    }
-  }
-
-  const getSelectedRows = () => {
-    const { rows = [], rowKey } = props
-    const selectedKeys = selectedRowKeys.value
-    return rows.filter(row => selectedKeys.includes(row[rowKey]))
+  const syncSelectedRows = (keys: Numeric[]) => {
+    const keySet = new Set(keys)
+    selectedRows.value = (props.rows ?? []).filter((row: RecordType) =>
+      keySet.has(row[props.rowKey])
+    )
   }
 
   const getRowIndex = (index: number) => {
@@ -116,62 +150,77 @@ export const useTable = (props: TableProps, emit: SetupContext<TableEmits>['emit
     return start + index + 1
   }
 
-  const isRowSelected = (rowKey: string) => {
-    return selectedRowKeys.value.includes(rowKey)
-  }
+  // O(1) lookup via Set
+  const isRowSelected = (key: Numeric) => selectedKeySet.value.has(key)
 
   const isRowSelectedAll = () => {
-    const { rowKey } = props
+    const checkable = checkableRows.value
+    if (checkable.length === 0 || selectedKeySet.value.size === 0) return false
+    const selected = selectedKeySet.value
+    return checkable.every((row: RecordType) => selected.has(row[props.rowKey]))
+  }
 
-    const checkbleDataSource = getCheckbleDataSource()
-    const isAllChecked = checkbleDataSource.every((row: RecordType) =>
-      selectedRowKeys.value.includes(row[rowKey])
-    )
+  const selectAll = () => {
+    const keys = checkableRows.value.map((row: RecordType) => row[props.rowKey])
+    selectedRowKeys.value = keys
+    selectedRows.value = [...checkableRows.value]
+    emit('select', selectedRowKeys.value, selectedRows.value)
+  }
 
-    return selectedRowKeys.value.length !== 0 && isAllChecked
+  const clearSelection = () => {
+    selectedRowKeys.value = []
+    selectedRows.value = []
+    emit('select', selectedRowKeys.value, selectedRows.value)
+  }
+
+  const invertSelection = () => {
+    const current = selectedKeySet.value
+    const nextKeys: Numeric[] = []
+    const nextRows: any[] = []
+    for (const row of checkableRows.value) {
+      const k = row[props.rowKey]
+      if (!current.has(k)) {
+        nextKeys.push(k)
+        nextRows.push(row)
+      }
+    }
+    selectedRowKeys.value = nextKeys
+    selectedRows.value = nextRows
+    emit('select', selectedRowKeys.value, selectedRows.value)
   }
 
   const onSelectAll = (event: MouseEvent) => {
     const { checked } = event.target as HTMLInputElement
-    const { rowKey } = props
-
-    const checkbleDataSource = getCheckbleDataSource()
-
-    // 全选
     if (checked) {
-      selectedRowKeys.value = checkbleDataSource.map(row => row[rowKey])
+      selectAll()
     } else {
-      selectedRowKeys.value = []
+      clearSelection()
     }
-
-    emit('select', selectedRowKeys.value)
   }
 
   const onSelect = (row: RecordType) => {
-    const { rowKey, selectionMode, disabledKeys = [] } = props
+    const { rowKey, selectionMode } = props
+    const key = row[rowKey]
 
-    const disabled = disabledKeys.includes(row[rowKey])
-
-    if (disabled || !selectionMode) {
+    if (disabledKeySet.value.has(key) || !selectionMode) {
       return
     }
 
-    const copiedSelectedKeys = [...selectedRowKeys.value]
     if (selectionMode === 'single') {
-      if (copiedSelectedKeys.includes(row[rowKey])) {
+      if (selectedKeySet.value.has(key)) {
         selectedRowKeys.value = []
         selectedRows.value = []
       } else {
-        selectedRowKeys.value = [row[rowKey]]
+        selectedRowKeys.value = [key]
         selectedRows.value = [row]
       }
     } else {
-      if (copiedSelectedKeys.includes(row[rowKey])) {
-        selectedRowKeys.value = copiedSelectedKeys.filter((key: Numeric) => row[rowKey] != key)
-        selectedRows.value = selectedRows.value.filter((item: any) => item[rowKey] != row[rowKey])
+      if (selectedKeySet.value.has(key)) {
+        selectedRowKeys.value = selectedRowKeys.value.filter((k: Numeric) => k !== key)
+        selectedRows.value = selectedRows.value.filter((item: any) => item[rowKey] !== key)
       } else {
-        selectedRowKeys.value.push(row[rowKey])
-        selectedRows.value.push(row)
+        selectedRowKeys.value = [...selectedRowKeys.value, key]
+        selectedRows.value = [...selectedRows.value, row]
       }
     }
 
@@ -179,27 +228,41 @@ export const useTable = (props: TableProps, emit: SetupContext<TableEmits>['emit
   }
 
   watch(
-    [() => props.selectedKeys, () => defaultSelectedKeys],
-    () => {
-      selectedRows.value = getSelectedRows()
+    () => props.selectedKeys,
+    val => {
+      if (val !== undefined) {
+        selectedRowKeys.value = [...val]
+        syncSelectedRows(val)
+      }
     },
     { immediate: true }
   )
 
   return {
     tableRef,
+    virtualContainerRef,
     tableClass,
     dataSource,
+    renderedRows,
+    resolvedHeight,
+    offsetTop,
+    paddingBottom,
     colspan,
     isRowSelection,
     getIndeterminate,
     isloading,
+    selectedRowKeys,
     getColumnClass,
     getRowIndex,
     isRowSelected,
     isRowSelectedAll,
     onSelectAll,
     onSelect,
+    selectAll,
+    clearSelection,
+    invertSelection,
+    onScroll,
+    scrollToIndex,
     onSorterClick
   }
 }

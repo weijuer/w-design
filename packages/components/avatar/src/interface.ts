@@ -1,6 +1,6 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 
-export type Size = number | 'default' | 'small' | 'medium' | 'large'
+export type Size = number | 'tiny' | 'default' | 'small' | 'medium' | 'large'
 
 export const avatarProps = {
   icon: {

@@ -1,5 +1,5 @@
 <template>
-  <label class="w-switch" :class="switchClass">
+  <label class="w-switch" :class="[switchClass, { 'is-glass': glass }]">
     <input
       :value="modelValue"
       :checked="isChecked"
@@ -51,7 +51,7 @@ const switchClass = computed(() => {
 
   return [
     type ? 'w-switch__' + type : '',
-    size ? 'w-switch__' + size : '',
+    size ? 'w-switch--size-' + size : '',
     slots.on || slots.off || slots['thumb-icon'] ? 'w-switch__icon' : '',
     {
       'is-disabled': disabled || loading,

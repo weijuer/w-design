@@ -1,0 +1,212 @@
+@use '../../_common/glass' as *;
+
+.w-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--w-radius-large, 14px);
+  background: var(--w-bg-elevated, #ffffff);
+  border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.08));
+  color: var(--w-text-color, #0f172a);
+
+  &.is-glass {
+    @include liquid-glass;
+  }
+
+  &--user {
+    background: var(--w-fill-light, rgba(72, 39, 236, 0.04));
+  }
+
+  &--system {
+    justify-content: center;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__avatar {
+    flex-shrink: 0;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__name {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__model {
+    font-size: 11px;
+    padding: 1px 8px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-primary-soft, rgba(72, 39, 236, 0.12));
+    color: var(--color-primary, #4827ec);
+    font-weight: 600;
+  }
+
+  &__time {
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__reasoning {
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-fill-light, rgba(15, 23, 42, 0.04));
+    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.08));
+    overflow: hidden;
+  }
+
+  &__reasoning-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--w-text-secondary, #64748b);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: -2px;
+    }
+  }
+
+  &__reasoning-body {
+    padding: 0 12px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--w-text-secondary, #64748b);
+    white-space: pre-wrap;
+  }
+
+  &__body {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  &__text {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &__streaming {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--w-text-secondary, #64748b);
+    font-size: 13px;
+  }
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary, #4827ec);
+    animation: w-chat-msg-pulse 1.2s infinite ease-in-out;
+
+    &:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+  }
+
+  &__sources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  &__sources-label {
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__source-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-fill-light, rgba(15, 23, 42, 0.05));
+    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+    color: var(--w-text-color, #0f172a);
+    font-size: 11px;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--color-primary, #4827ec);
+      color: var(--color-primary, #4827ec);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
+  &__action-btn {
+    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+    background: transparent;
+    color: var(--w-text-secondary, #64748b);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: var(--w-radius-small, 8px);
+    cursor: pointer;
+
+    &:hover,
+    &.is-active {
+      color: var(--color-primary, #4827ec);
+      border-color: var(--color-primary, #4827ec);
+      background: var(--w-primary-soft, rgba(72, 39, 236, 0.08));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+  }
+}
+
+@keyframes w-chat-msg-pulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-chat-message__dot {
+    animation: none;
+  }
+}

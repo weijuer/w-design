@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { codeToHtml } from 'shiki'
+import { basicSetup } from 'codemirror'
+import { Compartment, EditorState } from '@codemirror/state'
+import { EditorView, keymap } from '@codemirror/view'
+import { vue as vueLang } from '@codemirror/lang-vue'
+import { oneDark } from '@codemirror/theme-one-dark'
 
 const props = defineProps<{
   code: string
@@ -15,38 +20,140 @@ const emit = defineEmits<{
 const highlighted = ref('')
 const copied = ref(false)
 const copyFailed = ref(false)
-const textarea = ref<HTMLTextAreaElement>()
-const highlightScroller = ref<HTMLElement>()
+const editorContainer = ref<HTMLElement>()
 const lang = computed(() => props.lang ?? 'vue')
+
 let copyTimer: number | undefined
-let highlightVersion = 0
+let editorView: EditorView | undefined
+let themeObserver: MutationObserver | undefined
+const themeCompartment = new Compartment()
+
+const lightTheme = EditorView.theme(
+  {
+    '&': {
+      backgroundColor: 'transparent',
+      color: 'var(--vp-c-text-1)'
+    },
+    '.cm-gutters': {
+      backgroundColor: 'transparent',
+      color: 'var(--vp-c-text-3)',
+      borderRight: '1px solid color-mix(in srgb, var(--vp-c-divider) 65%, transparent)'
+    },
+    '.cm-activeLine': {
+      backgroundColor: 'color-mix(in srgb, var(--vp-c-brand-1) 6%, transparent)'
+    },
+    '.cm-activeLineGutter': {
+      backgroundColor: 'transparent',
+      color: 'var(--vp-c-text-1)'
+    }
+  },
+  { dark: false }
+)
+
+const darkThemeExtension = [
+  oneDark,
+  EditorView.theme(
+    {
+      '&': {
+        backgroundColor: 'transparent'
+      },
+      '.cm-gutters': {
+        backgroundColor: 'transparent',
+        borderRight: '1px solid color-mix(in srgb, var(--vp-c-divider) 65%, transparent)'
+      }
+    },
+    { dark: true }
+  )
+]
+
+function isDarkMode() {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+}
+
+function getThemeExtension() {
+  return isDarkMode() ? darkThemeExtension : lightTheme
+}
 
 onMounted(() => {
-  void highlight()
+  if (props.editable) {
+    initCodeMirror()
+  } else {
+    void highlightStatic()
+  }
 })
 
 watch(
-  () => [props.code, lang.value],
-  () => {
-    void highlight()
+  () => props.code,
+  nextCode => {
+    if (props.editable) {
+      if (!editorView) return
+      const current = editorView.state.doc.toString()
+      if (nextCode !== current) {
+        editorView.dispatch({
+          changes: { from: 0, to: current.length, insert: nextCode }
+        })
+      }
+    } else {
+      void highlightStatic()
+    }
   }
 )
 
-async function highlight() {
-  const version = ++highlightVersion
-  const html = await codeToHtml(props.code, {
+function initCodeMirror() {
+  if (!editorContainer.value) return
+
+  const tabIndent = keymap.of([
+    {
+      key: 'Tab',
+      run(view) {
+        const { from, to } = view.state.selection.main
+        view.dispatch({
+          changes: { from, to, insert: '  ' },
+          selection: { anchor: from + 2 }
+        })
+        return true
+      }
+    }
+  ])
+
+  editorView = new EditorView({
+    state: EditorState.create({
+      doc: props.code,
+      extensions: [
+        basicSetup,
+        tabIndent,
+        vueLang(),
+        EditorView.lineWrapping,
+        themeCompartment.of(getThemeExtension()),
+        EditorView.updateListener.of(update => {
+          if (update.docChanged) {
+            emit('update:code', update.state.doc.toString())
+          }
+        })
+      ]
+    }),
+    parent: editorContainer.value
+  })
+
+  themeObserver = new MutationObserver(() => {
+    editorView?.dispatch({
+      effects: themeCompartment.reconfigure(getThemeExtension())
+    })
+  })
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['class']
+  })
+}
+
+async function highlightStatic() {
+  highlighted.value = await codeToHtml(props.code, {
     lang: lang.value,
     themes: {
       light: 'github-light',
       dark: 'github-dark'
     }
   })
-
-  if (version === highlightVersion) {
-    highlighted.value = html
-    await nextTick()
-    syncScroll()
-  }
 }
 
 async function copyCode() {
@@ -66,42 +173,34 @@ async function copyCode() {
   }, 1600)
 }
 
-function updateCode(event: Event) {
-  emit('update:code', (event.target as HTMLTextAreaElement).value)
-}
-
-function syncScroll() {
-  if (!textarea.value || !highlightScroller.value) return
-
-  highlightScroller.value.scrollTop = textarea.value.scrollTop
-}
-
 async function writeClipboard(value: string) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(value)
     return
   }
 
-  const textarea = document.createElement('textarea')
-  textarea.value = value
-  textarea.setAttribute('readonly', '')
-  textarea.style.position = 'fixed'
-  textarea.style.inset = '0 auto auto 0'
-  textarea.style.opacity = '0'
-  document.body.appendChild(textarea)
-  textarea.select()
+  const el = document.createElement('textarea')
+  el.value = value
+  el.setAttribute('readonly', '')
+  el.style.position = 'fixed'
+  el.style.inset = '0 auto auto 0'
+  el.style.opacity = '0'
+  document.body.appendChild(el)
+  el.select()
 
   try {
     if (!document.execCommand('copy')) {
       throw new Error('copy command failed')
     }
   } finally {
-    textarea.remove()
+    el.remove()
   }
 }
 
 onBeforeUnmount(() => {
   window.clearTimeout(copyTimer)
+  themeObserver?.disconnect()
+  editorView?.destroy()
 })
 </script>
 
@@ -113,28 +212,11 @@ onBeforeUnmount(() => {
         {{ copied ? '已复制' : copyFailed ? '复制失败' : '复制代码' }}
       </button>
     </div>
-    <div class="vp-vue-preview-code__editor" :class="{ 'is-editable': editable }">
-      <div
-        v-if="highlighted"
-        ref="highlightScroller"
-        class="vp-vue-preview-code__content"
-        aria-hidden="true"
-        v-html="highlighted"
-      />
-      <pre
-        v-else
-        class="vp-vue-preview-code__fallback"
-        aria-hidden="true"
-      ><code>{{ code }}</code></pre>
-      <textarea
-        v-if="editable"
-        ref="textarea"
-        class="vp-vue-preview-code__textarea"
-        spellcheck="false"
-        :value="code"
-        @input="updateCode"
-        @scroll="syncScroll"
-      />
+
+    <div v-if="editable" ref="editorContainer" class="vp-vue-preview-code__cm" />
+    <div v-else class="vp-vue-preview-code__editor">
+      <div v-if="highlighted" class="vp-vue-preview-code__content" v-html="highlighted" />
+      <pre v-else class="vp-vue-preview-code__fallback"><code>{{ code }}</code></pre>
     </div>
   </div>
 </template>

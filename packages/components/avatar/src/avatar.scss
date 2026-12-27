@@ -4,11 +4,12 @@
 :host {
   --w-avatar-width: 2em;
   --w-avatar-height: 2em;
-  --w-avatar-border-radius: 6px;
+  --w-avatar-border-radius: var(--w-radius-small, 8px);
 }
 
 $avatar-sizes: (
-  small: 0.65em,
+  tiny: 0.5em,
+  small: 0.7em,
   default: 1em,
   medium: 1.25em,
   large: 1.5em

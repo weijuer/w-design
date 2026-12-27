@@ -25,6 +25,7 @@ export const buttonProps = {
   disabled: Boolean,
   light: Boolean,
   iconOnly: Boolean,
+  iconEnhance: Boolean,
   autofocus: Boolean,
   dashed: Boolean,
   round: Boolean,

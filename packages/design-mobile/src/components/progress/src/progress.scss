@@ -1,7 +1,7 @@
 .wm-progress {
   position: relative;
   width: 100%;
-  border-radius: 999px;
+  border-radius: var(--w-radius-full, 9999px);
   background: var(--w-fill-light, #f8fafc);
 
   &__portion {
@@ -24,7 +24,7 @@
     text-align: center;
     color: var(--w-text-inverse, #ffffff);
     background: var(--color-primary, #4827ec);
-    border-radius: 999px;
+    border-radius: var(--w-radius-full, 9999px);
     white-space: nowrap;
   }
 }

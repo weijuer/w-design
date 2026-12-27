@@ -113,7 +113,7 @@ $placements: (
       min-width: 32px;
       padding: 0;
       border: none;
-      border-radius: 9999px;
+      border-radius: var(--w-radius-full, 9999px);
       display: inline-flex;
       align-items: center;
       justify-content: center;

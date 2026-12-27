@@ -1,20 +1,25 @@
 @mixin liquid-glass($elevated: false) {
-  $surface: if(
-    $elevated,
-    var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84)),
-    var(--w-glass-bg, rgba(255, 255, 255, 0.72))
-  );
+  $surface: var(--w-glass-bg, rgba(255, 255, 255, 0.66));
+  @if $elevated {
+    $surface: var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.8));
+  }
+
   border: 1px solid transparent;
   background:
+    var(
+        --w-glass-specular,
+        radial-gradient(130% 90% at 12% 0%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 58%)
+      )
+      padding-box,
     linear-gradient($surface, $surface) padding-box,
     var(
-      --w-glass-rim,
-      linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.22))
-    )
+        --w-glass-rim,
+        linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.24))
+      )
       border-box;
-  backdrop-filter: var(--w-glass-blur, blur(20px) saturate(190%));
-  -webkit-backdrop-filter: var(--w-glass-blur, blur(20px) saturate(190%));
-  box-shadow: var(--w-glass-shadow, 0 14px 36px -8px rgba(15, 23, 42, 0.14));
+  backdrop-filter: var(--w-glass-blur, blur(24px) saturate(200%) brightness(1.03));
+  -webkit-backdrop-filter: var(--w-glass-blur, blur(24px) saturate(200%) brightness(1.03));
+  box-shadow: var(--w-glass-shadow, 0 18px 42px -10px rgba(15, 23, 42, 0.16));
 
   @supports not (backdrop-filter: blur(1px)) {
     background: var(--w-bg-elevated, #ffffff);

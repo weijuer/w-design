@@ -27,7 +27,7 @@
     bottom: 0;
     width: 24px;
     height: 3px;
-    border-radius: 999px;
+    border-radius: var(--w-radius-full, 9999px);
     background: var(--color-primary, #4827ec);
     pointer-events: none;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);

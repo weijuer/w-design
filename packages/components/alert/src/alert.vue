@@ -13,13 +13,15 @@
             <template v-else>{{ title }}</template>
           </div>
         </div>
-        <w-button
+        <button
           v-if="closable"
-          @click="onClose"
+          type="button"
           class="w-alert__close-btn"
-          icon="close-outlined"
           aria-label="Close"
-        />
+          @click="onClose"
+        >
+          <w-icon name="close-outlined" />
+        </button>
       </div>
       <div
         v-if="description || $slots.description || (title && $slots.default)"
@@ -35,7 +37,6 @@
 </template>
 
 <script lang="ts" setup>
-import WButton from '../../button'
 import WIcon from '../../icon'
 import { alertEmits, alertProps } from './interface'
 import { useAlert } from './useAlert'

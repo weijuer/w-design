@@ -1,0 +1,94 @@
+@use '../../_common/glass' as *;
+
+.w-line-chart {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--w-radius-large, 14px);
+  background: var(--w-bg-elevated, #ffffff);
+  border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+  color: var(--w-text-color, #0f172a);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &.is-glass {
+    @include liquid-glass;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  &__legend-val {
+    color: var(--w-text-color, #0f172a);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  &__grid line {
+    stroke: var(--w-border-color, rgba(15, 23, 42, 0.08));
+    stroke-dasharray: 4 4;
+  }
+
+  &__crosshair {
+    stroke: var(--color-primary, #4827ec);
+    stroke-opacity: 0.45;
+    stroke-dasharray: 3 3;
+  }
+
+  &__line {
+    stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__dot {
+    stroke: var(--w-bg-elevated, #ffffff);
+    stroke-width: 1.5;
+    transition: r var(--w-duration-fast, 0.15s) ease;
+  }
+
+  &__label {
+    font-size: 12px;
+    fill: var(--w-text-secondary, #64748b);
+  }
+
+  &__hit {
+    cursor: crosshair;
+  }
+}

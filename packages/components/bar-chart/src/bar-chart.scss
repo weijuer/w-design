@@ -1,0 +1,81 @@
+@use '../../_common/glass' as *;
+
+.w-bar-chart {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--w-radius-large, 14px);
+  background: var(--w-bg-elevated, #ffffff);
+  border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+  color: var(--w-text-color, #0f172a);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &.is-glass {
+    @include liquid-glass;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 22px;
+    gap: 12px;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__tooltip {
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-primary-soft, rgba(72, 39, 236, 0.12));
+    color: var(--color-primary, #4827ec);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  &__grid line {
+    stroke: var(--w-border-color, rgba(15, 23, 42, 0.08));
+    stroke-dasharray: 4 4;
+  }
+
+  &__bar {
+    cursor: pointer;
+    opacity: 0.88;
+    transition:
+      opacity var(--w-duration-fast, 0.18s) ease,
+      transform var(--w-duration-fast, 0.18s) ease;
+
+    &:hover,
+    &.is-active {
+      opacity: 1;
+    }
+  }
+
+  &__val {
+    font-size: 11px;
+    fill: var(--w-text-secondary, #64748b);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__label {
+    font-size: 12px;
+    fill: var(--w-text-secondary, #64748b);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-bar-chart__bar {
+    transition: none;
+  }
+}

@@ -33,7 +33,7 @@
   &__bar {
     width: 36px;
     height: 4px;
-    border-radius: 999px;
+    border-radius: var(--w-radius-full, 9999px);
     background: var(--w-border-color, #e2e8f0);
   }
 

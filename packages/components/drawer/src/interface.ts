@@ -1,6 +1,9 @@
 import type { ExtractPropTypes, PropType } from 'vue'
 
 export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom'
+export type DrawerBackdrop = 'opaque' | 'blur' | 'transparent'
+export type DrawerRadius = 'none' | 'sm' | 'md' | 'lg'
+export type DrawerSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'full' | string | number
 
 export const drawerProps = {
   modelValue: {
@@ -8,6 +11,10 @@ export const drawerProps = {
     default: false
   },
   title: {
+    type: String,
+    default: ''
+  },
+  description: {
     type: String,
     default: ''
   },
@@ -19,8 +26,20 @@ export const drawerProps = {
     }
   },
   size: {
-    type: [String, Number] as PropType<string | number>,
-    default: '380px'
+    type: [String, Number] as PropType<DrawerSize>,
+    default: 'md'
+  },
+  backdrop: {
+    type: String as PropType<DrawerBackdrop>,
+    default: 'blur'
+  },
+  radius: {
+    type: String as PropType<DrawerRadius>,
+    default: 'lg'
+  },
+  detached: {
+    type: Boolean,
+    default: false
   },
   closable: {
     type: Boolean,

@@ -1,0 +1,105 @@
+@use '../../_common/glass' as *;
+
+.w-pricing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border-radius: var(--w-radius-large, 14px);
+  border: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+
+  &.is-featured {
+    border-color: var(--color-primary, #4827ec);
+    box-shadow: 0 20px 42px -14px color-mix(in oklab, var(--color-primary, #4827ec) 28%, transparent);
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--w-font-size-lg, 1.125rem);
+    font-weight: 700;
+  }
+
+  &__badge {
+    padding: 2px 10px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-primary-soft);
+    color: var(--color-primary, #4827ec);
+    font-size: var(--w-font-size-xs, 0.75rem);
+    font-weight: 600;
+  }
+
+  &__desc {
+    margin: 6px 0 0;
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+
+  &__currency {
+    font-size: var(--w-font-size-md, 1rem);
+    font-weight: 600;
+  }
+
+  &__price {
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__period {
+    font-size: var(--w-font-size-sm, 0.8125rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--w-font-size-base, 0.875rem);
+
+    .w-icon {
+      color: var(--color-success, #52c41a);
+      flex-shrink: 0;
+    }
+
+    &.is-excluded {
+      color: var(--w-text-secondary, #64748b);
+      opacity: 0.6;
+
+      .w-icon {
+        color: var(--w-text-secondary, #64748b);
+      }
+    }
+  }
+}

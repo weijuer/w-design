@@ -1,6 +1,6 @@
 <template>
   <div v-if="isHelper" class="w-input__group">
-    <div class="w-input" :class="inputClass">
+    <div class="w-input" :class="[inputClass, { 'is-glass': glass }]">
       <slot name="start"></slot>
       <input class="w-input__input" v-bind="inputAttrs" />
       <label v-if="label" class="float-label">{{ label }}</label>
@@ -28,7 +28,7 @@
     </div>
   </div>
 
-  <div v-else class="w-input" :class="inputClass">
+  <div v-else class="w-input" :class="[inputClass, { 'is-glass': glass }]">
     <slot name="start"></slot>
     <input class="w-input__input" v-bind="inputAttrs" />
     <label v-if="label" class="float-label">{{ label }}</label>

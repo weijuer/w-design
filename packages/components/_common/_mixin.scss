@@ -65,11 +65,6 @@
     height: $size;
     pointer-events: none;
     clip-path: polygon(0 0, 50% 55%, 100% 0);
-    clip-path: shape(
-      from top left,
-      curve to 50% 50% with 50% 10%,
-      curve to 100% 0% with 50% 10%
-    );
   }
 
   &::before {

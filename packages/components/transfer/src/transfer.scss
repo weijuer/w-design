@@ -39,7 +39,7 @@
     padding: 6px 10px;
     font-size: var(--w-font-size-sm, 0.8125rem);
     border: 1px solid var(--w-border-color, #e2e8f0);
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     background: var(--w-bg-color, #ffffff);
     color: var(--w-text-color, #0f172a);
     outline: none;

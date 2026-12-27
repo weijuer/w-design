@@ -23,7 +23,7 @@
     width: 28px;
     height: 28px;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     background: transparent;
     color: var(--w-text-secondary, #64748b);
     cursor: pointer;
@@ -57,7 +57,7 @@
   &__cell {
     min-height: 34px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--w-radius-small, 8px);
     background: transparent;
     color: var(--w-text-color, #0f172a);
     font-size: var(--w-font-size-sm, 0.8125rem);

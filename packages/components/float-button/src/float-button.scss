@@ -1,0 +1,74 @@
+@use '../../_common/glass' as *;
+
+.w-float-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 44px;
+  min-height: 44px;
+  padding: 8px;
+  border: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+  background: var(--w-bg-elevated, #ffffff);
+  color: var(--w-text-color, #0f172a);
+  box-shadow: var(--w-shadow-md, 0 8px 24px -4px rgba(15, 23, 42, 0.12));
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &.is-glass {
+    @include liquid-glass(true);
+  }
+
+  &--circle {
+    border-radius: var(--w-radius-full, 9999px);
+  }
+
+  &--square {
+    border-radius: var(--w-radius-medium, 12px);
+  }
+
+  &--primary {
+    border-color: transparent;
+    background: var(--color-primary, #4827ec);
+    color: var(--w-text-inverse, #ffffff);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--w-shadow-lg, 0 20px 44px -10px rgba(15, 23, 42, 0.2));
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--focus, #4827ec);
+    outline-offset: 2px;
+  }
+
+  &__desc {
+    font-size: var(--w-font-size-xs, 0.75rem);
+    line-height: 1.1;
+  }
+}
+
+.w-float-btn-fade-enter-active,
+.w-float-btn-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.w-float-btn-fade-enter-from,
+.w-float-btn-fade-leave-to {
+  opacity: 0;
+  transform: scale(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-float-button,
+  .w-float-btn-fade-enter-active,
+  .w-float-btn-fade-leave-active {
+    transition: none !important;
+  }
+}

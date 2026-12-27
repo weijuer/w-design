@@ -45,7 +45,7 @@
 
   &__option {
     padding: 6px 10px;
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     font-size: var(--w-font-size-sm, 0.8125rem);
     cursor: pointer;
 

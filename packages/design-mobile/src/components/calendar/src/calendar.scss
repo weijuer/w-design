@@ -40,7 +40,7 @@
   &__day {
     height: 40px;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     background: transparent;
     color: inherit;
     font-size: var(--w-font-size-base, 0.875rem);

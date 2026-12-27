@@ -28,7 +28,7 @@
 
     &.is-active {
       width: 14px;
-      border-radius: 999px;
+      border-radius: var(--w-radius-full, 9999px);
       background: var(--w-bg-elevated, #ffffff);
     }
   }

@@ -1,20 +1,14 @@
 @use '../../_common/var' as *;
+@use '../../_common/glass' as *;
 
 :root,
 :host {
-  --w-switch-width: 48px;
-  --w-switch-height: 28px;
-  --w-switch-padding: 4px;
-  --w-switch-size: 20px;
+  --w-switch-size: 18px;
+  --w-switch-padding: 3px;
+  --w-switch-width: 44px;
+  --w-switch-height: calc(var(--w-switch-size) + var(--w-switch-padding) * 2);
   --w-switch-animation-duration: 0.2s;
 }
-
-$switch-sizes: (
-  small: 0.985em,
-  default: 1em,
-  medium: 1.55em,
-  large: 1.65em
-);
 
 .w-switch {
   position: relative;
@@ -32,25 +26,36 @@ $switch-sizes: (
     opacity: 0;
     height: 0;
     width: 0;
+    position: absolute;
     pointer-events: none;
     appearance: none;
 
+    &:focus-visible ~ .w-switch__marker {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+
     &:checked ~ .w-switch__marker {
-      background-color: var(--color-primary);
+      background-color: var(--color-primary, #4827ec);
 
       &::before {
-        margin-left: var(--w-switch-size);
+        transform: translateX(
+          calc(var(--w-switch-width) - var(--w-switch-padding) * 2 - var(--w-switch-size))
+        );
       }
 
       &:active {
         &::before {
-          margin-left: calc(var(--w-switch-size) - var(--w-switch-padding));
+          width: calc(var(--w-switch-size) + var(--w-switch-padding));
+          transform: translateX(
+            calc(var(--w-switch-width) - var(--w-switch-padding) * 3 - var(--w-switch-size))
+          );
         }
       }
     }
 
     &:disabled ~ .w-switch__marker {
-      opacity: var(--w-disabled-opacity);
+      opacity: var(--w-disabled-opacity, 0.5);
     }
   }
 
@@ -58,13 +63,12 @@ $switch-sizes: (
     position: relative;
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     width: var(--w-switch-width);
-    min-width: cal(var(--w-switch-width) + 4px);
     height: var(--w-switch-height);
     margin-right: 0.5rem;
-    padding-left: var(--w-switch-padding);
-    padding-right: var(--w-switch-padding);
-    border-radius: var(--w-radius-full);
+    padding: var(--w-switch-padding);
+    border-radius: var(--w-radius-full, 9999px);
     overflow: hidden;
     box-sizing: border-box;
     background-color: var(--w-switch-off-bg, #d1d5db);
@@ -72,11 +76,15 @@ $switch-sizes: (
 
     &::before {
       content: '';
+      flex-shrink: 0;
       width: var(--w-switch-size);
       height: var(--w-switch-size);
-      background-color: var(--color-white);
-      border-radius: var(--w-radius-full);
-      transition: all var(--w-switch-animation-duration);
+      background-color: var(--color-white, #ffffff);
+      border-radius: var(--w-radius-full, 9999px);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+      transition:
+        transform var(--w-switch-animation-duration) cubic-bezier(0.22, 1, 0.36, 1),
+        width var(--w-switch-animation-duration) cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     &:active {
@@ -90,13 +98,33 @@ $switch-sizes: (
     user-select: none;
   }
 
-  // sizes
-  @each $key, $value in $switch-sizes {
-    &.w-switch__#{$key} {
-      --w-switch-size: #{$value};
-      --w-switch-width: #{$value * 2.33};
-      --w-switch-height: #{$value * 1.33};
-    }
+  // sizes (namespaced with --size- so size="default" never collides with type="default")
+  &.w-switch--size-small {
+    --w-switch-size: 14px;
+    --w-switch-padding: 3px;
+    --w-switch-width: 36px;
+    --w-switch-height: 20px;
+  }
+
+  &.w-switch--size-default {
+    --w-switch-size: 18px;
+    --w-switch-padding: 3px;
+    --w-switch-width: 44px;
+    --w-switch-height: 24px;
+  }
+
+  &.w-switch--size-medium {
+    --w-switch-size: 20px;
+    --w-switch-padding: 4px;
+    --w-switch-width: 52px;
+    --w-switch-height: 28px;
+  }
+
+  &.w-switch--size-large {
+    --w-switch-size: 24px;
+    --w-switch-padding: 4px;
+    --w-switch-width: 60px;
+    --w-switch-height: 32px;
   }
 
   // colors
@@ -112,16 +140,17 @@ $switch-sizes: (
     }
   }
 
-  // icon
+  // icon / text slots
   &.w-switch__icon {
-    --w-switch-width: 56px;
-    --w-switch-height: 32px;
-    --w-switch-size: 24px;
+    --w-switch-size: 20px;
+    --w-switch-padding: 3px;
+    --w-switch-width: 52px;
+    --w-switch-height: 26px;
 
     .w-switch__marker {
       &:active {
         .w-switch__off {
-          transform: translateX(6px);
+          transform: translateX(4px);
         }
       }
 
@@ -135,7 +164,9 @@ $switch-sizes: (
       }
 
       .w-switch__thumb-icon {
-        left: calc(var(--w-switch-padding) * 2);
+        left: var(--w-switch-padding);
+        width: var(--w-switch-size);
+        height: var(--w-switch-size);
       }
     }
 
@@ -154,11 +185,13 @@ $switch-sizes: (
 
         .w-switch__off {
           opacity: 0;
-          transform: translateX(14px);
+          transform: translateX(12px);
         }
 
         .w-switch__thumb-icon {
-          margin-left: var(--w-switch-size);
+          transform: translateX(
+            calc(var(--w-switch-width) - var(--w-switch-padding) * 2 - var(--w-switch-size))
+          );
         }
       }
     }
@@ -173,24 +206,32 @@ $switch-sizes: (
     position: absolute;
     font-size: var(--w-font-size-xs, 0.75rem);
     color: var(--w-text-secondary, #64748b);
+    pointer-events: none;
     transition:
       opacity var(--w-switch-animation-duration),
       transform var(--w-switch-animation-duration);
   }
 
   &__on {
+    left: calc(var(--w-switch-padding) * 2 + 2px);
     color: var(--w-text-inverse, #ffffff);
   }
 
-  &__thumb-icon {
-    transition: margin var(--w-switch-animation-duration);
-  }
-
-  &__on {
-    left: calc(var(--w-switch-padding) * 2);
-  }
-
   &__off {
-    right: calc(var(--w-switch-padding) * 2);
+    right: calc(var(--w-switch-padding) * 2 + 2px);
+  }
+}
+
+.w-switch.is-glass .w-switch__marker {
+  @include liquid-glass();
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-switch__marker,
+  .w-switch__marker::before,
+  .w-switch__on,
+  .w-switch__off,
+  .w-switch__thumb-icon {
+    transition: none;
   }
 }

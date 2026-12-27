@@ -1,5 +1,5 @@
 <template>
-  <label class="w-radio" :class="radioClass">
+  <label class="w-radio" :class="[radioClass, { 'is-glass': glass }]">
     <input
       ref="input"
       class="w-radio__input"
@@ -31,7 +31,8 @@ import { useRadio } from './useRadio'
 const props = defineProps(radioProps)
 const emit = defineEmits(radioEmits)
 
-const { _ref, isDisabled, isChecked, computedName, radioClass, onChange, onClick, focus, blur } = useRadio(props, emit)
+const { _ref, isDisabled, isChecked, computedName, radioClass, onChange, onClick, focus, blur } =
+  useRadio(props, emit)
 
 defineExpose({ _ref, focus, blur })
 </script>

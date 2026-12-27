@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { createSSRApp, h } from 'vue'
 import { renderToString } from 'vue/server-renderer'
 import WDesignVue, {
+  WActivityFeed,
   WAlert,
   WAnchor,
+  WAvatar,
   WBackTop,
   WBanner,
+  WBarChart,
   WBreadcrumb,
   WBreadcrumbItem,
   WButton,
@@ -13,20 +16,29 @@ import WDesignVue, {
   WCard,
   WCarousel,
   WCascader,
+  WChatBubble,
+  WChatMessage,
   WCheckboxGroup,
+  WChecklistCard,
+  WCircularProgress,
+  WCode,
   WCollapse,
   WCollapseItem,
   WColorPicker,
   WCommand,
   WCountdown,
+  WDataToolbar,
   WDatePicker,
   WDescriptions,
   WDescriptionsItem,
   WDetails,
+  WDonutChart,
   WDrawer,
   WDropdown,
   WDropdownItem,
   WEmpty,
+  WFilterBar,
+  WFloatButton,
   WForm,
   WFormItem,
   WGrid,
@@ -34,26 +46,34 @@ import WDesignVue, {
   WHoverCard,
   WIcon,
   WInputMask,
+  WKpiCard,
+  WLineChart,
   WLink,
   WMarquee,
   WMenu,
   WMenuItem,
-  WNotification,
   WPageHeader,
+  WPlanUsage,
   WPopconfirm,
   WPopover,
   WPreview,
+  WPricingCard,
   WProgress,
+  WPromptInput,
+  WPromptSuggestions,
   WRadioGroup,
   WRate,
   WResult,
   WScrollShadow,
   WSegmented,
   WSelect,
+  WSettingCard,
+  WSheet,
   WSkeleton,
   WSlider,
   WSnippet,
   WSparkline,
+  WSplitter,
   WStatistic,
   WStatus,
   WStep,
@@ -61,20 +81,22 @@ import WDesignVue, {
   WSwitch,
   WTab,
   WTable,
+  WTableColumn,
   WTabs,
   WTagInput,
   WTimePicker,
   WTimeline,
   WTimelineItem,
+  WToast,
   WTooltip,
   WTransfer,
   WTree,
   WUser,
+  WVirtualList,
   WWatermark,
   alert,
   message,
-  modal,
-  notification
+  modal
 } from 'w-design-vue'
 import components from '../components'
 
@@ -121,14 +143,13 @@ describe('w-design-vue registry', () => {
     expect(app.component('WBackTop')).toBeDefined()
     expect(app.component('WSlider')).toBeDefined()
     expect(app.component('WRate')).toBeDefined()
-    expect(app.component('WNotification')).toBeDefined()
+    expect(app.component('WToast')).toBeDefined()
     expect(app.component('WStatistic')).toBeDefined()
     expect(app.component('WAnchor')).toBeDefined()
     expect(app.component('WDatePicker')).toBeDefined()
     expect(app.component('WTimePicker')).toBeDefined()
     expect(app.component('WColorPicker')).toBeDefined()
     expect(app.config.globalProperties.$message).toBe(message)
-    expect(app.config.globalProperties.$notify).toBe(notification)
   })
 })
 
@@ -363,8 +384,8 @@ describe('w-design-vue SSR rendering', () => {
         render: () => h(WSlider, { modelValue: 40, showValue: true })
       })
     )
-    expect(sliderHtml).toContain('type="range"')
-    expect(sliderHtml).toContain('40')
+    expect(sliderHtml).toContain('role="slider"')
+    expect(sliderHtml).toContain('aria-valuenow="40"')
 
     const rateHtml = await renderToString(
       createSSRApp({
@@ -408,11 +429,11 @@ describe('w-design-vue SSR rendering', () => {
 
     const notifHtml = await renderToString(
       createSSRApp({
-        render: () => h(WNotification, { title: 'Notice', message: 'Hello' })
+        render: () => h(WToast, { title: 'Notice', message: 'Hello', type: 'error' })
       })
     )
-    expect(notifHtml).toContain('role="alert"')
-    expect(notifHtml).toContain('Notice')
+    expect(notifHtml).toContain('w-toast--danger')
+    expect(notifHtml).toContain('Hello')
 
     const alertSlotHtml = await renderToString(
       createSSRApp({
@@ -722,5 +743,442 @@ describe('w-design-vue SSR rendering', () => {
     )
     expect(marqueeHtml).toContain('w-marquee')
     expect(marqueeHtml).toContain('Scrolling Item')
+
+    const vListHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WVirtualList,
+            {
+              items: Array.from({ length: 1000 }, (_, i) => ({ id: i, name: `Row ${i}` })),
+              height: 200,
+              itemHeight: 40
+            },
+            { default: ({ item }: any) => h('span', item.name) }
+          )
+      })
+    )
+    expect(vListHtml).toContain('w-virtual-list')
+    expect(vListHtml).toContain('Row 0')
+    expect(vListHtml).not.toContain('Row 999')
+
+    const splitterHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WSplitter, {}, { first: () => 'Left', second: () => 'Right' })
+      })
+    )
+    expect(splitterHtml).toContain('w-splitter')
+
+    const floatBtnHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WFloatButton, { tooltip: 'Top' })
+      })
+    )
+    expect(floatBtnHtml).toContain('w-float-button')
+
+    const cpHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WCircularProgress, { value: 68, label: 'Loading' })
+      })
+    )
+    expect(cpHtml).toContain('w-circular-progress')
+    expect(cpHtml).toContain('68%')
+
+    const codeHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WCode, { color: 'primary' }, () => 'pnpm add w-design-vue')
+      })
+    )
+    expect(codeHtml).toContain('w-code')
+
+    const iconBtnHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WButton, { icon: 'search' })
+      })
+    )
+    expect(iconBtnHtml).toContain('w-button__icon')
+    expect(iconBtnHtml).not.toContain('is-icon-enhance')
+
+    const enhancedIconBtnHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WButton, { icon: 'search', iconEnhance: true })
+      })
+    )
+    expect(enhancedIconBtnHtml).toContain('w-button__icon')
+    expect(enhancedIconBtnHtml).toContain('is-icon-enhance')
+
+    const iconWithTextBtnHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WButton, { icon: 'search' }, () => '搜索')
+      })
+    )
+    expect(iconWithTextBtnHtml).not.toContain('w-button__icon ')
+    expect(iconWithTextBtnHtml).not.toContain('w-button__icon"')
+
+    const kpiHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WKpiCard, {
+            title: '月活跃用户',
+            value: '128,400',
+            delta: '+18.4%',
+            trend: 'up',
+            sparklineData: [20, 40, 65, 90]
+          })
+      })
+    )
+    expect(kpiHtml).toContain('w-kpi-card')
+    expect(kpiHtml).toContain('128,400')
+
+    const promptHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WPromptInput, {
+            modelValue: '生成周报',
+            suggestions: ['总结本周进展'],
+            allowAttachments: true,
+            allowWebSearch: true,
+            allowDeepThink: true,
+            models: [{ value: 'w-pro', label: 'W-AI Pro' }],
+            attachments: [{ id: 'f1', name: 'report.csv' }]
+          })
+      })
+    )
+    expect(promptHtml).toContain('w-prompt-input')
+    expect(promptHtml).toContain('report.csv')
+    expect(promptHtml).toContain('W-AI Pro')
+    expect(promptHtml).toContain('联网搜索')
+
+    const pricingHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WPricingCard, {
+            title: 'Pro 专业版',
+            price: 199,
+            featured: true,
+            features: ['无限项目', '优先支持']
+          })
+      })
+    )
+    expect(pricingHtml).toContain('w-pricing-card')
+    expect(pricingHtml).toContain('is-featured')
+
+    const virtualTableHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WTable, {
+            virtual: true,
+            height: 240,
+            itemHeight: 40,
+            selectionMode: 'multiple',
+            columns: [{ key: 'name', name: 'name', label: '名称' }],
+            rows: Array.from({ length: 2000 }, (_, i) => ({ key: i, name: `Item-${i}` }))
+          })
+      })
+    )
+    expect(virtualTableHtml).toContain('Item-0')
+    expect(virtualTableHtml).not.toContain('Item-1999')
+
+    const templateColTableHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WTable,
+            {
+              rows: [{ key: '1', name: 'Alice', role: 'Admin' }],
+              glass: true,
+              stickyHeader: true
+            },
+            {
+              default: () => [
+                h(WTableColumn, { prop: 'name', label: '成员' }),
+                h(WTableColumn, { prop: 'role', label: '角色' })
+              ]
+            }
+          )
+      })
+    )
+    expect(templateColTableHtml).toContain('w-table-wrapper is-glass')
+
+    const virtualTreeHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WTree, {
+            virtual: true,
+            height: 240,
+            itemHeight: 32,
+            checkable: true,
+            treeData: Array.from({ length: 1000 }, (_, i) => ({
+              key: `t-${i}`,
+              title: `Node-${i}`
+            }))
+          })
+      })
+    )
+    expect(virtualTreeHtml).toContain('Node-0')
+    expect(virtualTreeHtml).not.toContain('Node-999')
+
+    const toolbarHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WDataToolbar, {
+            search: 'AI',
+            selectedCount: 3,
+            glass: true
+          })
+      })
+    )
+    expect(toolbarHtml).toContain('w-data-toolbar is-glass')
+    expect(toolbarHtml).toContain('已选')
+
+    const settingHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WSettingCard, {
+            title: '自动备份',
+            description: '每日凌晨自动同步云端快照',
+            badge: 'Pro',
+            modelValue: true
+          })
+      })
+    )
+    expect(settingHtml).toContain('w-setting-card')
+    expect(settingHtml).toContain('自动备份')
+
+    const bubbleHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WChatBubble, {
+            role: 'assistant',
+            name: 'W-Copilot',
+            content: '已完成代码扫描与性能优化建议。'
+          })
+      })
+    )
+    expect(bubbleHtml).toContain('w-chat-bubble--assistant')
+    expect(bubbleHtml).toContain('W-Copilot')
+
+    const checklistHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WChecklistCard, {
+            title: '上线检查清单',
+            items: [
+              { key: '1', title: '完成 ESLint 校验', done: true },
+              { key: '2', title: '通过全量单元测试', done: false }
+            ]
+          })
+      })
+    )
+    expect(checklistHtml).toContain('w-checklist-card')
+    expect(checklistHtml).toContain('1 / 2')
+
+    const filterBarHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WFilterBar, {
+            groups: [
+              {
+                key: 'status',
+                label: '状态',
+                options: [{ label: '已上线', value: 'active', count: 12 }]
+              }
+            ],
+            modelValue: { status: ['active'] },
+            glass: true
+          })
+      })
+    )
+    expect(filterBarHtml).toContain('w-filter-bar is-glass')
+    expect(filterBarHtml).toContain('已上线')
+
+    const activityHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WActivityFeed, {
+            title: '审计日志',
+            items: [
+              {
+                id: 'a1',
+                user: 'Alice',
+                action: '发布了',
+                target: 'v5.0.0',
+                time: '刚刚',
+                type: 'success'
+              }
+            ]
+          })
+      })
+    )
+    expect(activityHtml).toContain('w-activity-feed')
+    expect(activityHtml).toContain('v5.0.0')
+
+    const planUsageHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WPlanUsage, {
+            planName: 'Enterprise',
+            meters: [{ key: 'api', label: 'API 调用', used: 85, limit: 100, unit: '万次' }]
+          })
+      })
+    )
+    expect(planUsageHtml).toContain('w-plan-usage')
+    expect(planUsageHtml).toContain('85万次 / 100万次')
+
+    const chatMsgHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WChatMessage, {
+            role: 'assistant',
+            name: 'W-Copilot',
+            model: 'W-AI Pro',
+            reasoning: '分析需求与上下文',
+            content: '已生成完整方案',
+            sources: [{ title: '组件库文档' }]
+          })
+      })
+    )
+    expect(chatMsgHtml).toContain('w-chat-message--assistant')
+    expect(chatMsgHtml).toContain('W-AI Pro')
+
+    const suggestionsHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WPromptSuggestions, {
+            items: [{ key: 's1', title: '生成周报', prompt: '请帮我总结本周进展', tag: '效率' }]
+          })
+      })
+    )
+    expect(suggestionsHtml).toContain('w-prompt-suggestions')
+    expect(suggestionsHtml).toContain('生成周报')
+
+    const barChartHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WBarChart, {
+            title: '周活分布',
+            data: [
+              { label: 'Mon', value: 120 },
+              { label: 'Tue', value: 180 }
+            ]
+          })
+      })
+    )
+    expect(barChartHtml).toContain('w-bar-chart')
+    expect(barChartHtml).toContain('180')
+
+    const lineChartHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WLineChart, {
+            title: '访问趋势',
+            categories: ['Q1', 'Q2'],
+            series: [{ name: 'PV', data: [100, 240] }]
+          })
+      })
+    )
+    expect(lineChartHtml).toContain('w-line-chart')
+    expect(lineChartHtml).toContain('PV')
+
+    const donutChartHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WDonutChart, {
+            title: '流量来源',
+            data: [
+              { label: '自然搜索', value: 60 },
+              { label: '直接访问', value: 40 }
+            ]
+          })
+      })
+    )
+    expect(donutChartHtml).toContain('w-donut-chart')
+    expect(donutChartHtml).toContain('自然搜索')
+
+    const smallSwitchHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WSwitch, { size: 'small', type: 'primary' })
+      })
+    )
+    expect(smallSwitchHtml).toContain('w-switch--size-small')
+
+    const defaultSwitchHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WSwitch, { size: 'default', type: 'default' })
+      })
+    )
+    expect(defaultSwitchHtml).toContain('w-switch--size-default')
+    expect(defaultSwitchHtml).toContain('w-switch__default')
+
+    const rangeSliderHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WSlider, {
+            modelValue: [20, 80],
+            label: '价格区间',
+            showValue: true,
+            showTooltip: true,
+            color: 'success',
+            size: 'large',
+            glass: true,
+            marks: [0, 50, 100],
+            formatValue: (v: number | [number, number]) =>
+              Array.isArray(v) ? `¥${v[0]} - ¥${v[1]}` : `¥${v}`
+          })
+      })
+    )
+    expect(rangeSliderHtml).toContain('w-slider--size-large')
+    expect(rangeSliderHtml).toContain('w-slider--success')
+    expect(rangeSliderHtml).toContain('is-glass')
+    expect(rangeSliderHtml).toContain('¥20 - ¥80')
+    expect(rangeSliderHtml).toContain('w-slider__mark')
+
+    const verticalSliderHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WSlider, {
+            modelValue: 60,
+            orientation: 'vertical',
+            verticalHeight: 160
+          })
+      })
+    )
+    expect(verticalSliderHtml).toContain('w-slider--vertical')
+    expect(verticalSliderHtml).toContain('height:160px')
+
+    const tinyAvatarHtml = await renderToString(
+      createSSRApp({
+        render: () => h(WAvatar, { size: 'tiny', name: 'Tiny' })
+      })
+    )
+    expect(tinyAvatarHtml).toContain('w-avatar__tiny')
+
+    const sheetCtx: { teleports?: Record<string, string> } = {}
+    const sheetHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WSheet, {
+            modelValue: true,
+            title: '快捷面板',
+            side: 'bottom'
+          })
+      }),
+      sheetCtx
+    )
+    expect(sheetHtml).toContain('<!--teleport start-->')
+    expect(sheetCtx.teleports?.body).toContain('w-sheet')
+
+    const toastHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(WToast, {
+            title: '已保存',
+            description: '设置已生效',
+            color: 'success'
+          })
+      })
+    )
+    expect(toastHtml).toContain('w-toast--success')
+    expect(toastHtml).toContain('已保存')
   })
 })

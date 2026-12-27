@@ -2,42 +2,52 @@
   <div class="w-input-number" :class="inputNumberClass">
     <input class="w-input-number__input" v-bind="inputNumberAttrs" />
     <template v-if="splitted">
-      <w-button
-        icon="minus"
-        class="w-input-number__btn w-input-number__btn-minus"
-        round
+      <button
+        type="button"
+        aria-label="减少"
+        class="w-input-number__btn w-input-number__btn-minus is-round"
         :disabled="isDecreaseBtnDisabled"
         @click="onDecrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      />
-      <w-button
-        icon="plus"
-        class="w-input-number__btn w-input-number__btn-plus"
-        round
+      >
+        <w-icon name="minus" />
+      </button>
+      <button
+        type="button"
+        aria-label="增加"
+        class="w-input-number__btn w-input-number__btn-plus is-round"
         :disabled="isIncreaseBtnDisabled"
         @click="onIncrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      />
+      >
+        <w-icon name="plus" />
+      </button>
     </template>
     <div v-if="controls && !splitted" class="w-input-number__btns">
-      <w-button
-        icon="arrow-up"
+      <button
+        type="button"
+        aria-label="增加"
         class="w-input-number__btn"
         :disabled="isIncreaseBtnDisabled"
         @click="onIncrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      />
-      <w-button
-        icon="arrow-down"
+      >
+        <w-icon name="arrow-up" />
+      </button>
+      <button
+        type="button"
+        aria-label="减少"
         class="w-input-number__btn"
         :disabled="isDecreaseBtnDisabled"
         @click="onDecrease"
         @mouseup="onMouseup"
         @mousedown="onMousedown"
-      />
+      >
+        <w-icon name="arrow-down" />
+      </button>
     </div>
   </div>
 </template>
@@ -50,7 +60,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import WButton from '../../button'
+import WIcon from '../../icon'
 import { inputNumberEmits, inputNumberProps } from './interface'
 import { useInputNumber } from './useInputNumber'
 

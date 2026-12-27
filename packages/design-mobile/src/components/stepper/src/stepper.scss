@@ -12,7 +12,7 @@
     width: 28px;
     height: 28px;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     background: var(--w-fill-light, #f8fafc);
     color: var(--w-text-color, #0f172a);
     font-size: var(--w-font-size-md, 1rem);
@@ -28,7 +28,7 @@
     width: 40px;
     height: 28px;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--w-radius-tiny, 4px);
     background: var(--w-fill-light, #f8fafc);
     color: var(--w-text-color, #0f172a);
     text-align: center;

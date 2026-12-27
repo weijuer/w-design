@@ -7,7 +7,14 @@
         class="w-drawer"
         :class="[
           `w-drawer--${placement}`,
-          { 'is-open': modelValue, 'is-glass': glass, 'is-solid': !glass }
+          `w-drawer--backdrop-${backdrop}`,
+          `w-drawer--radius-${radius}`,
+          {
+            'is-open': modelValue,
+            'is-glass': glass,
+            'is-solid': !glass,
+            'is-detached': detached
+          }
         ]"
         :style="{ zIndex: dynamicZIndex }"
         role="dialog"
@@ -16,19 +23,22 @@
       >
         <div v-if="mask" class="w-drawer__mask" @click="onMaskClick"></div>
         <div class="w-drawer__panel" :style="panelStyle">
-          <header v-if="title || closable || $slots.header" class="w-drawer__header">
-            <slot name="header">
-              <span class="w-drawer__title">{{ title }}</span>
-            </slot>
-            <w-button
+          <header v-if="title || description || closable || $slots.header" class="w-drawer__header">
+            <div class="w-drawer__header-main">
+              <slot name="header">
+                <span v-if="title" class="w-drawer__title">{{ title }}</span>
+                <p v-if="description" class="w-drawer__description">{{ description }}</p>
+              </slot>
+            </div>
+            <button
               v-if="closable"
+              type="button"
               class="w-drawer__close"
-              plain
-              round
-              icon="close-outlined"
               aria-label="Close"
               @click="close"
-            />
+            >
+              <w-icon name="close-outlined" />
+            </button>
           </header>
 
           <div class="w-drawer__body">
@@ -53,6 +63,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useZIndex } from '@w-design/hooks'
 import WButton from '../../button'
+import WIcon from '../../icon'
 import { drawerEmits, drawerProps } from './interface'
 
 defineOptions({
@@ -64,15 +75,25 @@ const emit = defineEmits(drawerEmits)
 const { nextZIndex } = useZIndex(props.zIndex)
 const dynamicZIndex = ref(props.zIndex)
 
-const normalizedSize = computed(() =>
-  typeof props.size === 'number' ? `${props.size}px` : props.size
-)
+const sizePresetMap: Record<string, string> = {
+  xs: '320px',
+  sm: '384px',
+  md: '448px',
+  lg: '512px',
+  xl: '640px',
+  full: '100%'
+}
+
+const normalizedSize = computed(() => {
+  if (typeof props.size === 'number') return `${props.size}px`
+  return sizePresetMap[props.size] ?? props.size
+})
 
 const panelStyle = computed(() => {
   const isHorizontal = props.placement === 'left' || props.placement === 'right'
   return isHorizontal
-    ? { width: normalizedSize.value, maxWidth: '100vw' }
-    : { height: normalizedSize.value, maxHeight: '100vh' }
+    ? { width: normalizedSize.value, maxWidth: props.detached ? 'calc(100vw - 24px)' : '100vw' }
+    : { height: normalizedSize.value, maxHeight: props.detached ? 'calc(100vh - 24px)' : '100vh' }
 })
 
 const close = () => {

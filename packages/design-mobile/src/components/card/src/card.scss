@@ -8,7 +8,7 @@
 
   &.is-glass {
     @include liquid-glass();
-    border-radius: 12px;
+    border-radius: var(--w-radius-medium, 12px);
   }
 
   &__header {
@@ -20,7 +20,7 @@
     position: relative;
     width: 84px;
     height: 84px;
-    border-radius: 8px;
+    border-radius: var(--w-radius-small, 8px);
     overflow: hidden;
     flex-shrink: 0;
     background: var(--w-fill-light, #f8fafc);
@@ -37,7 +37,7 @@
     top: 4px;
     left: 4px;
     padding: 1px 6px;
-    border-radius: 999px;
+    border-radius: var(--w-radius-full, 9999px);
     background: var(--color-danger, #ee0a24);
     color: var(--w-text-inverse, #ffffff);
     font-size: 10px;

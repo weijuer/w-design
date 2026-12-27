@@ -1,0 +1,23 @@
+.w-virtual-list {
+  width: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+  border-radius: var(--w-radius-small, 8px);
+  background: var(--w-bg-color, #ffffff);
+
+  &__item {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-bottom: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+    font-size: var(--w-font-size-base, 0.875rem);
+    color: var(--w-text-color, #0f172a);
+    transition: background-color 0.15s ease;
+
+    &:hover {
+      background: var(--w-hover-bg, #f1f5f9);
+    }
+  }
+}

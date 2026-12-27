@@ -37,7 +37,7 @@ $sizes: (
       inset: 0;
       border-width: 3px;
       border-color: transparent transparent var(--w-spinner-color) transparent;
-      border-radius: 9999px;
+      border-radius: var(--w-radius-full, 9999px);
       will-change: transform;
     }
 

@@ -1,0 +1,79 @@
+@use '../../_common/glass' as *;
+
+.w-plan-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border-radius: var(--w-radius-large, 14px);
+  background: var(--w-bg-elevated, #ffffff);
+  border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+  color: var(--w-text-color, #0f172a);
+
+  &.is-glass {
+    @include liquid-glass;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  &__badge {
+    padding: 2px 8px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-primary-soft, rgba(72, 39, 236, 0.12));
+    color: var(--color-primary, #4827ec);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__cycle {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__meters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__meter {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__meter-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  &__meter-label {
+    font-weight: 500;
+  }
+
+  &__meter-val {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--w-text-secondary, #64748b);
+  }
+}

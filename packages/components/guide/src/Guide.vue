@@ -79,7 +79,7 @@ const clearHighlight = () => {
   }
 }
 
-const updateTargetRect = () => {
+const updateTargetRect = (scrollIntoViewIfNeeded = false) => {
   if (!props.modelValue || !state.step?.target) {
     targetRect.value = null
     clearHighlight()
@@ -99,7 +99,24 @@ const updateTargetRect = () => {
   targetEl.setAttribute('data-target-highlighted', '')
   prevHighlightedEl = targetEl
 
-  const rect = targetEl.getBoundingClientRect()
+  let rect = targetEl.getBoundingClientRect()
+  if (
+    scrollIntoViewIfNeeded &&
+    typeof window !== 'undefined' &&
+    (rect.top < 0 ||
+      rect.bottom > window.innerHeight ||
+      rect.left < 0 ||
+      rect.right > window.innerWidth)
+  ) {
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+    targetEl.scrollIntoView?.({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'center',
+      inline: 'nearest'
+    })
+    rect = targetEl.getBoundingClientRect()
+  }
+
   targetRect.value = {
     top: rect.top,
     left: rect.left,
@@ -146,24 +163,26 @@ const onKeydown = (e: KeyboardEvent) => {
   }
 }
 
+const onViewportChange = () => updateTargetRect(false)
+
 watch(
   () => props.modelValue,
   async val => {
     if (val) {
       state.active = 0
       await nextTick()
-      updateTargetRect()
+      updateTargetRect(true)
       if (typeof window !== 'undefined') {
-        window.addEventListener('scroll', updateTargetRect, true)
-        window.addEventListener('resize', updateTargetRect)
+        window.addEventListener('scroll', onViewportChange, true)
+        window.addEventListener('resize', onViewportChange)
         window.addEventListener('keydown', onKeydown)
       }
     } else {
       targetRect.value = null
       clearHighlight()
       if (typeof window !== 'undefined') {
-        window.removeEventListener('scroll', updateTargetRect, true)
-        window.removeEventListener('resize', updateTargetRect)
+        window.removeEventListener('scroll', onViewportChange, true)
+        window.removeEventListener('resize', onViewportChange)
         window.removeEventListener('keydown', onKeydown)
       }
     }
@@ -174,15 +193,15 @@ watch(
   () => state.active,
   async () => {
     await nextTick()
-    updateTargetRect()
+    updateTargetRect(true)
   }
 )
 
 onBeforeUnmount(() => {
   clearHighlight()
   if (typeof window !== 'undefined') {
-    window.removeEventListener('scroll', updateTargetRect, true)
-    window.removeEventListener('resize', updateTargetRect)
+    window.removeEventListener('scroll', onViewportChange, true)
+    window.removeEventListener('resize', onViewportChange)
     window.removeEventListener('keydown', onKeydown)
   }
 })

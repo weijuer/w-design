@@ -1,9 +1,15 @@
 <template>
   <w-input ref="_ref" class="w-input-search" v-bind="$attrs" :readonly="loading">
     <template #end>
-      <w-button size="small" :loading="loading" class="w-input-search__btn" @click="onSearch">
-        <w-icon v-if="!loading" name="search" />
-      </w-button>
+      <button
+        type="button"
+        aria-label="搜索"
+        :disabled="loading"
+        class="w-input-search__btn"
+        @click="onSearch"
+      >
+        <w-icon :name="loading ? 'loading' : 'search'" />
+      </button>
     </template>
   </w-input>
 </template>
@@ -17,7 +23,6 @@ export default {
 
 <script setup lang="ts">
 import WIcon from '../../icon'
-import WButton from '../../button'
 import WInput from '../../input'
 import { inputSearchEmits, inputSearchProps } from './interface'
 import { useInputSearch } from './useInputSearch'

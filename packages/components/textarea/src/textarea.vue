@@ -1,13 +1,16 @@
 <template>
-  <div class="w-textarea">
+  <div class="w-textarea" :class="{ 'is-glass': glass }">
     <textarea class="w-textarea__textarea" v-bind="textareaAttrs"></textarea>
     <label v-if="label" class="float-label">{{ label }}</label>
-    <w-button
+    <button
       v-if="clearable"
-      icon="delete-filled"
+      type="button"
+      aria-label="清空内容"
       :class="['w-textarea__btn', { active: isClearBtn }]"
       @click="onClear"
-    />
+    >
+      <w-icon name="delete-filled" />
+    </button>
     <div class="w-textarea__helper" aria-live="polite" aria-atomic="true">
       {{ characterCount }}
     </div>
@@ -22,7 +25,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import WButton from '../../button'
+import WIcon from '../../icon'
 
 import { textareaEmits, textareaProps } from './interface'
 import { useTextarea } from './useTextarea'

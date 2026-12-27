@@ -1,5 +1,9 @@
 <template>
-  <nav class="w-pagination" aria-label="Pagination" :class="paginationClass">
+  <nav
+    class="w-pagination"
+    aria-label="Pagination"
+    :class="[paginationClass, { 'is-glass': glass }]"
+  >
     <ol class="w-pagination__list">
       <li
         v-if="!simple"

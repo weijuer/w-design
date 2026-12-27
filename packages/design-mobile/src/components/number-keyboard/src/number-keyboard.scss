@@ -49,7 +49,7 @@
   &__key {
     height: 46px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--w-radius-small, 8px);
     background: var(--w-bg-elevated, #ffffff);
     color: var(--w-text-color, #0f172a);
     font-size: 20px;

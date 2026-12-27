@@ -65,7 +65,7 @@
             </div>
           </WCard>
           <WCard hoverable title="指令式与声明式兼备">
-            同时支持模板标签与 modal.confirm / message / notification / alert 函数式调用，开发效率倍增。
+            同时支持模板标签与 modal.confirm / message / toast / alert 函数式调用，开发效率倍增。
             <div style="margin-top: 12px">
               <WSparkline :data="[20, 32, 28, 44, 56, 64, 88]" type="bar" color="warning" :height="36" />
             </div>

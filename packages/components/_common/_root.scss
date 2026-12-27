@@ -57,21 +57,26 @@
   --w-disabled-opacity: 0.5;
 
   // 4. Liquid Glass Tokens (Light)
-  --w-glass-bg: rgba(255, 255, 255, 0.72);
-  --w-glass-bg-elevated: rgba(255, 255, 255, 0.84);
-  --w-glass-border: rgba(255, 255, 255, 0.62);
+  --w-glass-bg: rgba(255, 255, 255, 0.66);
+  --w-glass-bg-elevated: rgba(255, 255, 255, 0.8);
+  --w-glass-border: rgba(255, 255, 255, 0.68);
+  --w-glass-specular: radial-gradient(
+    130% 90% at 12% 0%,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
   --w-glass-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.88) 0%,
-    rgba(255, 255, 255, 0.24) 45%,
-    rgba(15, 23, 42, 0.06) 75%,
-    rgba(255, 255, 255, 0.48) 100%
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.3) 42%,
+    rgba(15, 23, 42, 0.08) 76%,
+    rgba(255, 255, 255, 0.56) 100%
   );
-  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.86),
-    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.04);
-  --w-glass-blur: blur(20px) saturate(190%);
-  --w-glass-shadow: 0 14px 36px -8px rgba(15, 23, 42, 0.14),
-    0 4px 12px -2px rgba(15, 23, 42, 0.06), var(--w-glass-highlight);
+  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px 0 rgba(15, 23, 42, 0.05);
+  --w-glass-blur: blur(24px) saturate(200%) brightness(1.03);
+  --w-glass-shadow: 0 18px 42px -10px rgba(15, 23, 42, 0.16),
+    0 4px 14px -2px rgba(15, 23, 42, 0.06), var(--w-glass-highlight);
 
   // 5. Spacing, Layout & Radius
   --w-grid-column-gap: 15px;
@@ -161,34 +166,40 @@
   --color-contrast-high: #e2e8f0;
   --color-contrast-higher: #f8fafc;
 
-  --w-bg-color: #111217;
-  --w-bg-elevated: #181920;
-  --w-text-color: #f4f4f5;
-  --w-text-secondary: #94a3b8;
+  --w-bg-color: #09090b;
+  --w-bg-elevated: #18181b;
+  --w-text-color: #fafafa;
+  --w-text-secondary: #a1a1aa;
   --w-text-inverse: #ffffff;
-  --w-border-color: rgba(255, 255, 255, 0.1);
-  --w-border-color-default: rgba(255, 255, 255, 0.1);
-  --w-border-color-hover: rgba(255, 255, 255, 0.22);
-  --w-fill-light: #181920;
+  --w-border-color: rgba(255, 255, 255, 0.12);
+  --w-border-color-default: rgba(255, 255, 255, 0.12);
+  --w-border-color-hover: rgba(255, 255, 255, 0.24);
+  --w-fill-light: #18181b;
   --w-hover-bg: #27272a;
   --w-active-bg: #32323a;
   --w-selected-bg: var(--w-primary-soft);
   --w-selected-color: var(--color-primary);
   --w-skeleton-bg: #27272a;
 
-  --w-glass-bg: rgba(17, 18, 23, 0.68);
-  --w-glass-bg-elevated: rgba(24, 25, 32, 0.82);
-  --w-glass-border: rgba(255, 255, 255, 0.14);
+  --w-glass-bg: rgba(24, 24, 27, 0.66);
+  --w-glass-bg-elevated: rgba(24, 24, 27, 0.82);
+  --w-glass-border: rgba(255, 255, 255, 0.15);
+  --w-glass-specular: radial-gradient(
+    130% 90% at 12% 0%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 56%
+  );
   --w-glass-rim: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.34) 0%,
     rgba(255, 255, 255, 0.08) 45%,
-    rgba(0, 0, 0, 0.2) 75%,
-    rgba(255, 255, 255, 0.14) 100%
+    rgba(0, 0, 0, 0.24) 75%,
+    rgba(255, 255, 255, 0.18) 100%
   );
-  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.24),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3);
-  --w-glass-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.5), var(--w-glass-highlight);
+  --w-glass-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.35);
+  --w-glass-blur: blur(24px) saturate(185%);
+  --w-glass-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.55), var(--w-glass-highlight);
 }
 
 // Forced Colors Mode (Windows High Contrast)

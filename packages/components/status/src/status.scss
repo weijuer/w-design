@@ -44,7 +44,7 @@
     position: relative;
     width: var(--w-status-size);
     height: var(--w-status-size);
-    border-radius: 9999px;
+    border-radius: var(--w-radius-full, 9999px);
     background-color: var(--w-status-color);
     flex-shrink: 0;
   }
@@ -53,7 +53,7 @@
     content: '';
     position: absolute;
     inset: -3px;
-    border-radius: 9999px;
+    border-radius: var(--w-radius-full, 9999px);
     background-color: var(--w-status-color);
     opacity: 0.38;
     animation: w-status-pulse 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;

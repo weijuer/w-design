@@ -1,0 +1,90 @@
+@use '../../_common/glass' as *;
+
+.w-prompt-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--w-prompt-cols, 2), minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__card {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: var(--w-radius-large, 14px);
+    background: var(--w-bg-elevated, #ffffff);
+    border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
+    color: var(--w-text-color, #0f172a);
+    cursor: pointer;
+    transition:
+      transform var(--w-duration-fast, 0.18s) var(--w-ease-out, ease),
+      border-color var(--w-duration-fast, 0.18s) var(--w-ease-out, ease);
+
+    &.is-glass {
+      @include liquid-glass;
+    }
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-primary, #4827ec);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 2px;
+    }
+  }
+
+  &__card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  &__card-title {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__tag {
+    padding: 1px 8px;
+    border-radius: var(--w-radius-full, 9999px);
+    background: var(--w-primary-soft, rgba(72, 39, 236, 0.12));
+    color: var(--color-primary, #4827ec);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--w-text-secondary, #64748b);
+  }
+}
+
+@media (max-width: 640px) {
+  .w-prompt-suggestions__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-prompt-suggestions__card {
+    transition: none;
+  }
+}

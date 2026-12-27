@@ -18,16 +18,15 @@
           :aria-labelledby="title ? titleId : undefined"
           :style="[modalStyle, bodyStyle]"
         >
-          <w-button
+          <button
             v-if="closable"
-            @click="onCancel"
+            type="button"
             class="w-modal__close-btn"
             aria-label="关闭弹窗"
-            plain
-            round
-            size="small"
-            icon="close-outlined"
-          />
+            @click="onCancel"
+          >
+            <w-icon name="close-outlined" />
+          </button>
           <slot name="header">
             <header v-if="title" :id="titleId" class="w-modal__header">
               {{ title }}
@@ -55,6 +54,7 @@
 
 <script lang="ts" setup>
 import { WButton } from '../../button'
+import WIcon from '../../icon'
 import { useId } from '../../_utils'
 import { modalEmits, modalProps } from './interface'
 import { useModal } from './useModal'

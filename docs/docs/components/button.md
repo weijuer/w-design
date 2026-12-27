@@ -254,6 +254,33 @@ import { WButton, WSpace } from 'w-design-vue'
 </template>
 ```
 
+## 1:1 图标按钮与增强样式（`iconEnhance`）
+
+纯图标按钮采用严格 `1:1` 正方形尺寸；默认状态下仅显示图标（悬浮时才显现背景、边框与投影特征），开启 `icon-enhance` 后在静默态即保留完整按钮外框与 Liquid Glass 质感。
+
+```vue preview
+<script setup lang="ts">
+import { WButton, WSpace } from 'w-design-vue'
+</script>
+
+<template>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <w-space align="center">
+      <w-button icon="search" size="small" aria-label="搜索" />
+      <w-button icon="heart" aria-label="收藏" />
+      <w-button icon="share" circle aria-label="分享" />
+      <w-button icon="plus" size="large" aria-label="新增" />
+    </w-space>
+    <w-space align="center">
+      <w-button icon="search" icon-enhance aria-label="增强图标按钮" />
+      <w-button icon="heart" icon-enhance circle aria-label="圆形增强" />
+      <w-button icon="plus" type="primary" aria-label="主色图标" />
+      <w-button icon="search">带文字按钮</w-button>
+    </w-space>
+  </div>
+</template>
+```
+
 ## Props
 
 | Prop | Type | default | Description |
@@ -262,8 +289,10 @@ import { WButton, WSpace } from 'w-design-vue'
 | size | `string` | `'medium'` | size of button: 、`'large`、`medium`、`small`、`tiny` |
 | disabled | `boolean` | `false` | disabled disabled button |
 | loading | `boolean` | `false` | loading button |
-| icon | `boolean` | `false` | show icon |
-| glass | `boolean` | `false` | enable Liquid Glass style |
+| icon | `string` | `''` | 图标名称 |
+| iconOnly | `boolean` | `false` | 是否强制按 1:1 纯图标按钮渲染 |
+| iconEnhance | `boolean` | `false` | 是否开启图标按钮增强样式（默认仅悬浮显示背景与边框，开启后常驻按钮外框） |
+| glass | `boolean` | `true` | enable Liquid Glass style |
 
 ## Events
 

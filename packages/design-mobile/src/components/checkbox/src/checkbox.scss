@@ -41,7 +41,7 @@
   }
 
   &.is-square &__icon {
-    border-radius: 4px;
+    border-radius: var(--w-radius-tiny, 4px);
   }
 
   &.is-checked &__icon {

@@ -305,6 +305,92 @@ const rows = [
 </template>
 ```
 
+## 万级数据虚拟滚动与全选/反选
+
+开启 `virtual` 后，表格仅渲染可视区域行节点（支持粘性表头与 `O(1)` `Set` 选态查询），并通过实例方法 `selectAll()`、`invertSelection()`、`clearSelection()`、`scrollToIndex()` 快速完成大批量勾选与反选。
+
+```vue preview
+<script setup lang="ts">
+import { ref } from 'vue'
+import { WButton, WSpace, WTable } from 'w-design-vue'
+
+const tableRef = ref<InstanceType<typeof WTable> | null>(null)
+const selectedCount = ref(0)
+
+const columns = [
+  { key: 'id', name: 'id', label: 'ID', width: 90 },
+  { key: 'name', name: 'name', label: '名称' },
+  { key: 'channel', name: 'channel', label: '渠道', width: 120 }
+]
+
+const rows = Array.from({ length: 10000 }, (_, i) => ({
+  id: i + 1,
+  name: `大数据行记录 #${String(i + 1).padStart(5, '0')}`,
+  channel: ['抖音', '小红书', '公众号', '视频号'][i % 4]
+}))
+
+const onSelect = (keys: Array<string | number>) => {
+  selectedCount.value = keys.length
+}
+</script>
+
+<template>
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <WSpace wrap>
+      <WButton size="small" type="primary" @click="tableRef?.selectAll()">全选 10,000 条</WButton>
+      <WButton size="small" @click="tableRef?.invertSelection()">反选</WButton>
+      <WButton size="small" @click="tableRef?.clearSelection()">清空</WButton>
+      <WButton size="small" @click="tableRef?.scrollToIndex(5000)">跳至第 5000 行</WButton>
+      <span style="font-size: 13px; color: var(--w-text-secondary, #64748b);">已选：{{ selectedCount }} 条</span>
+    </WSpace>
+
+    <WTable
+      ref="tableRef"
+      virtual
+      :height="300"
+      :item-height="44"
+      :columns="columns"
+      :rows="rows"
+      row-key="id"
+      selection-mode="multiple"
+      hoverable
+      @select="onSelect"
+    />
+  </div>
+</template>
+```
+
+## Template 模式自定义列（`WTableColumn`）
+
+支持直接使用 `<WTableColumn>` 声明列结构，并通过 `#default="{ row, index }"` 与 `#header` 插槽完全自定义单元格与表头渲染，同时支持 `sticky-header` 固定表头/表尾与 `glass` 液态玻璃质感。
+
+```vue preview
+<script setup lang="ts">
+import { WChip, WTable, WTableColumn } from 'w-design-vue'
+
+const rows = [
+  { key: '1', name: 'Alice', role: '架构师', status: '在线' },
+  { key: '2', name: 'Bob', role: '前端研发', status: '忙碌' },
+  { key: '3', name: 'Carol', role: '设计总监', status: '在线' }
+]
+</script>
+
+<template>
+  <WTable :rows="rows" row-key="key" sticky-header :height="220" glass hoverable>
+    <WTableColumn prop="name" label="成员" :width="140" />
+    <WTableColumn prop="role" label="职责" />
+    <WTableColumn prop="status" label="状态" align="end">
+      <template #default="{ row }">
+        <WChip :theme="row.status === '在线' ? 'success' : 'warning'">{{ row.status }}</WChip>
+      </template>
+    </WTableColumn>
+    <template #tfoot>
+      <span>共 3 位核心成员</span>
+    </template>
+  </WTable>
+</template>
+```
+
 ## Props
 
 | 属性 | 类型 | 默认值 | 说明 |
@@ -322,6 +408,12 @@ const rows = [
 | bordered | `boolean` | `false` | 是否显示边框 |
 | hide-header | `boolean` | `false` | 是否隐藏表头 |
 | empty-content | `string \| object` | `'No rows to display.'` | 空数据文案 |
+| virtual | `boolean` | `false` | 是否开启虚拟滚动（推荐千级/万级以上数据开启） |
+| sticky-header | `boolean` | `false` | 是否开启固定表头与表尾（配合 `height` 使用） |
+| glass | `boolean` | `false` | 是否开启 Liquid Glass 液态玻璃质感 |
+| height | `number \| string` | `400` | 虚拟滚动 / 固定表头容器最大高度 |
+| item-height | `number` | `48` | 虚拟滚动单行高度（px） |
+| overscan | `number` | `6` | 虚拟滚动上下缓冲区行数 |
 
 ## Events
 
@@ -337,3 +429,12 @@ const rows = [
 | end | 表格底部区域 |
 | empty-content | 自定义空数据内容 |
 | `[column.scopedSlot]` | 自定义列单元格（参数 `{ index, row, data }`） |
+
+## Expose Methods（实例方法）
+
+| 方法名 | 说明 | 参数 |
+|---|---|---|
+| `selectAll` | 全选所有可选行 | `() => void` |
+| `clearSelection` | 清空当前选中行 | `() => void` |
+| `invertSelection` | 反选当前可选行（`O(N)` `Set` 实现） | `() => void` |
+| `scrollToIndex` | 虚拟滚动模式下定位到指定行索引 | `(index: number) => void` |

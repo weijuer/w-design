@@ -7,22 +7,28 @@
 
 :root,
 :host {
-  --w-button-size: 13px;
-  --w-button-border-radius: 8px;
-  --w-button-icon-size: 25px;
-  --w-button-height: 26px;
-  --w-button-font-size: 0.8125rem;
-  --w-button-padding-v: 0.36em;
-  --w-button-padding-h: 0.75em;
-  --w-button-gap: 4px;
+  --w-button-size: 14px;
+  --w-button-border-radius: var(--w-radius-small, 8px);
+  --w-button-icon-size: 36px;
+  --w-button-height: 36px;
+  --w-button-font-size: var(--w-font-size-base, 0.875rem);
+  --w-button-padding-v: 0.5em;
+  --w-button-padding-h: 1.05em;
+  --w-button-gap: 6px;
 }
 
 $btn-sizes: (
-  tiny: 11px,
-  small: 12px,
-  default: 13px,
-  medium: 14px,
-  large: 15px
+  tiny: 12px,
+  small: 13px,
+  medium: 15px,
+  large: 16px
+);
+
+$btn-heights: (
+  tiny: 24px,
+  small: 28px,
+  medium: 38px,
+  large: 42px
 );
 
 %button-base {
@@ -38,8 +44,10 @@ $btn-sizes: (
   &.is-glass.w-button__default:not(.is-light):not(.is-plain) {
     @include liquid-glass();
     color: var(--w-text-color, #0f172a);
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   }
   position: relative;
+  min-height: var(--w-button-height, 36px);
   gap: var(--w-button-gap);
   white-space: nowrap;
   font-size: var(--w-button-font-size, 1em);
@@ -54,18 +62,17 @@ $btn-sizes: (
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   border: 1px solid transparent;
-  border-radius: var(--w-button-border-radius, 6px);
+  border-radius: var(--w-button-border-radius, var(--w-radius-small, 8px));
   transition:
     outline-width 0.2s,
     transform 0.2s;
 
   & {
-    background-color: var(--w-glass-bg, var(--w-bg-color, #ffffff));
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-color: var(--w-glass-border, var(--w-border-color, #e2e8f0));
+    background-color: var(--w-bg-elevated, #ffffff);
+    border-color: var(--w-border-color, #e2e8f0);
     border-style: solid;
     color: var(--w-text-color, #0f172a);
+    box-shadow: var(--w-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
 
     &:not(:disabled):hover {
       color: var(--color-primary, map.get($themes, 'primary'));
@@ -82,13 +89,14 @@ $btn-sizes: (
   }
 
   &.is-round {
-    --w-button-border-radius: 999px;
+    --w-button-border-radius: var(--w-radius-full, 9999px);
   }
 
   &.is-plain,
   &.is-light {
     background-color: transparent;
     border-color: transparent;
+    box-shadow: none;
 
     &:not(:disabled):hover {
       background-color: var(--w-hover-bg, rgba(0, 0, 0, 0.05));
@@ -136,14 +144,50 @@ $btn-sizes: (
 
   &.w-button__icon {
     padding: 0;
-    width: var(--w-button-icon-size);
-    height: var(--w-button-icon-size);
-    font-size: 0.875rem;
+    width: var(--w-button-icon-size, 34px);
+    height: var(--w-button-icon-size, 34px);
+    min-width: 0;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    font-size: 1em;
 
-    &.w-button__small {
-      width: 22px;
-      height: 22px;
-      font-size: 0.78rem;
+    .w-icon {
+      font-size: 1.32em;
+    }
+
+    @each $key, $h in $btn-heights {
+      &.w-button__#{$key} {
+        --w-button-icon-size: #{$h};
+      }
+    }
+
+    &.is-circle {
+      border-radius: 50%;
+    }
+
+    // Default icon-only buttons render pure icon at rest; reveal button chrome on hover/focus-visible
+    &.w-button__default:not(.is-icon-enhance):not(.is-outlined):not(.is-dashed):not(.is-light) {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      color: var(--w-text-secondary, #64748b);
+
+      &:not(:disabled):hover,
+      &:not(:disabled):focus-visible {
+        background: var(--w-hover-bg, #f1f5f9);
+        border-color: var(--w-border-color, #e2e8f0);
+        box-shadow: var(--w-shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.05));
+        color: var(--color-primary, #4827ec);
+      }
+
+      &.is-glass:not(:disabled):hover,
+      &.is-glass:not(:disabled):focus-visible {
+        @include liquid-glass();
+        box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
     }
   }
 
@@ -157,6 +201,7 @@ $btn-sizes: (
   @each $key, $value in $btn-sizes {
     &.w-button__#{$key} {
       --w-button-font-size: #{$value};
+      min-height: map.get($btn-heights, $key);
     }
   }
 

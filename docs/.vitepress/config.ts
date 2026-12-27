@@ -41,6 +41,8 @@ export default {
             { text: 'Space 间距', link: '/components/space' },
             { text: 'Link 链接', link: '/components/link' },
             { text: 'Snippet 代码片段', link: '/components/snippet' },
+            { text: 'Code 行内代码', link: '/components/code' },
+            { text: 'CircularProgress 环形进度', link: '/components/circular-progress' },
             { text: 'Toggle 切换按钮', link: '/components/toggle' }
           ]
         },
@@ -75,9 +77,10 @@ export default {
           items: [
             { text: 'Alert 警告', link: '/components/alert' },
             { text: 'Message 全局提示', link: '/components/message' },
-            { text: 'Notification 通知', link: '/components/notification' },
+            { text: 'Toast 轻提示卡片', link: '/components/toast' },
             { text: 'Modal 弹窗', link: '/components/modal' },
             { text: 'Drawer 抽屉', link: '/components/drawer' },
+            { text: 'Sheet 弹出面板', link: '/components/sheet' },
             { text: 'Popover 气泡卡片', link: '/components/popover' },
             { text: 'HoverCard 悬停卡片', link: '/components/hover-card' },
             { text: 'Popconfirm 气泡确认', link: '/components/popconfirm' },
@@ -118,10 +121,39 @@ export default {
           ]
         },
         {
+          title: 'Pro 级业务组件',
+          items: [
+            { text: 'KpiCard 指标卡片', link: '/components/kpi-card' },
+            { text: 'DataToolbar 数据工具栏', link: '/components/data-toolbar' },
+            { text: 'SettingCard 设置项卡片', link: '/components/setting-card' },
+            { text: 'ChecklistCard 任务清单卡', link: '/components/checklist-card' },
+            { text: 'PromptInput AI 提示词框', link: '/components/prompt-input' },
+            { text: 'PromptSuggestions 提示词引导', link: '/components/prompt-suggestions' },
+            { text: 'ChatBubble AI 对话气泡', link: '/components/chat-bubble' },
+            { text: 'ChatMessage AI 对话消息', link: '/components/chat-message' },
+            { text: 'PricingCard 定价卡片', link: '/components/pricing-card' },
+            { text: 'FilterBar 多维筛选栏', link: '/components/filter-bar' },
+            { text: 'ActivityFeed 动态时间流', link: '/components/activity-feed' },
+            { text: 'PlanUsage 套餐配额卡', link: '/components/plan-usage' }
+          ]
+        },
+        {
+          title: 'Charts 数据可视化',
+          items: [
+            { text: 'BarChart 柱状图', link: '/components/bar-chart' },
+            { text: 'LineChart 折线面积图', link: '/components/line-chart' },
+            { text: 'DonutChart 环形分布图', link: '/components/donut-chart' },
+            { text: 'Sparkline 迷你趋势图', link: '/components/sparkline' }
+          ]
+        },
+        {
           title: '数据展示与引导',
           items: [
             { text: 'Table 表格', link: '/components/table' },
             { text: 'Tree 树形控件', link: '/components/tree' },
+            { text: 'VirtualList 虚拟列表', link: '/components/virtual-list' },
+            { text: 'Splitter 分割面板', link: '/components/splitter' },
+            { text: 'FloatButton 悬浮按钮', link: '/components/float-button' },
             { text: 'Descriptions 描述列表', link: '/components/descriptions' },
             { text: 'Statistic 统计数值', link: '/components/statistic' },
             { text: 'Sparkline 迷你趋势图', link: '/components/sparkline' },

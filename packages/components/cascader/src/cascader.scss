@@ -113,7 +113,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 7px 10px;
-  border-radius: 6px;
+  border-radius: var(--w-radius-small, 8px);
   font-size: var(--w-font-size-sm, 0.8125rem);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;

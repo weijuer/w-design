@@ -18,66 +18,68 @@
       </template>
     </w-button>
     <Teleport :to="teleportTarget">
-      <div
-        v-if="isExpanded"
-        ref="dropdownRef"
-        class="w-select__dropdown"
-        :class="{ 'is-glass': glass }"
-        :style="dropdownStyle"
-        role="listbox"
-        :aria-expanded="isExpanded"
-        :aria-multiselectable="isMultiple"
-      >
-        <div v-if="filterable" class="w-select__search-wrap" @click.stop>
-          <input
-            v-model="searchQuery"
-            type="text"
-            class="w-select__search"
-            :placeholder="searchPlaceholder"
-          />
+      <Transition name="w-select-pop">
+        <div
+          v-if="isExpanded"
+          ref="dropdownRef"
+          class="w-select__dropdown"
+          :class="{ 'is-glass': glass }"
+          :style="dropdownStyle"
+          role="listbox"
+          :aria-expanded="isExpanded"
+          :aria-multiselectable="isMultiple"
+        >
+          <div v-if="filterable" class="w-select__search-wrap" @click.stop>
+            <input
+              v-model="searchQuery"
+              type="text"
+              class="w-select__search"
+              :placeholder="searchPlaceholder"
+            />
+          </div>
+          <slot>
+            <template v-if="isOptGroup">
+              <w-select-option-group
+                v-for="group of filteredOptionGroupList"
+                :key="group.label"
+                :label="group.label"
+              >
+                <w-select-option
+                  v-for="option in group.options"
+                  :name="name"
+                  :key="option.value"
+                  :value="option.value"
+                  :label="String(option.label)"
+                  :selected="isSelected(option.value)"
+                  :disabled="option.disabled"
+                  @select="updateValue(option.value)"
+                >
+                  {{ option.label }}
+                </w-select-option>
+              </w-select-option-group>
+            </template>
+            <template v-else>
+              <transition-group name="dropdown" tag="ul" class="w-select__list">
+                <w-select-option
+                  v-for="option in filteredOptionList"
+                  :name="name"
+                  :key="option.value"
+                  :value="option.value"
+                  :label="String(option.label)"
+                  :selected="isSelected(option.value)"
+                  :disabled="option.disabled"
+                  @select="updateValue(option.value)"
+                >
+                  {{ option.label }}
+                </w-select-option>
+              </transition-group>
+              <div v-if="filterable && !filteredOptionList.length" class="w-select__empty">
+                无匹配项
+              </div>
+            </template>
+          </slot>
         </div>
-        <slot>
-          <template v-if="isOptGroup">
-            <w-select-option-group
-              v-for="group of filteredOptionGroupList"
-              :key="group.label"
-              :label="group.label"
-            >
-              <w-select-option
-                v-for="option in group.options"
-                :name="name"
-                :key="option.value"
-                :value="option.value"
-                :label="String(option.label)"
-                :selected="isSelected(option.value)"
-                :disabled="option.disabled"
-                @select="updateValue(option.value)"
-              >
-                {{ option.label }}
-              </w-select-option>
-            </w-select-option-group>
-          </template>
-          <template v-else>
-            <transition-group name="dropdown" tag="ul" class="w-select__list">
-              <w-select-option
-                v-for="option in filteredOptionList"
-                :name="name"
-                :key="option.value"
-                :value="option.value"
-                :label="String(option.label)"
-                :selected="isSelected(option.value)"
-                :disabled="option.disabled"
-                @select="updateValue(option.value)"
-              >
-                {{ option.label }}
-              </w-select-option>
-            </transition-group>
-            <div v-if="filterable && !filteredOptionList.length" class="w-select__empty">
-              无匹配项
-            </div>
-          </template>
-        </slot>
-      </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

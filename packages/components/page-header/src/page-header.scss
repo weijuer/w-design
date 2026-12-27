@@ -20,7 +20,7 @@
   &__back {
     width: 34px;
     height: 34px;
-    border-radius: 9px;
+    border-radius: var(--w-radius-small, 8px);
     border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.1));
     background: var(--w-bg-color, #ffffff);
     color: var(--w-text-color, #0f172a);

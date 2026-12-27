@@ -14,7 +14,7 @@
   line-height: 16px;
   color: var(--w-text-inverse, #ffffff);
   background: var(--color-danger, #ee0a24);
-  border-radius: 999px;
+  border-radius: var(--w-radius-full, 9999px);
   border: 1px solid var(--w-bg-color, #ffffff);
 
   &.is-dot {

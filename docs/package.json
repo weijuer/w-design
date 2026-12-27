@@ -10,7 +10,12 @@
     "preview": "vitepress preview"
   },
   "dependencies": {
+    "@codemirror/lang-vue": "^0.1.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/theme-one-dark": "^6.1.3",
+    "@codemirror/view": "^6.44.5",
     "ant-design-vue": "^4.2.6",
+    "codemirror": "^6.0.2",
     "shiki": "^4.0.2",
     "w-design-mobile": "workspace:^",
     "w-design-vue": "workspace:^"

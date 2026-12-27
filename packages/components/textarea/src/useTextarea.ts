@@ -33,19 +33,21 @@ export const useTextarea = (props: TextareaProps, emit: SetupContext<TextareaEmi
       autocapitalize,
       autocorrect,
       onInput,
+      onCompositionend,
       onKeydown: onPressEnter
     }
   })
 
   const isClearBtn = computed(() => {
     const { clearable } = props
-    return clearable && !!inputValue.value
+    return clearable && String(inputValue.value ?? '').length > 0
   })
 
   const characterCount = computed(() => {
     const { showCount, maxlength } = props
-
-    return showCount ? `${(inputValue.value as string)?.length} / ${maxlength}` : ''
+    if (!showCount) return ''
+    const len = String(inputValue.value ?? '').length
+    return maxlength !== undefined && maxlength !== '' ? `${len} / ${maxlength}` : `${len}`
   })
 
   const onPressEnter = (event: KeyboardEvent) => {
@@ -62,9 +64,16 @@ export const useTextarea = (props: TextareaProps, emit: SetupContext<TextareaEmi
   }
 
   const onInput = (event: Event) => {
-    if (!(event as KeyboardEvent).isComposing) {
-      updateValue((event.target as HTMLTextAreaElement).value)
+    const val = (event.target as HTMLTextAreaElement).value
+    inputValue.value = val
+    if (!(event as InputEvent).isComposing) {
+      updateValue(val)
     }
+  }
+
+  const onCompositionend = (event: CompositionEvent) => {
+    const val = (event.target as HTMLTextAreaElement).value
+    updateValue(val)
   }
 
   const blur = () => _ref.value?.blur()

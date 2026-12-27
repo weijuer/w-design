@@ -1,5 +1,5 @@
 <template>
-  <label class="w-checkbox" :class="checkboxClass" @click="onClick">
+  <label class="w-checkbox" :class="[checkboxClass, { 'is-glass': glass }]" @click="onClick">
     <input
       ref="input"
       class="w-checkbox__input"
@@ -18,7 +18,7 @@
       <slot name="icon" v-bind="{ isChecked }">
         <svg class="w-checkbox__marker-icon" viewBox="0 0 16 16">
           <path
-            v-if="indeterminate && !isChecked"
+            class="w-checkbox__marker-dash"
             fill="none"
             stroke="currentColor"
             stroke-linecap="round"
@@ -26,13 +26,13 @@
             d="M3.5 8h9"
           />
           <path
-            v-else
+            class="w-checkbox__marker-check"
             fill="none"
             stroke="currentColor"
             stroke-linecap="round"
             stroke-linejoin="round"
-            stroke-width="1.5"
-            d="M2 8l4 4 8-8"
+            stroke-width="1.6"
+            d="M2.5 8.2l3.5 3.6 7.5-7.6"
           />
         </svg>
       </slot>

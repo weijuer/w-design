@@ -36,7 +36,7 @@
 
   &__esc {
     padding: 2px 7px;
-    border-radius: 5px;
+    border-radius: var(--w-radius-tiny, 4px);
     border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.12));
     font-size: 11px;
     font-family: inherit;
@@ -64,7 +64,7 @@
     min-height: 52px;
     padding: 8px 10px;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--w-radius-small, 8px);
     background: transparent;
     color: inherit;
     display: flex;
@@ -124,7 +124,7 @@
 
   &__tag {
     padding: 2px 8px;
-    border-radius: 999px;
+    border-radius: var(--w-radius-full, 9999px);
     font-size: 11px;
     font-weight: 600;
     background: rgba(72, 39, 236, 0.1);
@@ -133,7 +133,7 @@
 
   &__shortcut {
     padding: 2px 6px;
-    border-radius: 5px;
+    border-radius: var(--w-radius-tiny, 4px);
     border: 1px solid var(--w-border-color, rgba(15, 23, 42, 0.12));
     font-size: 11px;
     font-family: inherit;
@@ -166,7 +166,7 @@
 @media (max-width: 600px) {
   .w-modal__content:has(.w-command__list) {
     max-height: calc(100dvh - 16px);
-    border-radius: 12px;
+    border-radius: var(--w-radius-medium, 12px);
   }
 
   .w-command__footer { justify-content: center; flex-wrap: wrap; }

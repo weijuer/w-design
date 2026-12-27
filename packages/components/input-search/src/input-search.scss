@@ -4,7 +4,7 @@
 :host {
   --w-input-search-padding: 1.85em;
   --w-input-search-color: white;
-  --w-input-search-radius: 14px;
+  --w-input-search-radius: var(--w-radius-large, 14px);
 }
 
 .w-input-search {
@@ -13,17 +13,30 @@
   &__btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
     padding: 0;
     appearance: none;
     user-select: none;
     border: 0;
+    border-radius: var(--w-radius-small, 8px);
     outline: 0;
+    box-shadow: none;
+    color: var(--w-text-secondary, #64748b);
     background-color: transparent;
+    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
 
-    &:not(:disabled):focus,
-    &:not(:disabled):focus-visible {
-      outline: none;
+    &:hover:not(:disabled) {
+      color: var(--w-text-color, #0f172a);
+      background-color: var(--w-hover-bg, #f1f5f9);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus, #4827ec);
+      outline-offset: 1px;
     }
   }
 }

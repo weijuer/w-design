@@ -1,13 +1,15 @@
 @use '../../_common/var' as *;
+@use '../../_common/glass' as *;
 
 :root,
 :host {
-  --w-checkbox-radius: 4px;
+  --w-checkbox-radius: var(--w-radius-tiny, 4px);
   --w-checkbox-size: 20px;
   --w-checkbox-checked-color: var(--color-primary);
 }
 
 $checkbox-sizes: (
+  small: 0.85,
   default: 1,
   medium: 1.15,
   large: 1.3
@@ -98,10 +100,25 @@ $checkbox-sizes: (
       flex-shrink: 0;
       max-width: initial;
 
-      path {
-        transition: stroke-dashoffset 0.3s;
+      &-dash {
+        stroke-dasharray: 10;
+        stroke-dashoffset: 10;
+        opacity: 0;
+        transform: scaleX(0.4);
+        transform-origin: center;
+        transition:
+          stroke-dashoffset 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.16s ease,
+          transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      &-check {
         stroke-dasharray: 18;
         stroke-dashoffset: 18;
+        opacity: 0;
+        transition:
+          stroke-dashoffset 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.16s ease;
       }
     }
 
@@ -137,7 +154,7 @@ $checkbox-sizes: (
     }
   }
 
-  &.is-indeterminate {
+  &.is-indeterminate:not(.is-checked) {
     .w-checkbox__marker {
       color: var(--w-checkbox-checked-color);
       border-color: var(--w-checkbox-checked-color);
@@ -147,8 +164,15 @@ $checkbox-sizes: (
         transform: translate(-50%, -50%) scale(1);
       }
 
-      &-icon path {
+      .w-checkbox__marker-dash {
         stroke-dashoffset: 0;
+        opacity: 1;
+        transform: scaleX(1);
+      }
+
+      .w-checkbox__marker-check {
+        stroke-dashoffset: 18;
+        opacity: 0;
       }
     }
   }
@@ -196,12 +220,22 @@ $checkbox-sizes: (
         }
 
         .w-checkbox__marker-icon {
-          path {
-            stroke-dasharray: 18;
+          .w-checkbox__marker-check {
             stroke-dashoffset: 0;
+            opacity: 1;
+          }
+
+          .w-checkbox__marker-dash {
+            stroke-dashoffset: 10;
+            opacity: 0;
+            transform: scaleX(0.4);
           }
         }
       }
     }
   }
+}
+
+.w-checkbox.is-glass:not(.is-checked) .w-checkbox__marker {
+  @include liquid-glass();
 }

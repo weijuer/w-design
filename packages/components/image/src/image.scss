@@ -4,7 +4,7 @@
 :host {
   --w-image-padding: 0.25rem;
   --w-image-color: white;
-  --w-image-radius: 14px;
+  --w-image-radius: var(--w-radius-large, 14px);
 }
 
 $image-sizes: (

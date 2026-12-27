@@ -1,7 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
+import { createSSRApp, h } from 'vue'
+import { renderToString } from 'vue/server-renderer'
 import { useCollapse } from '@w-design/components/collapse/src/useCollapse'
+import Step from '@w-design/components/guide/src/Step.vue'
 import { useTable } from '@w-design/components/table/src/useTable'
-import { alert, message, modal, notification } from 'w-design-vue'
+import { alert, message, modal, toast } from 'w-design-vue'
 
 describe('w-design-vue component behaviors & imperative APIs', () => {
   it('supports accordion and multi-expand modes in useCollapse', () => {
@@ -62,8 +65,56 @@ describe('w-design-vue component behaviors & imperative APIs', () => {
 
   it('keeps imperative APIs SSR-safe in Node environment', async () => {
     expect(() => message.primary('hello').close()).not.toThrow()
-    expect(() => notification.primary({ title: 'hi', message: 'msg' }).close()).not.toThrow()
     expect(() => alert.primary('banner').close()).not.toThrow()
+    const t1 = toast.success({ title: 'Saved 1' })
+    const t2 = toast.error({ title: 'Err 2', message: 'Merged notification API' })
+    expect(t1.id).not.toBe(t2.id)
+    expect(() => toast.closeAll()).not.toThrow()
     await expect(modal.confirm({ title: 'Confirm', content: 'Are you sure?' })).resolves.toBe(false)
+  })
+
+  it('flips WGuide Step placement to avoid overlapping target near bottom-right edge', async () => {
+    vi.stubGlobal('window', { innerWidth: 420, innerHeight: 600 })
+    try {
+      const app = createSSRApp({
+        render: () =>
+          h(Step, {
+            header: '代理 / VPN',
+            content: '支持 Clash 订阅解析',
+            direction: 'bottom'
+          })
+      })
+      app.provide('guide', {
+        active: 7,
+        total: 9,
+        isFirst: false,
+        isLast: false,
+        targetRect: { top: 500, left: 365, width: 36, height: 36 }
+      })
+      const html = await renderToString(app)
+      expect(html).toContain('w-step left')
+      expect(html).toContain('left:71px')
+
+      const bottomCenterApp = createSSRApp({
+        render: () =>
+          h(Step, {
+            header: '底部按钮',
+            content: '自动向上翻转避免遮挡',
+            direction: 'bottom'
+          })
+      })
+      bottomCenterApp.provide('guide', {
+        active: 0,
+        total: 2,
+        isFirst: true,
+        isLast: false,
+        targetRect: { top: 500, left: 180, width: 60, height: 36 }
+      })
+      const bottomCenterHtml = await renderToString(bottomCenterApp)
+      expect(bottomCenterHtml).toContain('w-step top')
+      expect(bottomCenterHtml).toContain('top:346px')
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 })

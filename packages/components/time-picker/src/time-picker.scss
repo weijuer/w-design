@@ -68,7 +68,7 @@
     border: none;
     background: transparent;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: var(--w-radius-tiny, 4px);
 
     &:hover {
       color: var(--w-text-color, #0f172a);
@@ -126,7 +126,7 @@
   height: 28px;
   flex-shrink: 0;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--w-radius-small, 8px);
   background: transparent;
   color: var(--w-text-color, #0f172a);
   font-size: var(--w-font-size-sm, 0.8125rem);
@@ -173,7 +173,7 @@
 .w-time-picker__ok-btn {
   padding: 4px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--w-radius-small, 8px);
   background: var(--color-primary, #4827ec);
   color: var(--w-text-inverse, #ffffff);
   font-size: var(--w-font-size-xs, 0.75rem);

@@ -1,6 +1,7 @@
 @use "sass:color";
 @use '../../_common/var' as *;
 @use '../../_common/mixin' as *;
+@use '../../_common/glass' as *;
 
 :root,
 :host {
@@ -185,4 +186,8 @@ $sizes: (
       }
     }
   }
+}
+
+.w-pagination.is-glass .w-pagination__item {
+  @include liquid-glass();
 }

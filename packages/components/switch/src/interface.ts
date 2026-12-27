@@ -21,7 +21,8 @@ export const switchProps = {
   name: String,
   autoFocus: Boolean,
   loading: Boolean,
-  disabled: Boolean
+  disabled: Boolean,
+  glass: Boolean
 }
 
 export const switchEmits = ['update:modelValue', 'change']

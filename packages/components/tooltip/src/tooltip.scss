@@ -100,7 +100,7 @@ $placements:
     padding: 0.22rem 0.55rem;
     font-size: 11.5px;
     line-height: 1.35;
-    border-radius: 6px;
+    border-radius: var(--w-radius-small, 8px);
     background-color: var(--w-bg-elevated, #ffffff);
     color: var(--w-text-color, #0f172a);
     border: 1px solid var(--w-border-color, #e2e8f0);
@@ -108,8 +108,8 @@ $placements:
   }
 
   &.is-glass {
-    --w-arrow-bg: var(--w-glass-bg-elevated, rgba(255, 255, 255, 0.84));
-    --w-arrow-border: var(--w-glass-border, rgba(255, 255, 255, 0.56));
+    --w-arrow-bg: var(--w-bg-elevated, #ffffff);
+    --w-arrow-border: var(--w-border-color, #e2e8f0);
 
     .w-tooltip__content {
       @include liquid-glass(true);

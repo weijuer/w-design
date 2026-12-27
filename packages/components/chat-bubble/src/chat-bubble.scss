@@ -1,0 +1,126 @@
+@use '../../_common/glass' as *;
+
+.w-chat-bubble {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+
+  &--user {
+    flex-direction: row-reverse;
+
+    .w-chat-bubble__body {
+      align-items: flex-end;
+    }
+
+    .w-chat-bubble__content {
+      background: var(--color-primary, #4827ec);
+      color: var(--w-text-inverse, #ffffff);
+      border-color: transparent;
+      border-bottom-right-radius: var(--w-radius-tiny, 4px);
+    }
+  }
+
+  &--assistant {
+    .w-chat-bubble__content {
+      border-bottom-left-radius: var(--w-radius-tiny, 4px);
+    }
+  }
+
+  &--system {
+    justify-content: center;
+
+    .w-chat-bubble__body {
+      align-items: center;
+    }
+
+    .w-chat-bubble__content {
+      font-size: var(--w-font-size-xs, 0.75rem);
+      padding: 6px 14px;
+      color: var(--w-text-secondary, #64748b);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: min(78%, 680px);
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--w-font-size-xs, 0.75rem);
+    color: var(--w-text-secondary, #64748b);
+  }
+
+  &__name {
+    font-weight: 600;
+  }
+
+  &__content {
+    padding: 10px 14px;
+    border-radius: var(--w-radius-medium, 12px);
+    border: var(--w-border-width, 1px) solid var(--w-border-color, #e2e8f0);
+    background: var(--w-bg-elevated, #ffffff);
+    color: var(--w-text-color, #0f172a);
+    font-size: var(--w-font-size-base, 0.875rem);
+    line-height: 1.6;
+
+    &.is-glass {
+      @include liquid-glass(true);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 20px;
+
+    span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: 0.4;
+      animation: w-chat-dot 1.2s infinite ease-in-out;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+@keyframes w-chat-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-chat-bubble__typing span {
+    animation: none !important;
+  }
+}
