@@ -14,6 +14,7 @@
     </label>
     <w-button
       class="w-select__trigger"
+      :glass="glass"
       :disabled="isDisabled"
       role="combobox"
       :aria-label="label || placeholder || 'Select option'"

@@ -1,0 +1,16 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &.is-inset {
+    border-radius: var(--w-radius-large, 14px);
+    overflow: hidden;
+  }
+
+  &.is-glass.is-inset {
+    @include liquid-glass();
+  }
+}

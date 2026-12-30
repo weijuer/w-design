@@ -1,4 +1,4 @@
-@use '../../_common/static';
+@use '../../_common/mixin' as *;
 @use '../../_common/glass' as *;
 
 :root,
@@ -12,7 +12,7 @@
   position: relative;
 
   &__textarea {
-    @extend .form-control;
+    @include form-control;
     width: 100%;
     box-sizing: border-box;
 

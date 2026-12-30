@@ -89,6 +89,10 @@
       cursor: not-allowed;
     }
   }
+
+  &.is-glass &__control {
+    @include liquid-glass();
+  }
 }
 
 .w-time-picker__panel {

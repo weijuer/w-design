@@ -66,6 +66,10 @@ import { WmTimePicker } from './components/time-picker'
 import { WmCard } from './components/card'
 import { WmTreeSelect } from './components/tree-select'
 import { WmFloatingPanel } from './components/floating-panel'
+import { WmForm } from './components/form'
+import { WmSegmented } from './components/segmented'
+import { WmSignature } from './components/signature'
+import { WmRollingText } from './components/rolling-text'
 
 export default [
   WmConfigProvider,
@@ -149,5 +153,9 @@ export default [
   WmTimePicker,
   WmCard,
   WmTreeSelect,
-  WmFloatingPanel
+  WmFloatingPanel,
+  WmForm,
+  WmSegmented,
+  WmSignature,
+  WmRollingText
 ]

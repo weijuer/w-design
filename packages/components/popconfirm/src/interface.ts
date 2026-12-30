@@ -44,7 +44,7 @@ export const popconfirmProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

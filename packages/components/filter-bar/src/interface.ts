@@ -27,7 +27,7 @@ export const filterBarProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

@@ -1,6 +1,6 @@
 @use "sass:color";
 @use '../../_common/var' as *;
-@use '../../_common/static' as *;
+@use '../../_common/mixin' as *;
 @use '../../_common/glass' as *;
 
 :root,
@@ -32,7 +32,7 @@ $input-sizes: (
   align-items: center;
   gap: 0.375rem;
   height: 2.5rem;
-  @extend .form-control;
+  @include form-control;
 
   svg {
     font-size: 1.65rem;

@@ -126,7 +126,10 @@ export const tableProps = {
   striped: Boolean,
   bordered: Boolean,
   virtual: Boolean,
-  glass: Boolean,
+  glass: {
+    type: Boolean,
+    default: true
+  },
   stickyHeader: Boolean,
   height: {
     type: [Number, String] as PropType<number | string>,

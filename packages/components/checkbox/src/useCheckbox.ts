@@ -39,6 +39,7 @@ export const useCheckbox = (props: CheckboxProps, emit: SetupContext<CheckboxEmi
       resolvedSize ? 'w-checkbox__' + resolvedSize : '',
       slots.icon ? 'w-checkbox__icon' : '',
       {
+        'is-checked': Boolean(isChecked.value),
         'is-disabled': isDisabled.value,
         'is-animate': animate,
         'is-indeterminate': props.indeterminate && !isChecked.value

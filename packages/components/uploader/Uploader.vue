@@ -8,7 +8,12 @@
       :multiple="multiple"
       @change="onChange"
     />
-    <uploader-dragger v-if="drag" @on-click="onTrigger" @handle-files="uploadFiles" />
+    <uploader-dragger
+      v-if="drag"
+      :glass="glass"
+      @on-click="onTrigger"
+      @handle-files="uploadFiles"
+    />
     <div
       v-else
       class="w-uploader-trigger"
@@ -61,7 +66,8 @@ const props = defineProps({
   fileClick: { type: Function, default: () => {} }, // 文件点击时的钩子，参数为文件对象
   chuncked: { type: Boolean, default: false }, // 是否分片上传
   chunckSize: { type: Number, default: 1024 * 1024 }, // 分片大小，默认 1M
-  threads: { type: Number, default: 1 } // 分片上传并发数，默认 3 个
+  threads: { type: Number, default: 1 }, // 分片上传并发数，默认 3 个
+  glass: { type: Boolean, default: true }
 })
 
 const fileInput = ref(null)

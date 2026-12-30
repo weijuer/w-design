@@ -19,7 +19,7 @@ export const colorPickerProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

@@ -23,7 +23,7 @@ export const promptSuggestionsProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

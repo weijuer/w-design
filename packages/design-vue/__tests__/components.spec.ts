@@ -27,6 +27,7 @@ import WDesignVue, {
   WCollapseItem,
   WColorPicker,
   WCommand,
+  WConfigProvider,
   WCountdown,
   WDataToolbar,
   WDatePicker,
@@ -50,6 +51,7 @@ import WDesignVue, {
   WKpiCard,
   WLineChart,
   WLink,
+  WLiquidGlassSurface,
   WMarquee,
   WMenu,
   WMenuItem,
@@ -1275,5 +1277,31 @@ describe('w-design-vue SSR rendering', () => {
     )
     expect(textareaInvalidHtml).toContain('is-invalid')
     expect(textareaInvalidHtml).toContain('备注内容不能为空')
+
+    const configProviderHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            WConfigProvider,
+            {
+              theme: 'dark',
+              refraction: true,
+              themeOverrides: { primaryColor: '#10b981', '--w-custom-token': '12px' }
+            },
+            {
+              default: () =>
+                h(
+                  WLiquidGlassSurface,
+                  { mode: 'refraction', elevated: true },
+                  () => 'Glass Surface'
+                )
+            }
+          )
+      })
+    )
+    expect(configProviderHtml).toContain('data-theme="dark"')
+    expect(configProviderHtml).toContain('--w-custom-token:12px')
+    expect(configProviderHtml).toContain('w-liquid-glass--refraction')
+    expect(configProviderHtml).toContain('Glass Surface')
   })
 })

@@ -19,7 +19,7 @@ export const backTopProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

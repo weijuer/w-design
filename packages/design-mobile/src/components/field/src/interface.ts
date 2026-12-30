@@ -1,9 +1,18 @@
 import type { ExtractPropTypes, PropType } from 'vue'
+import type { WmFormRule } from '../../form/src/interface'
 
 export const wmFieldProps = {
   modelValue: {
     type: [String, Number] as PropType<string | number>,
     default: ''
+  },
+  name: {
+    type: String,
+    default: ''
+  },
+  rules: {
+    type: Array as PropType<WmFormRule[]>,
+    default: () => []
   },
   label: {
     type: String,

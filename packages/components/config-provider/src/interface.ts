@@ -30,6 +30,8 @@ export interface ConfigProviderContext {
   size: Size
   locale: ConfigLocale
   glass: boolean
+  liquidLight: boolean
+  refraction: boolean
   zIndex: number
   themeOverrides?: ThemeOverrides
 }
@@ -55,6 +57,14 @@ export const configProviderProps = {
     default: 'zh-CN'
   },
   glass: {
+    type: Boolean,
+    default: true
+  },
+  liquidLight: {
+    type: Boolean,
+    default: true
+  },
+  refraction: {
     type: Boolean,
     default: false
   },

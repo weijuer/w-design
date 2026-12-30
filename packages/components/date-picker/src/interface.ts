@@ -69,7 +69,7 @@ export const datePickerProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

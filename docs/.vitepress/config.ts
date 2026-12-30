@@ -117,6 +117,7 @@ export default {
             { text: 'Card 卡片', link: '/components/card' },
             { text: 'Collapse 折叠', link: '/components/collapse' },
             { text: 'ScrollShadow 滚动阴影', link: '/components/scroll-shadow' },
+            { text: 'LiquidGlass 液态玻璃', link: '/components/liquid-glass' },
             { text: 'Preview 代码预览框', link: '/components/preview' }
           ]
         },
@@ -213,7 +214,8 @@ export default {
             { text: 'Tabs & Collapse 标签折叠', link: '/mobile/tabs' },
             { text: 'Progress & CountDown 进度倒计时', link: '/mobile/progress' },
             { text: '电商与高级组件', link: '/mobile/commerce' },
-            { text: 'Vant 对标扩展组件', link: '/mobile/vant-plus' }
+            { text: 'Vant 对标扩展组件', link: '/mobile/vant-plus' },
+            { text: '商业级扩展组件', link: '/mobile/commercial-plus' }
           ]
         }
       ]

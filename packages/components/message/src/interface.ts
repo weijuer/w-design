@@ -47,7 +47,7 @@ export const messageProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   },
   onClose: {
     type: Function as PropType<() => void>,

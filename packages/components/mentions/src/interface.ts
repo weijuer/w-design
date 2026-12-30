@@ -28,7 +28,10 @@ export const mentionsProps = {
     default: 3
   },
   disabled: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 } as const
 
 export const mentionsEmits = {

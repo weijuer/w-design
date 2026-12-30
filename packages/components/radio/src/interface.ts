@@ -44,7 +44,10 @@ export const radioProps = {
   autoFocus: Boolean,
   defaultChecked: Boolean,
   disabled: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const radioGroupProps = {

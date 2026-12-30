@@ -27,7 +27,7 @@ export const activityFeedProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

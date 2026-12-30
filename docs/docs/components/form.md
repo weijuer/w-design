@@ -4,7 +4,7 @@
 
 ## 基础校验与完整输入组件
 
-集成 `WInput`、`WSelect`、`WInputNumber`、`WCheckboxGroup`、`WSwitch` 与 `WTextarea` 等完整表单控件，支持统一校验与重置。
+集成 `WInput`、`WSelect`、`WInputNumber`、`WRadioGroup`、`WCheckboxGroup`、`WSwitch` 与 `WTextarea` 等完整表单控件，支持统一校验与重置。
 
 ```vue preview
 <script setup lang="ts">
@@ -15,6 +15,8 @@ import {
   WInput,
   WSelect,
   WInputNumber,
+  WRadioGroup,
+  WRadio,
   WCheckboxGroup,
   WCheckbox,
   WSwitch,
@@ -29,6 +31,7 @@ const form = reactive({
   email: '',
   state: '',
   age: 18,
+  role: 'dev',
   skills: [] as string[],
   subscribe: true,
   bio: ''
@@ -52,6 +55,9 @@ const rules = {
   ],
   state: [
     { required: true, message: '请在列表中选择一项。', trigger: 'change' as const }
+  ],
+  role: [
+    { required: true, message: '请选择角色定位', trigger: 'change' as const }
   ],
   skills: [
     { required: true, message: '请至少选择一项技术栈', trigger: 'change' as const }
@@ -89,6 +95,13 @@ const onReset = () => {
     </WFormItem>
     <WFormItem label="年龄" prop="age">
       <WInputNumber v-model="form.age" :min="1" :max="120" />
+    </WFormItem>
+    <WFormItem label="角色定位" prop="role">
+      <WRadioGroup v-model="form.role" orientation="horizontal" type="primary">
+        <WRadio value="dev">研发工程师</WRadio>
+        <WRadio value="pm">产品经理</WRadio>
+        <WRadio value="design">UI 设计师</WRadio>
+      </WRadioGroup>
     </WFormItem>
     <WFormItem label="技术栈" prop="skills">
       <WCheckboxGroup v-model="form.skills" orientation="horizontal" type="primary">

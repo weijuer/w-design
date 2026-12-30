@@ -242,6 +242,8 @@ $checkbox-sizes: (
   }
 }
 
-.w-checkbox.is-glass:not(.is-checked) .w-checkbox__marker {
+.w-checkbox.is-glass:not(.is-checked):not(.is-indeterminate)
+  .w-checkbox__input:not(:checked):not(:indeterminate)
+  ~ .w-checkbox__marker {
   @include liquid-glass();
 }

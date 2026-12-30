@@ -275,6 +275,20 @@
     .w-slider__track {
       @include liquid-glass;
     }
+
+    .w-slider__thumb {
+      background: radial-gradient(
+          120% 120% at 30% 25%,
+          rgba(255, 255, 255, 0.96) 0%,
+          rgba(255, 255, 255, 0.72) 55%,
+          rgba(226, 232, 240, 0.85) 100%
+        );
+      backdrop-filter: blur(12px) saturate(180%);
+      border: 2px solid var(--w-slider-color);
+      box-shadow:
+        0 4px 12px -2px color-mix(in oklab, var(--w-slider-color) 32%, rgba(15, 23, 42, 0.25)),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
   }
 
   &.is-disabled {

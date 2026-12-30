@@ -1,5 +1,8 @@
 <template>
-  <div class="w-date-picker" :class="{ 'is-disabled': disabled, 'is-invalid': invalid }">
+  <div
+    class="w-date-picker"
+    :class="{ 'is-disabled': disabled, 'is-invalid': invalid, 'is-glass': glass }"
+  >
     <label v-if="label" class="w-date-picker__label" :for="inputId">{{ label }}</label>
     <div
       ref="triggerRef"

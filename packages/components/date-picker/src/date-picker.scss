@@ -98,6 +98,10 @@
     font-size: var(--w-font-size-xs, 0.75rem);
     color: var(--color-danger, #ff4d4f);
   }
+
+  &.is-glass &__control {
+    @include liquid-glass();
+  }
 }
 
 .w-date-picker__panel {

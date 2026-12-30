@@ -24,6 +24,10 @@ export const rateProps = {
   texts: {
     type: Array as PropType<string[]>,
     default: () => []
+  },
+  glass: {
+    type: Boolean,
+    default: true
   }
 } as const
 

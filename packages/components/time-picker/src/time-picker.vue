@@ -1,5 +1,5 @@
 <template>
-  <div class="w-time-picker" :class="{ 'is-disabled': disabled }">
+  <div class="w-time-picker" :class="{ 'is-disabled': disabled, 'is-glass': glass }">
     <label v-if="label" class="w-time-picker__label" :for="inputId">{{ label }}</label>
     <div
       ref="triggerRef"

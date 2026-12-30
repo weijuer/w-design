@@ -55,7 +55,10 @@ export const checkboxProps = {
   disabled: Boolean,
   animate: Boolean,
   indeterminate: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const checkboxGroupProps = {

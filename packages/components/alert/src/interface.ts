@@ -16,7 +16,7 @@ export const alertProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 }
 

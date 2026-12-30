@@ -37,7 +37,10 @@ export const useRadio = (props: RadioProps, emit: SetupContext<RadioEmits>['emit
     return [
       type ? 'w-radio__' + type : '',
       size ? 'w-radio__' + size : '',
-      { 'is-disabled': isDisabled.value }
+      {
+        'is-checked': Boolean(isChecked.value),
+        'is-disabled': isDisabled.value
+      }
     ]
   })
 

@@ -35,7 +35,7 @@ export const timePickerProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 }
 

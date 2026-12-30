@@ -68,7 +68,10 @@ export const paginationProps = {
   simple: Boolean,
   ellipses: Boolean,
   disabled: Boolean,
-  glass: Boolean,
+  glass: {
+    type: Boolean,
+    default: true
+  },
   closable: Boolean,
   compact: Boolean
 }

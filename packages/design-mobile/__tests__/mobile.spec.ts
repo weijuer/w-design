@@ -12,11 +12,15 @@ import WDesignMobile, {
   WmConfigProvider,
   WmDialog,
   WmField,
+  WmForm,
   WmNavBar,
   WmPicker,
   WmPopup,
   WmPullRefresh,
+  WmRollingText,
   WmSearch,
+  WmSegmented,
+  WmSignature,
   WmStepper,
   WmSwipe,
   WmSwipeCell,
@@ -76,6 +80,10 @@ describe('w-design-mobile', () => {
     expect(app.component('WmCard')).toBeDefined()
     expect(app.component('WmTreeSelect')).toBeDefined()
     expect(app.component('WmFloatingPanel')).toBeDefined()
+    expect(app.component('WmForm')).toBeDefined()
+    expect(app.component('WmSegmented')).toBeDefined()
+    expect(app.component('WmSignature')).toBeDefined()
+    expect(app.component('WmRollingText')).toBeDefined()
   })
 
   it('renders core mobile components in SSR without errors', async () => {
@@ -194,5 +202,23 @@ describe('w-design-mobile', () => {
     app.use(WDesignMobile, { prefix: 'MyM' })
     expect(app.component('MyMButton')).toBeDefined()
     expect(app.component('MyMNavBar')).toBeDefined()
+  })
+
+  it('renders commercial mobile components (Form, Segmented, Signature, RollingText) in SSR', async () => {
+    const app = createSSRApp({
+      render: () => [
+        h(WmForm, null, {
+          default: () => h(WmField, { modelValue: '13800138000', name: 'phone', label: '手机号' })
+        }),
+        h(WmSegmented, { modelValue: 'week', options: ['day', 'week', 'month'] }),
+        h(WmSignature, { placeholder: '请手写签名' }),
+        h(WmRollingText, { startNum: 0, targetNum: 1280 })
+      ]
+    })
+    const html = await renderToString(app)
+    expect(html).toContain('wm-form')
+    expect(html).toContain('wm-segmented')
+    expect(html).toContain('wm-signature')
+    expect(html).toContain('wm-rolling-text')
   })
 })

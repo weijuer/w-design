@@ -21,6 +21,12 @@
   -webkit-backdrop-filter: var(--w-glass-blur, blur(24px) saturate(200%) brightness(1.03));
   box-shadow: var(--w-glass-shadow, 0 18px 42px -10px rgba(15, 23, 42, 0.16));
 
+  &.is-glass-refraction,
+  &[data-glass-refraction='true'] {
+    backdrop-filter: var(--w-glass-refraction-filter, url(#w-liquid-glass-refraction))
+      var(--w-glass-blur, blur(24px) saturate(200%) brightness(1.03));
+  }
+
   @supports not (backdrop-filter: blur(1px)) {
     background: var(--w-bg-elevated, #ffffff);
     border-color: var(--w-border-color, #e2e8f0);

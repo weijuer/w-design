@@ -93,6 +93,7 @@ export * from './line-chart'
 export * from './donut-chart'
 export * from './sheet'
 export * from './toast'
+export * from './liquid-glass'
 
 // form
 export * from './form'

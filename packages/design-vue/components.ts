@@ -58,6 +58,7 @@ import { WInputPassword } from '@w-design/components/input-password'
 import { WInputSearch } from '@w-design/components/input-search'
 import { WKbd } from '@w-design/components/keyboard'
 import { WKpiCard } from '@w-design/components/kpi-card'
+import { WLiquidGlassFilter, WLiquidGlassSurface } from '@w-design/components/liquid-glass'
 import { WLayout } from '@w-design/components/layout'
 import { WLineChart } from '@w-design/components/line-chart'
 import { WLink } from '@w-design/components/link'
@@ -240,5 +241,7 @@ export default [
   WLineChart,
   WDonutChart,
   WSheet,
-  WToast
+  WToast,
+  WLiquidGlassFilter,
+  WLiquidGlassSurface
 ] as Plugin[]

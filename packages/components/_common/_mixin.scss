@@ -24,6 +24,35 @@
   }
 }
 
+@mixin form-control {
+  color: var(--w-text-color, #0f172a);
+  background: var(--w-glass-bg-elevated, var(--w-bg-color, #ffffff));
+  padding: var(--space-2xs, 0.5rem 0.65rem);
+  font-size: var(--w-font-size-base, 0.875rem);
+  line-height: 1.4;
+  border: 1px solid var(--w-border-color, #e2e8f0);
+  border-radius: var(--w-radius-large, 14px);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+
+  &[readonly],
+  &:disabled {
+    opacity: var(--w-disabled-opacity, 0.5);
+    cursor: not-allowed;
+  }
+
+  &:focus,
+  &:focus-within {
+    background: var(--w-bg-elevated, #ffffff);
+    border-color: var(--color-primary, #4827ec);
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-primary, #4827ec) 16%, transparent);
+    outline: none;
+  }
+}
+
 @mixin surface-card {
   background-color: var(--w-bg-color, #ffffff);
   color: var(--w-text-color, #0f172a);

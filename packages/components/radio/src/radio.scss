@@ -138,6 +138,6 @@ $radio-sizes: (
   }
 }
 
-.w-radio.is-glass:not(.is-checked) .w-radio__marker {
+.w-radio.is-glass:not(.is-checked) .w-radio__input:not(:checked) ~ .w-radio__marker {
   @include liquid-glass();
 }

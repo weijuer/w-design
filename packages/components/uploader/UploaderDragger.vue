@@ -1,7 +1,7 @@
 <template>
   <div
     class="w-uploader-dragger"
-    :class="{ dragging }"
+    :class="{ dragging, 'is-glass': glass }"
     @dragenter="onDragenter"
     @dragleave="onDragleave"
     @dragover="onDragover"
@@ -33,7 +33,11 @@ defineProps({
     type: String,
     default: 'Drop file here or click to upload'
   },
-  hint: String
+  hint: String,
+  glass: {
+    type: Boolean,
+    default: true
+  }
 })
 
 const emit = defineEmits(['handle-files', 'on-click'])
@@ -71,6 +75,8 @@ function onClick() {
 </script>
 
 <style lang="scss" scoped>
+@use '../_common/glass' as *;
+
 .w-uploader-dragger {
   position: relative;
   padding: 24px 12px;
@@ -80,9 +86,15 @@ function onClick() {
   background: var(--w-fill-light, #fafafa);
   box-sizing: border-box;
   border: 1px dashed var(--w-border-color, #d9d9d9);
-  border-radius: 4px;
+  border-radius: var(--w-radius-large, 14px);
   cursor: pointer;
   transition: border-color 0.3s;
+
+  &.is-glass {
+    @include liquid-glass();
+    border-style: dashed;
+    border-color: var(--w-border-color, #e2e8f0);
+  }
 
   &:hover {
     border-color: var(--color-primary, #4827ec);

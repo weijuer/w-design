@@ -1,5 +1,5 @@
 <template>
-  <div class="w-input-number" :class="inputNumberClass">
+  <div class="w-input-number" :class="[inputNumberClass, { 'is-glass': glass }]">
     <input class="w-input-number__input" v-bind="inputNumberAttrs" />
     <template v-if="splitted">
       <button

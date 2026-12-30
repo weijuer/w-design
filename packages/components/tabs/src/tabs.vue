@@ -60,7 +60,7 @@ const props = defineProps({
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 })
 
@@ -394,7 +394,7 @@ onUnmounted(() => {
     }
   }
 
-  &.is-glass {
+  &.is-glass:not(.w-tabs--underline):not(.w-tabs--cards) {
     .w-tabs__header {
       background: var(--w-glass-bg, rgba(255, 255, 255, 0.72));
       backdrop-filter: var(--w-glass-blur, blur(18px) saturate(180%));

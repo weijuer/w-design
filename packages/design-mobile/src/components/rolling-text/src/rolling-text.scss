@@ -1,0 +1,45 @@
+@use '../../../../../components/_common/glass' as *;
+
+.wm-rolling-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+
+  &__item {
+    height: var(--wm-rolling-height, 40px);
+    min-width: calc(var(--wm-rolling-height, 40px) * 0.72);
+    overflow: hidden;
+    border-radius: var(--w-radius-small, 8px);
+    background: var(--w-fill-light, #f1f5f9);
+    border: 1px solid var(--w-border-color, #e2e8f0);
+    color: var(--w-text-color, #0f172a);
+    text-align: center;
+  }
+
+  &.is-glass &__item {
+    @include liquid-glass(true);
+  }
+
+  &__stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__digit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--wm-rolling-height, 40px);
+    padding: 0 6px;
+    font-size: calc(var(--wm-rolling-height, 40px) * 0.52);
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm-rolling-text__stack {
+    transition: none !important;
+  }
+}

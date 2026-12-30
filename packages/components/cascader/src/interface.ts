@@ -38,7 +38,7 @@ export const cascaderProps = {
   },
   glass: {
     type: Boolean,
-    default: false
+    default: true
   }
 } as const
 

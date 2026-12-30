@@ -78,7 +78,10 @@ export const inputProps = {
   bordered: Boolean,
   autofocus: Boolean,
   clearable: Boolean,
-  glass: Boolean
+  glass: {
+    type: Boolean,
+    default: true
+  }
 }
 
 export const inputEmits = [

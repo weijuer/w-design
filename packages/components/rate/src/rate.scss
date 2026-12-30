@@ -1,44 +1,83 @@
 .w-rate {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  width: fit-content;
+  gap: 6px;
 
   &__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
     background: transparent;
     padding: 2px;
-    font-size: 20px;
     line-height: 1;
-    color: var(--w-border-color, #e2e8f0);
+    color: color-mix(in oklab, var(--w-text-color, #0f172a) 10%, transparent);
     cursor: pointer;
-    transition: transform 0.15s ease, color 0.15s ease;
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease,
+      filter 0.22s ease;
 
     &:hover:not(:disabled) {
-      transform: scale(1.15);
+      transform: scale(1.18);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.92);
     }
 
     &.is-active {
       color: var(--color-warning, #faad14);
+      filter: drop-shadow(0 2px 6px color-mix(in oklab, var(--color-warning, #faad14) 38%, transparent));
     }
 
     &:focus-visible {
-      outline: 2px solid var(--focus, #3b82f6);
+      outline: 2px solid var(--focus, #4827ec);
       outline-offset: 2px;
       border-radius: var(--w-radius-tiny, 4px);
     }
   }
 
+  &__star {
+    display: block;
+    overflow: visible;
+  }
+
+  &__star-path {
+    stroke: var(--w-border-color, rgba(15, 23, 42, 0.16));
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+    transition: stroke 0.2s ease, fill 0.2s ease;
+  }
+
+  &__item.is-active &__star-path {
+    stroke: color-mix(in oklab, var(--color-warning, #faad14) 65%, transparent);
+  }
+
+  &.is-glass &__item:not(.is-active) &__star-path {
+    stroke: var(--w-border-color-hover, rgba(255, 255, 255, 0.24));
+  }
+
   &__text {
-    margin-left: 8px;
+    margin-left: 6px;
     font-size: var(--w-font-size-sm, 0.8125rem);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     color: var(--w-text-secondary, #64748b);
   }
 
   &.is-disabled {
-    opacity: 0.6;
+    opacity: 0.55;
 
     .w-rate__item {
       cursor: not-allowed;
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-rate__item {
+    transition: none;
   }
 }
