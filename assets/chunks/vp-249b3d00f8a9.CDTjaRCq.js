@@ -1,0 +1,1 @@
+import{K as t}from"./theme.CNDTI3Yu.js";import{d as s,b as o,o as r,w as n,j as a,k as p}from"./framework.DA0VYWdN.js";const _=s({__name:"vp-249b3d00f8a9",setup(l){return(m,e)=>(r(),o(p(t),{summary:"点击展开查看详情"},{default:n(()=>[...e[0]||(e[0]=[a("p",null,"这里是展开后的详细信息内容。",-1),a("p",null,"支持任意自定义 HTML 或组件内容。",-1)])]),_:1}))}});export{_ as default};

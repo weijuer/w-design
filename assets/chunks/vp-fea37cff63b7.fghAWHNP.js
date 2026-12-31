@@ -1,1 +1,0 @@
-import{W as o,aA as s}from"./theme.D88tifG8.js";import{d as r,b as f,o as n,w as a,G as d,a as p,k as t}from"./framework.DA0VYWdN.js";const u=r({__name:"vp-fea37cff63b7",setup(i){return(c,e)=>(n(),f(t(s),{title:"此提示不会弹出",disabled:""},{default:a(()=>[d(t(o),{disabled:""},{default:a(()=>[...e[0]||(e[0]=[p("已禁用确认",-1)])]),_:1})]),_:1}))}});export{u as default};
