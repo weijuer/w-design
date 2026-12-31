@@ -37,7 +37,7 @@ jobs:
       - name: Lint, typecheck, and test
         run: |
           ./node_modules/.bin/eslint packages/components packages/design-vue packages/design-mobile packages/hooks packages/utils packages/constants packages/eslint-config vitest.config.ts
-          ./node_modules/.bin/vue-tsc --noEmit -p packages/design-vue/tsconfig.json
+          pnpm -F w-design-vue exec vue-tsc --noEmit
           ./node_modules/.bin/vitest run
 
       - name: Build @w-design/icons, w-design-vue, and w-design-mobile
