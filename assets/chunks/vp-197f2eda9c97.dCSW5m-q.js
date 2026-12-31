@@ -1,0 +1,1 @@
+import{aN as e}from"./theme.BdWyWIdz.js";import{d as a,b as o,o as t,k as r}from"./framework.DA0VYWdN.js";const m=a({__name:"vp-197f2eda9c97",setup(s){return(n,c)=>(t(),o(r(e),{animated:!1,title:!1,rows:4}))}});export{m as default};

@@ -1,1 +1,0 @@
-import{aa as t}from"./theme.CKMi-BNN.js";import{d as l,b as n,o as r,p as u,k as p}from"./framework.DA0VYWdN.js";const c=l({__name:"vp-f1d0c0bf90e5",setup(s){const e=u(0);return(m,a)=>(r(),n(p(t),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=o=>e.value=o),step:2},null,8,["modelValue"]))}});export{c as default};

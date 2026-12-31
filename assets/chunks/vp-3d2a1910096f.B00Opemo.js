@@ -1,1 +1,0 @@
-import{K as a}from"./theme.CKMi-BNN.js";import{d as o,b as t,o as s,w as r,j as n,k as p}from"./framework.DA0VYWdN.js";const _=o({__name:"vp-3d2a1910096f",setup(m){return(f,e)=>(s(),t(p(a),{summary:"默认展开",open:""},{default:r(()=>[...e[0]||(e[0]=[n("p",null,"设置了 open 属性后，初始化时即处于展开状态。",-1)])]),_:1}))}});export{_ as default};
