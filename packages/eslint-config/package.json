@@ -1,6 +1,6 @@
 {
   "name": "@w-design/eslint-config",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "description": "eslint config of W-Design",
   "type": "module",
   "main": "index.js",

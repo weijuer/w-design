@@ -1,6 +1,6 @@
 {
   "name": "w-design",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "private": true,
   "description": "Monorepo for w-design-vue and Docs",
   "type": "module",

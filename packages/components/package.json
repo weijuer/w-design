@@ -1,6 +1,6 @@
 {
   "name": "@w-design/components",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "private": true,
   "type": "module",
   "description": "Reusable UI components library",

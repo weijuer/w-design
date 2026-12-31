@@ -1,6 +1,6 @@
 {
   "name": "w-design-chat",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "private": false,
   "description": "A Web Chat UI Library Based on Vue 3",
   "license": "MIT",
