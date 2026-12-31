@@ -1,14 +1,13 @@
-name: Publish Packages to npm
+name: Publish Packages (npm & GitHub Packages)
 
 on:
+  push:
+    tags:
+      - 'v*'
   release:
     types: [created]
   workflow_dispatch:
     inputs:
-      registry:
-        description: 'Target npm registry URL'
-        required: false
-        default: 'https://registry.npmjs.org/'
       dry_run:
         description: 'Run publish in dry-run mode'
         required: false
@@ -17,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
   id-token: write
 
 jobs:
@@ -91,7 +91,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: ${{ github.event.inputs.registry || 'https://registry.npmjs.org/' }}
+          registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -102,12 +102,92 @@ jobs:
           name: dist-packages
           path: packages
 
-      - name: Publish packages
+      - name: Publish to npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          if [ -z "$NODE_AUTH_TOKEN" ]; then
+            echo "NPM_TOKEN secret is not set; skipping npmjs.org publish."
+            exit 0
+          fi
           DRY_FLAG=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             DRY_FLAG="--dry-run"
           fi
           pnpm -F @w-design/constants -F @w-design/utils -F @w-design/hooks -F @w-design/icons -F w-design-vue -F w-design-mobile -F w-design-chat publish --access public --no-git-checks $DRY_FLAG
+
+  publish-github-packages:
+    needs: validate-and-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: '@weijuer'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-packages
+          path: packages
+
+      - name: Scope packages for GitHub Packages (@weijuer/*)
+        run: |
+          node -e '
+          const fs = require("fs");
+          const map = {
+            "@w-design/constants": "@weijuer/w-design-constants",
+            "@w-design/utils": "@weijuer/w-design-utils",
+            "@w-design/hooks": "@weijuer/w-design-hooks",
+            "@w-design/icons": "@weijuer/w-design-icons",
+            "w-design-vue": "@weijuer/w-design-vue",
+            "w-design-mobile": "@weijuer/w-design-mobile",
+            "w-design-chat": "@weijuer/w-design-chat"
+          };
+          const dirs = ["constants", "utils", "hooks", "icons", "design-vue", "design-mobile", "design-chat"];
+          for (const dir of dirs) {
+            const file = `packages/${dir}/package.json`;
+            const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+            if (map[pkg.name]) pkg.name = map[pkg.name];
+            pkg.publishConfig = { registry: "https://npm.pkg.github.com" };
+            pkg.repository = {
+              type: "git",
+              url: "git+https://github.com/weijuer/w-design.git",
+              directory: `packages/${dir}`
+            };
+            for (const sec of ["dependencies", "devDependencies", "peerDependencies"]) {
+              if (!pkg[sec]) continue;
+              for (const [k, v] of Object.entries(pkg[sec])) {
+                if (map[k]) {
+                  delete pkg[sec][k];
+                  pkg[sec][map[k]] = v;
+                }
+              }
+            }
+            fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+          }
+          '
+
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          pnpm -F @weijuer/w-design-constants -F @weijuer/w-design-utils -F @weijuer/w-design-hooks -F @weijuer/w-design-icons -F @weijuer/w-design-vue -F @weijuer/w-design-mobile -F @weijuer/w-design-chat publish --no-git-checks $DRY_FLAG
