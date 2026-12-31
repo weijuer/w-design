@@ -1,6 +1,6 @@
 {
   "name": "w-design-vue",
-  "version": "5.2.5",
+  "version": "5.2.6",
   "type": "module",
   "title": "W Design Vue",
   "description": "A web components library based on vue 3.x",

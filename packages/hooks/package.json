@@ -1,7 +1,7 @@
 {
   "name": "@w-design/hooks",
   "type": "module",
-  "version": "5.2.5",
+  "version": "5.2.6",
   "description": "W Design Vue 3 Composition Hooks",
   "license": "MIT",
   "main": "lib/index.js",

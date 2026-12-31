@@ -1,6 +1,6 @@
 {
   "name": "@w-design/cli",
-  "version": "5.2.5",
+  "version": "5.2.6",
   "type": "module",
   "description": "A simple cli for build w design vue",
   "main": "dist/lib/index.js",

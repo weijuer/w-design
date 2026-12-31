@@ -105,16 +105,18 @@ jobs:
       - name: Publish to npmjs.org
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          npm_config_registry: https://registry.npmjs.org/
         run: |
           if [ -z "$NODE_AUTH_TOKEN" ]; then
             echo "NPM_TOKEN secret is not set; skipping npmjs.org publish."
             exit 0
           fi
+          sed -i '/^registry=/d' .npmrc || true
           DRY_FLAG=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             DRY_FLAG="--dry-run"
           fi
-          pnpm -F @w-design/constants -F @w-design/utils -F @w-design/hooks -F @w-design/icons -F w-design-vue -F w-design-mobile -F w-design-chat publish --access public --no-git-checks $DRY_FLAG
+          pnpm -F @w-design/constants -F @w-design/utils -F @w-design/hooks -F @w-design/icons -F w-design-vue -F w-design-mobile -F w-design-chat publish --access public --no-git-checks --registry https://registry.npmjs.org/ $DRY_FLAG
 
   publish-github-packages:
     needs: validate-and-build
@@ -186,6 +188,7 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          sed -i '/^registry=/d' .npmrc || true
           DRY_FLAG=""
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             DRY_FLAG="--dry-run"
