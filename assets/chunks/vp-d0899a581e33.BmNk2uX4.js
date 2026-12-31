@@ -1,1 +1,0 @@
-import{Z as l}from"./theme.BdWyWIdz.js";import{d as n,b as r,o as t,p as u,k as p}from"./framework.DA0VYWdN.js";const _=n({__name:"vp-d0899a581e33",setup(s){const e=u(0);return(m,a)=>(t(),r(p(l),{modelValue:e.value,"onUpdate:modelValue":a[0]||(a[0]=o=>e.value=o)},null,8,["modelValue"]))}});export{_ as default};

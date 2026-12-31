@@ -1,1 +1,0 @@
-import{W as o,f as r}from"./theme.BdWyWIdz.js";import{d as s,b as n,o as f,w as t,G as u,a as l,k as a}from"./framework.DA0VYWdN.js";const m=s({__name:"vp-4fc6c6e1de67",setup(p){return(c,e)=>(f(),n(a(r),null,{default:t(()=>[u(a(o),null,{default:t(()=>[...e[0]||(e[0]=[l("Default",-1)])]),_:1})]),_:1}))}});export{m as default};
