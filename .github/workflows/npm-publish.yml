@@ -1,45 +1,113 @@
-name: Node.js Package
+name: Publish Packages to npm
 
 on:
   release:
     types: [created]
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: 'Target npm registry URL'
+        required: false
+        default: 'https://registry.npmjs.org/'
+      dry_run:
+        description: 'Run publish in dry-run mode'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
-  build:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
       - name: Lint, typecheck, and test
         run: |
           ./node_modules/.bin/eslint packages/components packages/design-vue packages/design-mobile packages/hooks packages/utils packages/constants packages/eslint-config vitest.config.ts
           ./node_modules/.bin/vue-tsc --noEmit -p packages/design-vue/tsconfig.json
           ./node_modules/.bin/vitest run
-      - run: |
+
+      - name: Build all publishable packages
+        run: |
+          pnpm -F @w-design/constants build
+          pnpm -F @w-design/utils build
+          pnpm -F @w-design/hooks build
           pnpm -F @w-design/icons build
           pnpm -F w-design-vue build
+          pnpm -F w-design-mobile build
           pnpm -F w-design-chat build
-          pnpm -F @w-design/cli build
+
+      - name: Upload built artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-packages
+          path: |
+            packages/constants/es
+            packages/constants/lib
+            packages/utils/es
+            packages/utils/lib
+            packages/hooks/es
+            packages/hooks/lib
+            packages/icons/es
+            packages/icons/lib
+            packages/design-vue/dist
+            packages/design-vue/es
+            packages/design-vue/lib
+            packages/design-mobile/dist
+            packages/design-mobile/es
+            packages/design-mobile/lib
+            packages/design-chat/dist
+            packages/design-chat/es
+            packages/design-chat/lib
 
   publish-npm:
-    needs: build
+    needs: validate-and-build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-          registry-url: https://registry.npmjs.org/
-      - run: pnpm install --frozen-lockfile
-      - run: |
-          pnpm -F @w-design/icons build
-          pnpm -F w-design-vue build
-      - run: pnpm -F w-design-vue publish --no-git-checks
+          registry-url: ${{ github.event.inputs.registry || 'https://registry.npmjs.org/' }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-packages
+          path: packages
+
+      - name: Publish packages
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          pnpm -F @w-design/constants -F @w-design/utils -F @w-design/hooks -F @w-design/icons -F w-design-vue -F w-design-mobile -F w-design-chat publish --access public --no-git-checks $DRY_FLAG

@@ -1,6 +1,6 @@
 {
   "name": "w-design-chat",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "private": false,
   "description": "A Web Chat UI Library Based on Vue 3",
   "license": "MIT",
@@ -19,6 +19,7 @@
     "./dist/style.css": "./dist/index.css",
     "./es/*": "./es/*",
     "./lib/*": "./lib/*",
+    "./dist/*": "./dist/*",
     "./resolver": {
       "import": "./es/resolver/index.js",
       "require": "./lib/resolver/index.js"
@@ -29,6 +30,9 @@
     "es",
     "lib"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "typesVersions": {
     "*": {
       "*": [
@@ -49,14 +53,13 @@
     "build:lite": "pnpm clean && pnpm build && pnpm build:es-browser",
     "build:all": "pnpm run clean && pnpm run build:umd && pnpm run build:es-browser && pnpm run build:es && pnpm run build:lib"
   },
-  "dependencies": {
-    "@w-design/components": "workspace:*",
-    "@w-design/utils": "workspace:*"
-  },
+  "dependencies": {},
   "peerDependencies": {
-    "vue": "^3.2.0"
+    "vue": "^3.3.7"
   },
   "devDependencies": {
+    "@w-design/components": "workspace:*",
+    "@w-design/utils": "workspace:*",
     "unplugin-icons": "^22.5.0"
   }
 }

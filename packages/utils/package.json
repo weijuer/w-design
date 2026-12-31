@@ -1,6 +1,6 @@
 {
   "name": "@w-design/utils",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "type": "module",
   "description": "Common utility functions and unplugin resolvers for W Design",
   "license": "MIT",
@@ -27,7 +27,7 @@
     "build": "vite build"
   },
   "peerDependencies": {
-    "vue": "catalog:"
+    "vue": "^3.3.7"
   },
   "devDependencies": {
     "vue": "catalog:"

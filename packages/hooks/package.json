@@ -1,7 +1,7 @@
 {
   "name": "@w-design/hooks",
   "type": "module",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "description": "W Design Vue 3 Composition Hooks",
   "license": "MIT",
   "main": "lib/index.js",
@@ -27,7 +27,7 @@
     "build": "vite build"
   },
   "peerDependencies": {
-    "vue": "catalog:"
+    "vue": "^3.3.7"
   },
   "devDependencies": {
     "vue": "catalog:"

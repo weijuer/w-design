@@ -1,6 +1,6 @@
 {
   "name": "w-design-vue",
-  "version": "5.2.0",
+  "version": "5.2.1",
   "type": "module",
   "title": "W Design Vue",
   "description": "A web components library based on vue 3.x",
@@ -25,6 +25,7 @@
     },
     "./es/*": "./es/*",
     "./lib/*": "./lib/*",
+    "./dist/*": "./dist/*",
     "./resolver": {
       "types": "./es/resolver.d.ts",
       "import": "./es/resolver.js",
@@ -73,7 +74,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/weijuer/w-design.git",
-    "directory": "packages/w-design-vue"
+    "directory": "packages/design-vue"
   },
   "author": "Weijuer<https://github.com/weijuer>",
   "license": "MIT",
@@ -81,8 +82,8 @@
     "type": "opencollective",
     "url": "https://opencollective.com/w-design-vue"
   },
-  "homepage": "https://github.com/weijuer/w-design-vue/tree/master/#readme",
-  "bugs": "https://github.com/weijuer/w-design-vue/issues",
+  "homepage": "https://github.com/weijuer/w-design#readme",
+  "bugs": "https://github.com/weijuer/w-design/issues",
   "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^9.18.0",
